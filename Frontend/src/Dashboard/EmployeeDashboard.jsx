@@ -16,85 +16,39 @@ import {
 } from "react-icons/fa";
 import { motion } from "motion/react";
 import { useSelector } from "react-redux";
+import useFetchMyAttendence from "../Hooks/useFetchMyAttendence";
 
 const EmployeeDashboard = () => {
+  const attendence=useFetchMyAttendence();
+  console.log("attendence",attendence);
+  const presentAttendence=attendence.filter((att)=>att.status==='Present' || att.status=='Half-Day');
   const emp=useSelector(store=>store.employee.employee);
+  const monthlyGross = Math.round((emp?.salary || 0) / 12); // 38026
+
+// Earnings Breakdown
+const basicSalary = Math.round(monthlyGross * 0.50); // 50% Basic
+const allowances = monthlyGross - basicSalary;       // Remaining 50% Allowances
+
+// Deductions Breakdown
+const pf = Math.round(basicSalary * 0.12);           // 12% PF (ya Math.min(Math.round(basicSalary * 0.12), 1800) cap ke liye)
+const professionalTax = monthlyGross > 15000 ? 200 : 0;
+const otherDeductions = 0;
+
+const totalDeductions = pf + professionalTax + otherDeductions;
+const netSalary = monthlyGross - totalDeductions;
   const [currentDate, setCurrentDate] = useState(new Date(2026, 9, 1));
 
-  // Demo Attendance Data
-  const attendanceData = {
-    "2026-10-01": "present",
-    "2026-10-02": "present",
-    "2026-10-03": "absent",
-    "2026-10-05": "present",
-    "2026-10-06": "present",
-    "2026-10-07": "present",
-    "2026-10-08": "present",
-    "2026-10-09": "present",
-    "2026-10-10": "absent",
-    "2026-10-12": "present",
-    "2026-10-13": "present",
-    "2026-10-14": "present",
-    "2026-10-15": "present",
-    "2026-10-16": "present",
-    "2026-10-17": "leave",
-    "2026-10-19": "present",
-    "2026-10-20": "present",
-    "2026-10-21": "present",
-    "2026-10-22": "present",
-    "2026-10-23": "present",
-    "2026-10-26": "present",
-    "2026-10-27": "present",
-    "2026-10-28": "present",
-  };
-
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
-
-  const monthName = currentDate.toLocaleString("default", {
-    month: "long",
-  });
-
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const firstDay = new Date(year, month, 1).getDay();
-
-  const previousMonth = () => {
-    setCurrentDate(new Date(year, month - 1, 1));
-  };
-
-  const nextMonth = () => {
-    setCurrentDate(new Date(year, month + 1, 1));
-  };
-
-  const getAttendance = (day) => {
-    const dateKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-
-    return attendanceData[dateKey] || "none";
-  };
-
-  const getDateStyle = (status) => {
-    switch (status) {
-      case "present":
-        return "text-green-600  ";
-
-      case "absent":
-        return " text-red-600 ";
-
-      case "leave":
-        return " text-yellow-600";
-
-      default:
-        return "text-white hover:bg-slate-600";
-    }
-  };
-
-  const calendarDays = [
-    ...Array(firstDay).fill(null),
-    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
-  ];
+  
 
   return (
-    <motion.div className="w-screen min-h-screen flex bg-slate-900 overflow-x-hidden">
+    <motion.div 
+     style={{
+        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    className="w-screen h-screen flex  overflow-x-hidden overflow-y-hidden" >
       <EmployeeSideBar />
 
       <motion.div 
@@ -105,11 +59,11 @@ const EmployeeDashboard = () => {
         transition={{
             duration:.3
         }}
-      className="flex-1 min-w-0 p-2">
-        <motion.div className="border border-slate-700 rounded-xl bg-slate-800 p-4 min-h-full">
+      className="flex p-1 w-full overflow-y-hidden ">
+        <motion.div className="border border-slate-700 rounded-xl bg-white/5 px-4 h-full w-full">
           {/* Dashboard Header */}
-          <header className="p-2">
-            <h1 className="text-3xl font-bold text-cyan-500">
+          <header className="p-1">
+            <h1 className="text-3xl font-bold text-cyan-500 ">
               Welcome Back, {emp?.name} {emp?.lastName}
             </h1>
 
@@ -118,9 +72,9 @@ const EmployeeDashboard = () => {
             </span>
 
             {/* Summary Cards */}
-            <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+            <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
               {/* Tasks */}
-              <motion.div className="text-white bg-slate-700 rounded-xl p-3 flex items-center gap-3">
+              <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 rounded-xl px-3 py-2 flex items-center gap-3">
                 <FaTasks
                   size={55}
                   className="shrink-0 rounded-xl text-blue-600 bg-blue-500/15 p-2"
@@ -136,7 +90,7 @@ const EmployeeDashboard = () => {
               </motion.div>
 
               {/* Attendance */}
-              <motion.div className="text-white bg-slate-700 rounded-xl p-3 flex items-center gap-3">
+              <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 rounded-xl px-3 py-2 flex items-center gap-3">
                 <FaCalendarAlt
                   size={55}
                   className="shrink-0 rounded-xl text-green-600 bg-green-500/15 p-2"
@@ -144,7 +98,7 @@ const EmployeeDashboard = () => {
 
                 <motion.div>
                   <h1 className="text-lg font-bold">Present Days</h1>
-                  <h1 className="text-4xl font-bold">18</h1>
+                  <h1 className="text-4xl font-bold">{presentAttendence.length}</h1>
                   <span className="text-gray-300 text-sm">
                     Out of 22 working days
                   </span>
@@ -152,7 +106,7 @@ const EmployeeDashboard = () => {
               </motion.div>
 
               {/* Leave */}
-              <motion.div className="text-white bg-slate-700 rounded-xl p-3 flex items-center gap-3">
+              <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 rounded-xl px-3 py-2 flex items-center gap-3">
                 <FaPlane
                   size={55}
                   className="shrink-0 rounded-xl text-yellow-600 bg-yellow-500/15 p-2"
@@ -166,7 +120,7 @@ const EmployeeDashboard = () => {
               </motion.div>
 
               {/* Salary */}
-              <motion.div className="text-white bg-slate-700 rounded-xl p-3 flex items-center gap-3">
+              <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 rounded-xl px-3 py-2 flex items-center gap-3">
                 <FaWallet
                   size={55}
                   className="shrink-0 rounded-xl text-purple-600 bg-purple-500/15 p-2"
@@ -177,7 +131,7 @@ const EmployeeDashboard = () => {
 
                   <h1 className="text-3xl font-bold flex items-center gap-1">
                     <FaRupeeSign size={22} />
-                    45000
+                    {Math.floor(emp?.salary/12)}
                   </h1>
 
                   <span className="text-gray-300 text-sm">
@@ -191,15 +145,15 @@ const EmployeeDashboard = () => {
           {/* Dashboard Main Content */}
           <motion.div className="grid grid-cols-1 lg:grid-cols-3 gap-2 mt-0.5 mx-1.5">
             {/* Task Overview */}
-            <motion.div className="text-white bg-slate-700 p-4 rounded-xl">
+            <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 px-4 py-2 rounded-xl">
               <header className="flex justify-between items-center">
                 <h1 className="flex items-center gap-2 text-xl font-bold">
                   <FaUser className="text-blue-600" size={25}/> Task Overview
                 </h1>
 
-                <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
+                {/* <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
                   View All <FaArrowRight />
-                </button>
+                </button> */}
               </header>
 
               <motion.div className="mt-5 space-y-5">
@@ -224,96 +178,17 @@ const EmployeeDashboard = () => {
               </motion.div>
             </motion.div>
 
-            {/* Attendance Calendar */}
-            <motion.div className="text-white bg-slate-700 p-4 rounded-xl">
-              <header className="flex justify-between items-center">
-                <h1 className="flex items-center gap-2 text-xl font-bold">
-                  <FaCalendarAlt className="text-blue-600" size={25}/> Attendance
-                </h1>
-
-                <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
-                  View All <FaArrowRight />
-                </button>
-              </header>
-
-              {/* Month Navigation */}
-              <motion.div className="flex justify-between items-center mt-2 mb-2">
-                <button
-                  onClick={previousMonth}
-                  className="p-1 rounded-lg bg-slate-600 hover:bg-slate-500"
-                >
-                  <FaChevronLeft />
-                </button>
-
-                <h2 className="text-sm font-bold">
-                  {monthName} {year}
-                </h2>
-
-                <button
-                  onClick={nextMonth}
-                  className="p-1 rounded-lg bg-slate-600 hover:bg-slate-500"
-                >
-                  <FaChevronRight />
-                </button>
-              </motion.div>
-
-              {/* Week Days */}
-              <motion.div className="grid grid-cols-7 text-center text-gray-400 text-sm mb-1">
-                {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
-                  (day) => (
-                    <span key={day}>{day}</span>
-                  ),
-                )}
-              </motion.div>
-
-              {/* Calendar Dates */}
-              <motion.div className="grid grid-cols-7 gap-y-2 text-center">
-                {calendarDays.map((day, index) => {
-                  if (!day) {
-                    return <motion.div key={`empty-${index}`} />;
-                  }
-
-                  const status = getAttendance(day);
-
-                  return (
-                    <motion.div key={day} className="flex justify-center">
-                      <span
-                        title={status}
-                        className={`w-3 h-3  flex items-center justify-center rounded-full text-sm  font-semibold cursor-pointer transition ${getDateStyle(status)}`}
-                      >
-                        {day}
-                      </span>
-                    </motion.div>
-                  );
-                })}
-              </motion.div>
-
-              {/* Calendar Legend */}
-              <motion.div className="flex flex-wrap justify-center gap-3 mt-4 text-xs">
-                <span className="flex items-center gap-1">
-                  <FaCircle className="text-green-500" /> Present
-                </span>
-
-                <span className="flex items-center gap-1">
-                  <FaCircle className="text-red-500" /> Absent
-                </span>
-
-                <span className="flex items-center gap-1">
-                  <FaCircle className="text-yellow-500" /> Leave
-                </span>
-              </motion.div>
-            </motion.div>
-
+           
             {/* Recent Tasks */}
-            <motion.div className="text-white bg-slate-700 p-4 rounded-xl">
+            <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 px-4 py-2 rounded-xl">
               <header className="flex justify-between items-center">
                 <h1 className="flex items-center gap-2 text-xl font-bold">
                   <FaCalendarCheck className="text-blue-600" size={25} /> Recent Tasks
                 </h1>
 
-                <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
+                {/* <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
                   View All <FaArrowRight />
-                </button>
+                </button> */}
               </header>
 
               <motion.div className="mt-5 space-y-4">
@@ -345,16 +220,16 @@ const EmployeeDashboard = () => {
               </motion.div>
             </motion.div>
 
-            <motion.div className="text-white bg-slate-700 px-2 py-4  rounded-xl">
+            <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 px-4 py-2  rounded-xl">
               <header className="flex justify-between items-center">
                 <h1 className="flex items-center gap-2 text-xl font-bold">
                   <FaUser className="text-blue-600" size={25} />
                   Leave Balance
                 </h1>
 
-                <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
+                {/* <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
                   View All <FaArrowRight />
-                </button>
+                </button> */}
               </header>
 
               <motion.div className="flex  justify-evenly mt-4">
@@ -379,48 +254,48 @@ const EmployeeDashboard = () => {
               </motion.div>
             </motion.div>
 
-            <motion.div className="text-white bg-slate-700 px-2   rounded-xl py-3">
+            <motion.div className="text-white bg-white/5 backdrop-blur-xl border border-white/15 px-2   rounded-xl py-3">
               <header className="flex justify-between items-center">
                 <h1 className="flex items-center gap-2 text-xl font-bold">
                   <FaWallet size={25} className="text-blue-600"/>
                   Salary Overview 
                 </h1>
 
-                <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
+                {/* <button className="flex items-center gap-2 text-sm hover:text-cyan-400">
                   View All <FaArrowRight />
-                </button>
+                </button> */}
               </header>
-                <h1 className="flex items-center gap-2 text-2xl px-2 mb-1"><FaRupeeSign/> 45000  </h1>
-              <motion.div className="bg-slate-600 space-y-1  rounded-xl pt-1">
+                <h1 className="flex items-center gap-2 text-2xl px-2 mb-1"><FaRupeeSign/> {monthlyGross} </h1>
+              <motion.div className="bg-white/5 backdrop-blur-xl space-y-1  rounded-xl pt-1">
                 <motion.div className="flex  justify-evenly ">
                 <h1 className="flex items-center gap-3">
                   <FaCircle className="text-green-600" /> Basic Salary{" "}
                 </h1>{" "}
-                <span className="flex items-center gap-2"><FaRupeeSign/>30000</span>
+                <span className="flex items-center gap-2"><FaRupeeSign/>{basicSalary}</span>
               </motion.div>
 
-              <motion.div className="flex  justify-evenly gap-14">
+              {/* <motion.div className="flex  justify-evenly gap-14">
                 <h1 className="flex items-center gap-3">
                   <FaCircle className=" text-blue-600" /> HRA
                 </h1>{" "}
                  <span className="flex items-center gap-2"><FaRupeeSign/>8000</span>
-              </motion.div>
+              </motion.div> */}
 
               <motion.div className="flex  justify-evenly ">
                 <h1 className="flex items-center gap-3">
                   <FaCircle className="text-yellow-400" /> Allowances{" "}
                 </h1>{" "}
-                 <span className="flex items-center gap-2"><FaRupeeSign/>5000</span>
+                 <span className="flex items-center gap-2"><FaRupeeSign/>{allowances}</span>
               </motion.div>
               <motion.div className="flex  justify-evenly gap-2">
                 <h1 className="flex items-center gap-3">
                   <FaCircle className="text-yellow-400" /> Deduction {" "}
                 </h1>{" "}
-                 <span className="flex items-center gap-2"><FaRupeeSign/>2000</span>
+                 <span className="flex items-center gap-2"><FaRupeeSign/>{totalDeductions}</span>
               </motion.div>
             <motion.div className="flex items-center gap-2 bg-blue-200 text-blue-800 p-1 rounded-b-xl font-bold justify-evenly ">
                   <h1>Net Salary </h1>
-             <span className="flex items-center gap-2"><FaRupeeSign/>45000</span>
+             <span className="flex items-center gap-2"><FaRupeeSign/>{netSalary}</span>
             </motion.div>
               </motion.div>
             </motion.div>

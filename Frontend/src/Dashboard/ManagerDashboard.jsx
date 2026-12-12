@@ -21,16 +21,25 @@ import { useSelector } from "react-redux";
 import useFetchTeamLeave from "../Hooks/useFetchLeave";
 import { useNavigate } from "react-router-dom";
 import useFetchMyTeam from "../Hooks/useFetchMyTeam";
+import useFetchTeamAttendence from "../Hooks/useFetchTeamAttendence";
 
 const ManagerDashboard = () => {
-  const TeamLeave = useFetchTeamLeave();
-  const team=useFetchMyTeam();
-  const PendingLeave=TeamLeave.filter((leave)=>leave.status==='Pending');
-  console.log("pending leave",team);
+  const teamAttendence = useFetchTeamAttendence();
   const user = useSelector((store) => store.user.user);
-  
+  const todayAttendence = teamAttendence.filter(
+    (attendence) =>
+      attendence.manager === user._id &&
+      new Date(attendence.checkIn).toLocaleDateString() ===
+        new Date().toLocaleDateString(),
+  );
+  console.log("today", todayAttendence);
+  const TeamLeave = useFetchTeamLeave();
+
+  const team = useFetchMyTeam();
+  const PendingLeave = TeamLeave.filter((leave) => leave.status === "Pending");
+  console.log("pending leave", team);
+
   const navigate = useNavigate();
-  
 
   const formatDate = (date) => {
     if (!date) return "N/A";
@@ -46,7 +55,15 @@ const ManagerDashboard = () => {
   const progress = 30;
   const completed = 30;
   return (
-    <main className="w-screen h-screen justify-between flex bg-slate-950">
+    <main
+      style={{
+        backgroundImage: `url('/employeeSide.webp')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+      className="w-screen h-screen justify-between flex bg-slate-950"
+    >
       <SideBar />
       <motion.section
         initial={{
@@ -60,7 +77,7 @@ const ManagerDashboard = () => {
         transition={{
           duration: 0.4,
         }}
-        className="  text-white min-w-0 min-w-[82%] rounded-xl m-2 border-slate-700 overflow-hidden "
+        className="  text-white w-full border rounded-xl m-1 px-2 py-2 border-slate-700 overflow-hidden "
       >
         <header className="">
           <div className="flex  justify-between item-center">
@@ -74,22 +91,27 @@ const ManagerDashboard = () => {
             </div>
             <div>
               <span className="text-lg font-semibold">
-                Thursday , 12 Oct 2026
+                {new Date().toLocaleDateString("en-In", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  timeZone: "Asia/Kolkata",
+                })}
               </span>
             </div>
           </div>
           <div className="flex gap-2 flex-wrap gap-6 mt-1">
-            <div className="flex items-center gap-5  bg-slate-800 p-6 rounded-xl ">
-              <FaUsers size={85} className="bg-blue-600 p-1 rounded-xl " />
+            <div className="flex items-center gap-5  bg-white/5 backdrop-blur-xl px-2 rounded-xl ">
+              <FaUsers size={65} className="bg-blue-600 p-1 rounded-xl " />
               <div className="flex flex-col">
                 <span className="font-bold text-2xl">Team Members</span>
                 <span className="text-4xl font-bold">{team.length}</span>
                 <span className="font-semibold">Total Members</span>
               </div>
             </div>
-            <div className="flex items-center gap-5 bg-slate-800 p-6 rounded-xl ">
+            <div className="flex items-center gap-5 bg-white/5 backdrop-blur-xl px-2 rounded-xl ">
               <FaCalendarCheck
-                size={85}
+                size={65}
                 className="bg-green-600 p-1 rounded-xl"
               />
               <div className="flex flex-col">
@@ -108,19 +130,21 @@ const ManagerDashboard = () => {
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-5 bg-slate-800 p-6 rounded-xl ">
+            <div className="flex items-center gap-5 bg-white/5 backdrop-blur-xl px-2 rounded-xl ">
               <FaCalendarAlt
-                size={85}
+                size={65}
                 className="bg-yellow-600 p-1 rounded-xl"
               />
               <div className="flex flex-col">
                 <span className="font-bold text-2xl">Leave Request</span>
-                <span className="text-4xl font-bold">{PendingLeave.length}</span>
+                <span className="text-4xl font-bold">
+                  {PendingLeave.length}
+                </span>
                 <span className="font-semibold">Total Members</span>
               </div>
             </div>
-            <div className="flex items-center gap-5 bg-slate-800 p-6 rounded-xl ">
-              <FaTasks size={85} className="bg-purple-600 p-1.5 rounded-xl" />
+            <div className="flex items-center gap-5 bg-white/5 backdrop-blur-xl px-2 py-2 rounded-xl ">
+              <FaTasks size={65} className="bg-purple-600 p-1.5 rounded-xl" />
               <div className="flex flex-col">
                 <span className="font-bold text-2xl">My Tasks</span>
                 <span className="text-4xl font-bold">8</span>
@@ -133,251 +157,68 @@ const ManagerDashboard = () => {
           className="flex w-full justify-between  gap-2 mt-4  max-h-[70%]
                 overflow-y-hidden min-h-0"
         >
-          <section className="w-[35%] flex max-h-[80%] flex-col bg-slate-900 p-2 rounded-xl overflow-y-hidden min-h-0">
-            <h1 className="text-2xl font-bold text-cyan-600">
+          <section className="w-[35%] flex max-h-[80%] flex-col bg-white/5  border border-slate-600 rounded-xl overflow-y-hidden min-h-0">
+            <h1 className="text-2xl font-bold text-cyan-400 text-center  backdrop-blur-2xl px-4 rounded-t-xl">
               Team Attendence(Today)
             </h1>
-            <div className="mt-3 flex-1 min-h-0 px-2 overflow-y-auto custom-scrollbar max-h-[86%]">
-              <div className="flex items-center  justify-between custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
+            <div className="mt-3 flex-1 min-h-0 space-y-2 px-2 overflow-y-auto custom-scrollbar max-h-[86%]">
+              {todayAttendence?.map((attendence) => {
+                return (
+                  <div className="flex items-center bg-white/5 backdrop-blur-2xl px-2 py-0.5 rounded-xl  justify-between custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                    <div className="flex items-center gap-4">
+                      <span>
+                        <img
+                          src={
+                            attendence?.employee?.profilePicture || "/User.png"
+                          }
+                          alt=""
+                          className="w-12 h-12 object-cover rounded-full bg-center"
+                        />
+                      </span>
 
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center  justify-between custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between ">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between gap-2">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
-              <div className="flex items-center mt-2 justify-between ">
-                <div className="flex items-center gap-4">
-                  <FaUserCircle
-                    style={{
-                      boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                    }}
-                    className="w-12 h-12 border-2 border-gray-400 rounded-full  "
-                  />
-
-                  <h1>Kapil kumar</h1>
-                </div>
-                <h1>Present</h1>
-                <h1>09:45 AM</h1>
-              </div>
+                      <h1>
+                        {attendence?.employee?.name}{" "}
+                        {attendence?.employee?.lastName}
+                      </h1>
+                    </div>
+                    {(attendence?.status === "In-Progress" ||
+                      attendence?.status === "Present") && (
+                      <h1 className="bg-green-500/15 py-0.5 px-2 rounded-xl text-green-400">
+                        Present
+                      </h1>
+                    )}
+                    {attendence?.status === "Half-Day" && (
+                      <h1 className="bg-yellow-500/15 py-.5 px-2 rounded-xl text-yellow-400">
+                        {attendence?.status}
+                      </h1>
+                    )}
+                    {attendence?.status === "Absent" && (
+                      <h1 className="bg-red-500/15 py-.5 px-2 rounded-xl text-red-400">
+                        {attendence?.status}
+                      </h1>
+                    )}
+                    {/* <h1>09:45 AM</h1> */}
+                  </div>
+                );
+              })}
             </div>
           </section>
-          <section className="w-[35%] p-2 rounded-xl max-h-[80%] bg-slate-900 min-h-0 overflow-y-hidden overflow-y-auto ">
-            <h1 className="text-2xl font-bold text-cyan-600">
+          <section className="w-[35%]  border border-slate-600 rounded-xl max-h-[80%] bg-white/5 min-h-0 overflow-y-hidden overflow-y-auto ">
+            <h1 className="text-2xl font-bold text-cyan-600 backdrop-blur-xl  p-0.5 text-center  rounded-t-xl">
               Pending leave Request
             </h1>
             <div className="mt-2 flex-1 min-h-0 overflow-y-auto custom-scrollbar max-h-[86%]">
               <div className="flex flex-col items-center justify-between mt-2 w-full min-h-0 px-3 overscroll-contain  custom-scrollbar">
-             {!PendingLeave.length &&  <div className="flex mt-45 py-2 border-slate-700 rounded-xl  w-full h-full items-center justify-center">
-                  <h1 className="font-bold text-xl">No Pending Leave</h1>
-               </div>}
+                {!PendingLeave.length && (
+                  <div className="flex mt-35 py-2 border-slate-700 rounded-xl  w-full h-full items-center justify-center">
+                    <h1 className="font-bold text-xl bg-white/5 backdrop-blur-lg p-1 rounded-xl">
+                      No Pending Leave
+                    </h1>
+                  </div>
+                )}
                 {PendingLeave?.map((leave) => {
                   return (
-                    <div className="flex justify-between w-full mb-2 bg-white/5 px-2 py-2 rounded-xl">
+                    <div className="flex justify-between w-full mb-2 bg-white/5 backdrop-blur-2xl px-2 py- rounded-xl">
                       <div className="flex items-center gap-6 ">
                         {!leave.profilePicture ? (
                           <FaUserCircle
@@ -412,7 +253,7 @@ const ManagerDashboard = () => {
                       <div className="space-x-6 ml-8 items-center flex">
                         <button
                           onClick={() => navigate("/leave")}
-                          className="flex items-center gap-3  px-4 cursor-pointer rounded-xl py-1 bg-slate-600 hover:bg-slate-700 font-bold"
+                          className="flex items-center gap-3  px-4 cursor-pointer rounded-xl py-1 bg-white/10 border border-slate-400 hover:bg-white/15 font-bold"
                         >
                           <FaEye /> View
                         </button>
@@ -423,8 +264,8 @@ const ManagerDashboard = () => {
               </div>
             </div>
           </section>
-          <section className="w-[30%]  p-2 rounded-xl h-auto  overflow-hidden  bg-slate-900 flex  flex-col">
-            <h1 className="text-2xl font-bold text-cyan-600">
+          <section className="w-[30%]   rounded-xl h-auto  overflow-hidden  bg-white/5  flex  flex-col border border-slate-600">
+            <h1 className="text-2xl text-center font-bold text-cyan-400  rounded-t-xl bg-white/5 backdrop-blur-2xl">
               Team Tasks Status
             </h1>
             <div className="flex w-full items-center justify-center mt-8 p-6">
@@ -432,10 +273,10 @@ const ManagerDashboard = () => {
                 className="w-64 h-64 rounded-full flex items-center justify-center"
                 style={{
                   background: `conic-gradient(
-        #06b6d4 0% 40%,
-        #2563eb 40% 70%,
-        #16a34a 70% 100%
-      )`,
+                      #06b6d4 0% 40%,
+                      #2563eb 40% 70%,
+                      #16a34a 70% 100%
+                    )`,
                 }}
               >
                 {/* Center Content */}

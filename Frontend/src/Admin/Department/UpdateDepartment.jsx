@@ -11,26 +11,28 @@ import { useEffect } from "react";
 import axios from "axios";
 import { updateDepartment, setDepartment } from "../../Redux/DepartmentSlice.js";
 const UpdateDepartment = () => {
+   const departmentData=useSelector(store=>store.department.department);
   const dispatch = useDispatch();
-  const [departmentName, setDepartmentName] = useState("");
+  const [departmentName, setDepartmentName] = useState("" );
   const [description, setDescription] = useState("");
-  const [DepartmentCode, setDepartmentCode] = useState();
+  const [departmentCode, setDepartmentCode] = useState();
   const [manager, setManager] = useState();
   const navigate = useNavigate();
   const [isManagerOpen, setIsManagerOpen] = useState(false);
   const [isDepartmentOpen, setIsDepartmentOpen] = useState(false);
   const [isDepartmentNameOpen, setIsDepartmentNameOpen] = useState(false);
  
-  const departmentData=useSelector(store=>store.department.department);
+ 
   const   ManagerData=useSelector(store=>store.manager.manager);     
   const {id} = useParams();
+  console.log(departmentName,departmentCode,manager,description)
   const updateDepartmentHandler = async () => {
     try {
       const res = await axios.patch(
         `http://localhost:5200/update-department/${id}`,
         {
           departmentName,
-          departmentCode: DepartmentCode,
+          departmentCode: departmentCode,
           description,
           manager,
         },
@@ -53,6 +55,12 @@ const UpdateDepartment = () => {
   return (
     <>
       <motion.div
+       style={{
+    backgroundImage: "url('/updateProfile2.avif')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
         initial={{
             opacity:0,y:0
         }}
@@ -62,9 +70,9 @@ const UpdateDepartment = () => {
         transition={{
             duration:0.6
         }}
-        className="text-white p-3 w-screen flex justify-center items-center h-screen bg-slate-950 "
+        className="text-white px-3 w-screen flex justify-center items-center h-screen bg-slate-950 "
       >
-        <div className="text-white p-3 w-[60%]  bg-slate-800  h-[97%] flex flex-col justify-evenly rounded-xl">
+        <div className="text-white p-3 w-[60%]  bg-white/5 backdrop-blur-xl border border-slate-600  h-[97%] flex flex-col justify-evenly rounded-xl">
           <button
             onClick={() => navigate(`/dept-details/${id}`)}
             className="flex items-center cursor-pointer gap-4 pb-8"
@@ -73,7 +81,7 @@ const UpdateDepartment = () => {
             <FaLeftLong /> Back{" "}
           </button>
 
-          <div className="w-full flex flex-col gap-8 p-4">
+          <div className="w-full flex flex-col gap-8 px-4">
             <div className="flex items-center gap-4">
               <FaUser size={45} />
               <div>
@@ -99,7 +107,7 @@ const UpdateDepartment = () => {
                   duration: 0.5,
                 }}
                   type="button"
-                  className="manager-select"
+                  className="w-full py-3 rounded-xl flex px-3 justify-between bg-white/5"
                   onClick={() => setIsDepartmentNameOpen(!isDepartmentNameOpen)}
                 >
                   <span>{departmentName || "Select department Name"}</span>
@@ -107,7 +115,7 @@ const UpdateDepartment = () => {
                 </motion.button>
 
                 {isDepartmentNameOpen && (
-                  <div className="dropdown-options">
+                  <div className="dropdown-options ">
                     {departmentData?.map((dept) => (
                       <div
                         key={dept?._id}
@@ -140,10 +148,10 @@ const UpdateDepartment = () => {
                   duration: 0.5,
                 }}
                   type="button"
-                  className="manager-select"
+                  className="w-full py-3 rounded-xl flex px-3 justify-between bg-white/5 "
                   onClick={() => setIsDepartmentOpen(!isDepartmentOpen)}
                 >
-                  <span>{DepartmentCode || "Select department code"}</span>
+                  <span>{departmentCode || "Select department code"}</span>
                   <span>⌄</span>
                 </motion.button>
 
@@ -154,7 +162,7 @@ const UpdateDepartment = () => {
                         key={dept?._id}
                         className="dropdown-option"
                         onClick={() => {
-                          setDepartment(`${dept?.departmentCode} `);
+                          setDepartmentCode(`${dept?.departmentCode} `);
                           setIsDepartmentOpen(false);
                         }}
                       >
@@ -181,7 +189,7 @@ const UpdateDepartment = () => {
                   duration: 0.5,
                 }}
                   type="button"
-                  className="manager-select"
+                  className="w-full py-3 rounded-xl flex px-3 justify-between bg-white/5"
                   onClick={() => setIsManagerOpen(!isManagerOpen)}
                 >
                   <span>{manager || "Select Manager"}</span>
@@ -247,12 +255,13 @@ const UpdateDepartment = () => {
               Cancel
             </motion.button>
             <motion.button
+            disabled={!manager || !departmentCode || !departmentName || !description}
               onClick={updateDepartmentHandler}
               whileTap={{
                 scale: 1.03,
                 boxShadow: "0px 0px 25px rgba(78, 180, 162, 0.7)",
               }}
-              className="border border-slate-600 px-4 py-2 cursor-pointer rounded-xl text-gray-400 font-bold"
+              className="border border-slate-600 disabled:text-gray-800 disabled:bg-gray-600 disabled:cursor-not-allowed px-4 py-2 cursor-pointer rounded-xl text-gray-200 font-bold"
             >
               {" "}
               <span className="text-xl">+</span> Create Department{" "}

@@ -42,7 +42,7 @@ import axios from "axios";
 const EmployeeProfile = () => {
   const { id } = useParams();
   const [empProfile, setEmpProfile] = useState("");
-  // console.log("emp profile ",empProfile);
+  console.log("emp profile ",empProfile);
   const dispatch = useDispatch();
   const [updateProfile, setUpdateprofile] = useState(false);
   
@@ -79,9 +79,15 @@ const EmployeeProfile = () => {
   return (
     <>
       <motion.div
+       style={{
+    backgroundImage: `url('/dashboard2.avif')`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
         initial={{
           opacity: 0,
-          y: 8,
+          y: 0,
         }}
         animate={{
           opacity: 1,
@@ -91,54 +97,54 @@ const EmployeeProfile = () => {
           duration: 0.3,
           ease: "easeOut",
         }}
-        className="w-screen h-screen  bg-slate-950"
+        className="w-screen h-screen overflow-hidden  "
       >
-        <div className="p-2 bg-slate-950 w-full h-auto rounded-xl">
-          <h1 className="flex font-bold  h-[2%] hover:text-cyan-400  rounded-xl px-2 text-white items-center gap-2 cursor-pointer">
-            {" "}
-            <FaArrowLeft
-              onClick={() => navigate("/all-employee")}
-              className=""
-              size={20}
-            />
-            Back to all employee
-          </h1>
-          <div className="w-full h-[95%]    flex flex-col rounded-xl">
+        <div className="px-2  w-full h-auto rounded-xl">
+         
+          <div className="w-full h-[95%]   mt-2 flex flex-col rounded-xl">
             <motion.div
               whileInView={{
                 boxShadow: "0px 0px 15px rgba(240, 243, 248, 0.6)",
               }}
-              className="flex w-full bg-slate-800 h-[35%] border border-slate-800 mt-1 px-4 py-2 justify-evenly rounded-xl  text-white "
-              style={{
-                backgroundImage: `url(${`/adminBackground.png`})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-              }}
+              className="flex w-full  h-[35%] border border-slate-800 mt-1 px-4 justify-between rounded-xl  text-white "
+             
             >
-              <div className="flex gap-8 w-[85%]  items-center ">
-                <div className=" min-w-[13%]">
-                  {empProfile?.profilePicture ? (
+               <button onClick={() => navigate("/all-employee")} className="flex h-fit  items-center mt-2 hover:text-cyan-400  rounded-xl px-2 text-white  justify-center gap-2 cursor-pointer">
+            {" "}
+            <FaArrowLeft
+              
+              className=""
+              size={19}
+            />
+           <span> Back </span>
+          </button>
+              <div className="flex gap-8 w-[88%] items-center  ">
+                <div className=" w-[15%]">
+                 
                     <img
-                      src={empProfile?.profilePicture}
+                      src={empProfile?.profilePicture || `${empProfile.gender==='MALE'?"/Male.png":'/Female.png'}`}
                       alt=""
-                      className="w-full bg-center object-cover h-45 border-4 border-gray-400 relative rounded-full  "
+                      className="w-[95%] bg-center object-cover h-45 border-4 border-gray-400 relative rounded-full  "
                     />
-                  ) : (
-                    <FaUserCircle
-                      size={180}
-                      style={{
-                        boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                      }}
-                      className=" border-4  border-gray-400 relative rounded-full  "
-                    />
-                  )}
+                 
                 </div>
 
-                <div className="flex flex-col gap-1  py-2 px-2">
-                  <h1 className="font-bold text-3xl text-cyan-500">
+                <div className="flex flex-col w-[80%] gap-1  py-2 px-2">
+                  <div className="flex justify-between">
+                    <h1 className="font-bold text-3xl text-cyan-500">
                     {empProfile?.name} {empProfile?.lastName}
                   </h1>
+                   <motion.button
+                whileHover={{
+                  scale: 1.03,
+                  boxShadow: "0px 0px 15px rgba(253, 58, 58, 0.7)",
+                }}
+                className=" w-50 gap-2 h-fit border  bg-red-600 border-red-800 cursor-pointer text-center text-white px-2 py-2 rounded-xl font-bold flex   items-center"
+              >
+                <FaTrash />
+                Delete Employee
+              </motion.button>
+                  </div>
                   <h1 className="font-bold">{empProfile?.designation}</h1>
                   <h1 className="flex gap-6">
                     {/* <span className="border font-semibold px-2 py-1 rounded-lg bg-blue-400 text-blue-600">
@@ -155,38 +161,11 @@ const EmployeeProfile = () => {
                   <h1 className="font-semibold w-full">{empProfile?.Bio}</h1>
                 </div>
               </div>
-              {/* <div className="w-[35%] flex flex-col items-center justify-center">
-                
-                <div className="flex flex-col font-bold mt-2 py-2 gap-2">
-                  <h1 className="flex items-center gap-4 mb-0.5">
-                    
-                    <FaEnvelope /> {empProfile?.email}
-                  </h1>
-                  <h1 className="flex items-center gap-4 mb-0.5">
-                    <FaPhone /> {empProfile?.phone}
-                  </h1>
-                  <h1 className="flex items-center gap-4 mb-0.5">
-                    <FaMapMarkerAlt /> {empProfile?.address}
-                  </h1>
-                  <h1 className="flex items-center gap-4 mb-0.5">
-                    <FaCalendarAlt />
-                    {formattedDate}
-                  </h1>
-                </div>
-              </div> */}
-              <motion.button
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0px 0px 15px rgba(253, 58, 58, 0.7)",
-                }}
-                className=" w-50 gap-2 h-fit border  bg-red-600 border-red-800 cursor-pointer text-center text-white px-2 py-2 rounded-xl font-bold flex   items-center"
-              >
-                <FaTrash />
-                Delete Employee
-              </motion.button>
+             
+             
             </motion.div>
 
-            <div className="w-full bg-slate-950 flex justify-evenly items-center text-gray-400 mt-2 ">
+            <div className="w-full  flex justify-evenly items-center text-gray-300 my-1.5 ">
               <motion.button
                 onClick={() => {
                   setPath_1("overview");
@@ -204,7 +183,7 @@ const EmployeeProfile = () => {
                       ease: "easeInOut",
                       duration: 0.5,
                     }}
-                    className="h-[2.5px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
+                    className="h-[2px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
                     layoutId="outline"
                   />
                 )}
@@ -226,7 +205,7 @@ const EmployeeProfile = () => {
                       ease: "easeInOut",
                       duration: 0.5,
                     }}
-                    className="h-[2.5px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
+                    className="h-[2px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
                     layoutId="outline"
                   />
                 )}
@@ -248,7 +227,7 @@ const EmployeeProfile = () => {
                       ease: "easeInOut",
                       duration: 0.5,
                     }}
-                    className="h-[2.5px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
+                    className="h-[2px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
                     layoutId="outline"
                   />
                 )}
@@ -270,7 +249,7 @@ const EmployeeProfile = () => {
                       ease: "easeInOut",
                       duration: 0.5,
                     }}
-                    className="h-[2.5px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
+                    className="h-[2px] left-0 right-0 -bottom-1.5 bg-gray-600 absolute"
                     layoutId="outline"
                   />
                 )}

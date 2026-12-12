@@ -13,11 +13,11 @@ const AllManagersProfile = () => {
   let cnt = 0;
   const navigate = useNavigate();
   const managersData = useSelector((store) => store.manager.manager);
-
+    console.log("mana",managersData)
   const [searchText, setSearchText] = useState("");
 
   const [searchedManager, setSearchedManager] = useState([]);
-  console.log("searchManager", searchedManager);
+  // console.log("searchManager", searchedManager);
 
   useEffect(() => {
     if (!searchText.trim()) {
@@ -34,7 +34,7 @@ const AllManagersProfile = () => {
         );
 
         setSearchedManager(res.data.searchedManager || []);
-        console.log("Search result:", res.data);
+        // console.log("Search result:", res.data);
       } catch (error) {
         console.log("Search error:", error);
         setSearchedManager([]);
@@ -45,32 +45,39 @@ const AllManagersProfile = () => {
   }, [searchText]);
 
   return (
-    <div className="w-screen h-screen">
+    <motion.div 
+    
+    style={{
+    backgroundImage: "url('/dashboard2.avif')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+     className="w-screen h-screen overflow-hidden text-white ">
       <NavBarHandler />
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 0,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.6,
-          ease: "easeOut",
-        }}
-        className="text-white  w-screen p-2 flex flex-col h-[76%] gap-2 items-center bg-slate-950"
-      >
-        <div className="flex justify-between w-screen items-center text-center">
-          <div className="w-[33%]"></div>
+      {/* <motion.div 
+       
+        
+        className="text-white  w-screen p-2 flex flex-col h-[90%] gap-2 items-center bg-slate-950"
+      > */}
+        <div className="flex justify-between w-screen h-[10%] items-center text-center pb-2 mt-2 mx-2">
+             <motion.button
+            onClick={() => navigate("/add-manager")}
+            whileHover={{
+              scale: 1.02,
+              boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
+            }}
+            className="mb-2 border font-bold  border-slate-600 px-2 py-1 rounded-lg cursor-pointer"
+          >
+            <span className="text-xl ">+</span> Add new manager
+          </motion.button>
           <h1 className="mt-1 text-2xl font-bold w-[33%]">All Managers</h1>
           <motion.div
             whileHover={{
               scale: 1.02,
               boxShadow: "0px 0px 15px rgba(194, 235, 238, 0.4)",
             }}
-            className="px-4 py-2 flex items-center mt-1 gap-2 mr-4 font-bold rounded-lg border-slate-700 bg-slate-800 border outline-none w-[33%] hover:z-50 "
+            className="px-4 py-2 flex items-center mt-1 gap-2 mr-4 font-bold rounded-lg border-slate-700 bg-white/5 border outline-none min-w-[33%] hover:z-50 "
           >
             <FaSearch size={20} />
             <input
@@ -82,24 +89,16 @@ const AllManagersProfile = () => {
             />
           </motion.div>
         </div>
-        <motion.div className="flex w-full">
-          <motion.button
-            onClick={() => navigate("/add-manager")}
-            whileHover={{
-              scale: 1.02,
-              boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
-            }}
-            className="mb-2 border font-bold  border-slate-600 px-2 py-1 rounded-lg cursor-pointer"
-          >
-            <span className="text-xl ">+</span> Add new manager
-          </motion.button>
-        </motion.div>
-        <motion.div className="flex   p-2  flex-wrap gap-8 w-full max-h-full overflow-y-auto custom-scrollbar">
+        {/* <motion.div className="flex w-full"> */}
+         
+        {/* </motion.div> */}
+        <motion.div className="flex   p-2  flex-wrap gap-8 w-full h-[80%] overflow-y-auto custom-scrollbar">
           {/* {employee profile card} */}
 
           {  Array.isArray(managersData) && 
           (searchedManager?.length?searchedManager : managersData) ?.map((m) => {
             cnt++;
+            
             return (
               <>
                 <motion.div
@@ -131,19 +130,19 @@ const AllManagersProfile = () => {
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
                   }}
-                  className="rounded-lg border-l   border-r border-slate-600 p-4 min-w-[18.2%] h-auto"
+                  className="rounded-lg border-l-2 backdrop-blur-xs  border-r-2 border-slate-500 p-4 min-w-[18.2%] h-auto"
                 >
                   <motion.div className="flex flex-col mb-2 items-center gap-3 justify-between">
-                    {m.profilePicture ? (
+                   
                       <div className="flex items-center justify-between min-w-0  w-full">
                         <div></div>
                         <motion.img
                           whileInView={{
                             boxShadow: "0px 0px 18px rgba(249, 166, 166, 0.7)",
                           }}
-                          src={m.profilePicture}
+                          src={m.profilePicture || `${m.gender==='MALE'? '/Male.png':'/Female.png'}`}
                           alt=""
-                          className="h-25 w-25 border rounded-lg ml-12 object-cover  object-fit "
+                          className="h-30 w-30 border rounded-full ml-12 object-cover  object-fit "
                         />
                         <motion.button
                           whileHover={{
@@ -158,24 +157,7 @@ const AllManagersProfile = () => {
                           View
                         </motion.button>
                       </div>
-                    ) : (
-                      <div className="flex items-center justify-between min-w-0  w-full">
-                        <div></div>
-                        <FaUserCircle className="h-25 w-25 rounded-lg ml-12 object-cover  object-fit " />
-                        <motion.button
-                          whileHover={{
-                            scale: 1.03,
-                            boxShadow: "0px 0px 15px rgba(83, 189, 234, 0.7)",
-                          }}
-                          onClick={() => navigate(`/manager-profile/${m?._id}`)}
-                          className=" flex items-center gap-2 cursor-pointer px-2 py-1 rounded-xl"
-                        >
-                          {" "}
-                          <FaEye />
-                          View
-                        </motion.button>
-                      </div>
-                    )}
+                   
 
                     <div className="flex">
                       <h1 className="font-black text-3xl mb-2 text-cyan-600">
@@ -212,9 +194,8 @@ const AllManagersProfile = () => {
             );
           })}
         </motion.div>
-      </motion.div>
-      <Footer />
-    </div>
+     
+    </motion.div>
   );
 };
 export default AllManagersProfile;

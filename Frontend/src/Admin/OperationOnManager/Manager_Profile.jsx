@@ -23,8 +23,9 @@ import { teamMembers } from "../../data.js";
 import axios from "axios";
 import DeleteWarning from "./DeleteWarning.jsx";
 
+
 const ManagerProfile = () => {
-  
+
   const [manager, setManager] = useState("");
 
   const navigate = useNavigate();
@@ -53,6 +54,18 @@ const ManagerProfile = () => {
     };
     fetch();
   }, [id]);
+  const [managerTeams,setManagersTeams]=useState([]);
+  
+  useEffect(()=>{
+    const fetchTeam=async()=>{
+      const res=await axios.get(`http://localhost:5200/get-manager-team/${id}`,{withCredentials:true});
+      console.log("res in managerteam",res);
+      if(res.data.success){
+        setManagersTeams(res.data.teams);
+      }
+    }
+    fetchTeam();
+  },[])
 
   const stats = [
     {
@@ -93,13 +106,19 @@ const ManagerProfile = () => {
 
   return (
     <motion.div
+     style={{
+    backgroundImage: "url('/dashboard2.avif')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
       initial={{ opacity: 0, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-white"
+      className="flex h-dvh w-full flex-col overflow-hidden bg-white/5 backdrop-blur-xl border border-slate-600 text-white"
     >
       {/* FIXED BACK BUTTON */}
-      <header className="flex shrink-0 items-center border-b   border-slate-800 bg-slate-950 px-4 py-1">
+      <header className="flex shrink-0 items-center border-b   border-slate-800 bg-white/5 backdrop-blur-xl border border-slate-600 px-4 py-1">
         <button
           onClick={() => navigate("/all-manager")}
           className="flex items-center gap-2 font-bold text-white cursor-pointer  hover:text-blue-400"
@@ -110,35 +129,27 @@ const ManagerProfile = () => {
       </header>
 
       {/* FIXED PROFILE + STATS */}
-      <section className="shrink-0 space-y-3 p-3">
+      <section className="shrink-0 space-y-1 p-3">
         {/* MANAGER PROFILE */}
         <motion.div
           whileInView={{
             boxShadow: "0px 0px 15px rgba(244, 240, 240, 0.6)",
           }}
-          className="flex  gap-5 rounded-xl border bg-cover object-cover border-slate-700 bg-slate-800 px-6 py-3 lg:flex-row lg:items-center lg:justify-between"
-          style={{
-            backgroundImage: `url(${"/adminBackground.png"})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
+          className="flex  gap-5 rounded-xl border bg-cover object-cover border-slate-700  px-6 py-3 lg:flex-row lg:items-center lg:justify-between"
+          
         >
           {/* Left profile details */}
           <div className="flex min-w-0 items-center gap-4">
-            {manager.profilePicture ? (
+            
               <motion.img
                 whileInView={{
                   boxShadow: "0px 0px 12px rgba(44, 154, 238, 0.7)",
                 }}
-                src={manager.profilePicture}
+                src={manager.profilePicture || `${manager.gender==='MALE'?'/Male.png':'/Female.png'}`}
                 alt=""
                 className="shrink-0 text-gray-300 h-52 w-52 border-4 border-gray-600 rounded-full object-cover"
               />
-            ) : (
-              <FaUserCircle className="shrink-0 text-gray-300 h-45 w-45 border-4 border-gray-600 rounded-full" />
-            )}
-
+          
             <div className="min-w-0">
               <h1 className="text-3xl font-bold text-cyan-400">
                 {manager?.name} {manager?.lastName}
@@ -225,7 +236,7 @@ const ManagerProfile = () => {
           {stats.map((stat) => (
             <div
               key={stat.title}
-              className={`flex min-w-0 items-center gap-3 rounded-xl border border-white/10 p-3 sm:gap-4 sm:p-4 ${stat.style}`}
+              className={`flex min-w-0 bg-white/5 backdrop-blur-xl items-center gap-3 rounded-xl border border-white/10 px-3 sm:gap-4 sm:px-4 `}
             >
               <div className="shrink-0">{stat.icon}</div>
 
@@ -246,7 +257,7 @@ const ManagerProfile = () => {
       {/* ONLY THIS LOWER AREA USES THE REMAINING HEIGHT */}
       <main className="grid flex-1 grid-cols-2 gap-3 overflow-hidden px-3 pb-3 ">
         {/* TEAM MEMBERS PANEL */}
-        <section className="flex  flex-col  overflow-hidden rounded-xl border border-slate-700 bg-slate-800">
+        <section className="flex  flex-col  overflow-hidden rounded-xl border border-slate-700 bg-white/5 backdrop-blur-xl">
           {/* Fixed panel header */}
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-700 px-4 py-3">
             <div className="flex min-w-0 items-center gap-2">
@@ -254,14 +265,14 @@ const ManagerProfile = () => {
 
               <h2 className="text-lg font-bold sm:text-xl">Team Members</h2>
 
-              <span className="rounded-full bg-slate-600 px-2 text-sm font-bold">
-                {teamMembers.length}
+              <span className="rounded-full bg-white/10 px-2 text-sm font-bold">
+                {managerTeams.length}
               </span>
             </div>
 
             <button
               onClick={() => setShowAllteamMember((previous) => !previous)}
-              className="shrink-0 rounded-lg border border-slate-600 px-3 py-2 text-sm font-bold text-blue-400 transition hover:bg-slate-700"
+              className="shrink-0 rounded-lg border border-slate-400 px-3 py-2 text-sm font-bold text-gray-400 transition hover:bg-white/10"
             >
               {showAllteamMember ? "Show Less" : "View All"}
             </button>
@@ -269,19 +280,19 @@ const ManagerProfile = () => {
 
           {/* ONLY TEAM MEMBER LIST SCROLLS */}
           <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
-            {visibleTeamMembers.map((member) => (
+            {managerTeams?.map((member) => (
               <div
                 key={member.EMPId}
                 className="flex items-center justify-between gap-3 border-b border-slate-700/70 px-4 py-3 transition hover:bg-slate-700/40"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <FaUserCircle className="shrink-0 text-slate-300" size={42} />
+                 <img src={member.profilePicture || `${member.gender==='MALE'?'/Male.png':'/Female.png'}`} alt="#" className="w-16 h-16 border border-white/15 object-cover bg-center rounded-full" />
 
                   <div className="min-w-0 ">
-                    <h3 className="truncate font-semibold  ">{member.name}</h3>
+                    <h3 className="truncate font-bold text-cyan-400  ">{member.name}</h3>
 
                     <p className="truncate text-sm text-slate-400">
-                      {member.role}
+                      {member.designation}
                     </p>
 
                     <p className="text-xs text-slate-500">{member.EMPId}</p>
@@ -310,7 +321,7 @@ const ManagerProfile = () => {
         </section>
 
         {/* TASKS OVERVIEW PANEL */}
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-800">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-slate-700 bg-white/5 backdrop-blur-xl">
           {/* Fixed panel header */}
           <div className="flex shrink-0 items-center justify-between border-b border-slate-700 px-4 py-3">
             <div className="flex items-center gap-2">
@@ -320,7 +331,7 @@ const ManagerProfile = () => {
             </div>
 
             <button
-              onClick={() => navigate("/all-task")}
+            
               className="flex items-center gap-2 rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold text-blue-400 transition hover:bg-slate-700"
             >
               <FaEdit />
@@ -351,23 +362,23 @@ const ManagerProfile = () => {
               </div>
             ))}
 
-            <div className="rounded-lg border border-slate-700 bg-slate-900/50 p-4">
+            <div className="rounded-lg border border-slate-700 bg-white/15 p-4">
               <h3 className="font-bold">Task Summary</h3>
 
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-lg bg-slate-800 p-3">
+                <div className="rounded-lg bg-white/5 border border-slate-600 backdrop-blur-lg p-3">
                   <p className="text-xl font-bold">28</p>
-                  <p className="text-xs text-slate-400">Total</p>
+                  <p className="text-xs text-slate-100">Total</p>
                 </div>
 
-                <div className="rounded-lg bg-slate-800 p-3">
-                  <p className="text-xl font-bold text-yellow-400">6</p>
-                  <p className="text-xs text-slate-400">Pending</p>
+                <div className="rounded-lg bg-white/5 border border-slate-600 backdrop-blur-lg p-3">
+                  <p className="text-xl font-bold text-slate-100">6</p>
+                  <p className="text-xs text-slate-100">Pending</p>
                 </div>
 
-                <div className="rounded-lg bg-slate-800 p-3">
-                  <p className="text-xl font-bold text-green-400">22</p>
-                  <p className="text-xs text-slate-400">Completed</p>
+                <div className="rounded-lg bg-white/5 border border-slate-600 backdrop-blur-lg p-3">
+                  <p className="text-xl font-bold text-slate-100">22</p>
+                  <p className="text-xs text-slate-100">Completed</p>
                 </div>
               </div>
             </div>

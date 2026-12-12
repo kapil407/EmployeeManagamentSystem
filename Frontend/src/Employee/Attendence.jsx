@@ -1,8 +1,6 @@
 import { useState } from "react";
 import EmployeeSideBar from "../Employee/EmployeeSideBar";
-
 import {
-  FaCalendarCheck,
   FaCalendarAlt,
   FaCheckCircle,
   FaClock,
@@ -12,142 +10,58 @@ import {
   FaChevronRight,
   FaCircle,
 } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; // Agar 'motion' package use kar rahe ho toh "motion/react" kar lena
+import useFetchMyAttendence from "../Hooks/useFetchMyAttendence";
 
 const EmpAttendence = () => {
+  
   const [currentDate, setCurrentDate] = useState(new Date());
-
   const [selectedDate, setSelectedDate] = useState(null);
 
-  // Demo attendance records
-  const attendanceData = {
-    "2026-10-01": {
-      status: "Present",
-      checkIn: "09:05 AM",
-      checkOut: "06:10 PM",
-      hours: "09h 05m",
-    },
-    "2026-10-02": {
-      status: "Present",
-      checkIn: "09:10 AM",
-      checkOut: "06:00 PM",
-      hours: "08h 50m",
-    },
-    "2026-10-05": {
-      status: "Present",
-      checkIn: "09:00 AM",
-      checkOut: "06:15 PM",
-      hours: "09h 15m",
-    },
-    "2026-10-06": {
-      status: "Present",
-      checkIn: "09:15 AM",
-      checkOut: "06:00 PM",
-      hours: "08h 45m",
-    },
-    "2026-10-07": {
-      status: "Present",
-      checkIn: "09:05 AM",
-      checkOut: "06:05 PM",
-      hours: "09h 00m",
-    },
-    "2026-10-08": {
-      status: "Half Day",
-      checkIn: "09:00 AM",
-      checkOut: "01:00 PM",
-      hours: "04h 00m",
-    },
-    "2026-10-09": {
-      status: "Present",
-      checkIn: "09:10 AM",
-      checkOut: "06:00 PM",
-      hours: "08h 50m",
-    },
-    "2026-10-12": {
-      status: "Present",
-      checkIn: "09:00 AM",
-      checkOut: "06:00 PM",
-      hours: "09h 00m",
-    },
-    "2026-10-13": {
-      status: "Present",
-      checkIn: "09:05 AM",
-      checkOut: "06:10 PM",
-      hours: "09h 05m",
-    },
-    "2026-10-14": {
-      status: "Present",
-      checkIn: "09:15 AM",
-      checkOut: "06:00 PM",
-      hours: "08h 45m",
-    },
-    "2026-10-15": { status: "Absent", checkIn: "-", checkOut: "-", hours: "-" },
-    "2026-10-16": {
-      status: "Present",
-      checkIn: "09:00 AM",
-      checkOut: "06:00 PM",
-      hours: "09h 00m",
-    },
-    "2026-10-19": {
-      status: "Present",
-      checkIn: "09:05 AM",
-      checkOut: "06:10 PM",
-      hours: "09h 05m",
-    },
-    "2026-10-20": {
-      status: "Present",
-      checkIn: "09:10 AM",
-      checkOut: "06:00 PM",
-      hours: "08h 50m",
-    },
-    "2026-10-21": {
-      status: "Present",
-      checkIn: "09:00 AM",
-      checkOut: "06:00 PM",
-      hours: "09h 00m",
-    },
-    "2026-10-22": {
-      status: "Present",
-      checkIn: "09:05 AM",
-      checkOut: "06:05 PM",
-      hours: "09h 00m",
-    },
-    "2026-10-23": {
-      status: "Present",
-      checkIn: "09:10 AM",
-      checkOut: "06:00 PM",
-      hours: "08h 50m",
-    },
-    "2026-10-26": {
-      status: "Present",
-      checkIn: "09:00 AM",
-      checkOut: "06:00 PM",
-      hours: "09h 00m",
-    },
-    "2026-10-27": {
-      status: "Present",
-      checkIn: "09:05 AM",
-      checkOut: "06:10 PM",
-      hours: "09h 05m",
-    },
-    "2026-10-28": {
-      status: "Present",
-      checkIn: "09:00 AM",
-      checkOut: "06:00 PM",
-      hours: "09h 00m",
-    },
+  const rawAttendance = useFetchMyAttendence() || [];
+
+  // Helper: ISO time ko IST readable format mein badalne ke liye
+  const formatTime = (isoString) => {
+    if (!isoString) return "-";
+    return new Date(isoString).toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
   };
 
+  // Helper: checkIn aur checkOut se working hours nikalne ke liye
+  const calculateHours = (checkIn, checkOut) => {
+    if (!checkIn || !checkOut) return "-";
+    const diffMs = new Date(checkOut) - new Date(checkIn);
+    if (diffMs <= 0) return "-";
+    const totalMinutes = Math.floor(diffMs / 60000);
+    const hrs = String(Math.floor(totalMinutes / 60)).padStart(2, "0");
+    const mins = String(totalMinutes % 60).padStart(2, "0");
+    return `${hrs}h ${mins}m`;
+  };
+
+  // Array ko Date-keyed Object mein convert karo ("2026-11-18": { ... })
+  const attendanceData = Array.isArray(rawAttendance)
+    ? rawAttendance.reduce((acc, item) => {
+        if (!item?.date) return acc;
+        const key = item.date.split("T")[0];
+        acc[key] = {
+          status: item.status,
+          checkIn: formatTime(item.checkIn),
+          checkOut: formatTime(item.checkOut),
+          hours: calculateHours(item.checkIn, item.checkOut),
+        };
+        return acc;
+      }, {})
+    : rawAttendance;
+
+  // Calendar & Date Calculations (Ye missing tha!)
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
-
-  const monthName = currentDate.toLocaleString("en-US", {
-    month: "long",
-  });
-
+  const monthName = currentDate.toLocaleString("en-US", { month: "long" });
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const firstDay = new Date(year, month, 1).getDay();
-
   const today = new Date();
 
   const dateKey = (day) =>
@@ -163,6 +77,7 @@ const EmpAttendence = () => {
     setSelectedDate(null);
   };
 
+  // Current month ke records filter aur sort karo
   const records = Object.entries(attendanceData)
     .filter(([date]) =>
       date.startsWith(`${year}-${String(month + 1).padStart(2, "0")}`),
@@ -176,7 +91,7 @@ const EmpAttendence = () => {
     ([, data]) => data.status === "Absent",
   ).length;
   const halfDays = records.filter(
-    ([, data]) => data.status === "Half Day",
+    ([, data]) => data.status === "Half-Day" || data.status === "Half Day",
   ).length;
 
   const totalDays = presentDays + absentDays + halfDays;
@@ -193,10 +108,11 @@ const EmpAttendence = () => {
         return "bg-green-600 hover:bg-green-500 text-white";
       case "Absent":
         return "bg-red-600 hover:bg-red-500 text-white";
+      case "Half-Day":
       case "Half Day":
         return "bg-yellow-500 hover:bg-yellow-400 text-black";
       default:
-        return "bg-slate-700 hover:bg-slate-600 text-white";
+        return "bg-slate-700 hover:bg-white/5 text-white";
     }
   };
 
@@ -205,56 +121,72 @@ const EmpAttendence = () => {
     : null;
 
   return (
-    <div className="min-h-screen w-full flex bg-slate-900">
+    <div
+      style={{
+        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+      className="h-screen w-full flex bg-white/5 overflow-hidden"
+    >
       <EmployeeSideBar />
 
-      <motion.main 
-      initial={{
-        opacity:0,y:0
-      }}
-      whileInView={{opacity:1,y:0}}
-      transition={{
-        duration:.4
-      }}
-      className="flex-1 min-w-0 p-2">
-        <div className="border border-slate-700 bg-slate-800 rounded-xl p-2">
+      <motion.main
+        initial={{ opacity: 0, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="flex m-1 w-full"
+      >
+        <div className="border border-slate-700 bg-white/5 rounded-xl px-2 py-2 w-full h-full">
           {/* Page Heading */}
           <header className="mb-1">
             <h1 className="text-3xl font-bold text-cyan-400">My Attendance</h1>
-
             <p className="text-gray-400 text-sm mt-1">
               Track your attendance and working hours.
             </p>
           </header>
 
           {/* Summary Cards */}
-          <section className="flex gap-6 mb-1 w-full">
-            <div className=" bg-slate-500/15 flex items-center gap-8 px-3 py-1 rounded-xl justify-center w-[24%]">
-              <FaCheckCircle size={45} className="text-green-400 bg-green-500/15 p-2 rounded-xl" />
+          <section className="flex gap-6 mb-2 w-full">
+            <div className="bg-slate-500/15 border border-slate-600 flex items-center gap-8 px-3 py-3 rounded-xl justify-center w-[24%]">
+              <FaCheckCircle
+                size={65}
+                className="text-green-400 bg-green-500/15 p-2 rounded-xl"
+              />
               <div className="flex flex-col text-slate-100">
                 <span className="text-xl font-bold">Present Days</span>
                 <span className="text-2xl font-bold">{presentDays}</span>
               </div>
             </div>
 
-            <div className="text-red-400 bg-slate-500/15 justify-center rounded-xl flex items-center gap-8 px-3 py-1 w-[24%]">
-              <FaClock size={45} className="text-green-400 bg-green-500/15 p-2 rounded-xl" />
+            <div className="bg-slate-500/15 border border-slate-600 justify-center rounded-xl flex items-center gap-8 px-3 py-1 w-[24%]">
+              <FaClock
+                size={65}
+                className="text-red-400 bg-red-500/15 p-2 rounded-xl"
+              />
               <div className="flex flex-col text-slate-100">
                 <span className="text-xl font-bold">Absent Days</span>
                 <span className="text-2xl font-bold">{absentDays}</span>
               </div>
             </div>
 
-            <div className="text-red-400 bg-slate-500/15 flex items-center rounded-xl gap-3 px-3 py-1 w-[24%] gap-8 justify-center">
-              <FaCoffee size={45} className="text-yellow-400 bg-yellow-500/15 p-2 rounded-xl" />
+            <div className="bg-slate-500/15 border border-slate-600 flex items-center rounded-xl px-3 py-1 w-[24%] gap-8 justify-center">
+              <FaCoffee
+                size={65}
+                className="text-yellow-400 bg-yellow-500/15 p-2 rounded-xl"
+              />
               <div className="flex flex-col text-slate-100">
                 <span className="text-xl font-bold">Half Days</span>
                 <span className="text-2xl font-bold">{halfDays}</span>
               </div>
             </div>
 
-            <div className="text-red-400 bg-slate-500/15 flex items-center rounded-xl gap-8 justify-center px-3 py-1 w-[24%]">
-              <FaCalendarAlt size={45} className="text-blue-400 bg-blue-500/15 p-2 rounded-xl" />
+            <div className="bg-slate-500/15 border border-slate-600 flex items-center rounded-xl gap-8 justify-center px-3 py-1 w-[24%]">
+              <FaCalendarAlt
+                size={65}
+                className="text-blue-400 bg-blue-500/15 p-2 rounded-xl"
+              />
               <div className="flex flex-col text-slate-100">
                 <span className="text-xl font-bold">Total Marked Days</span>
                 <span className="text-2xl font-bold">{totalDays}</span>
@@ -265,12 +197,11 @@ const EmpAttendence = () => {
           {/* Main Grid */}
           <section className="grid grid-cols-1 xl:grid-cols-2 gap-2">
             {/* Calendar */}
-            <div className="bg-slate-700 rounded-xl p-2">
+            <div className="bg-white/5 backdrop-blur-sm rounded-xl p-2 h-[93%]">
               <header className="flex justify-between items-center border-b border-slate-600 pb-1">
                 <h2 className="text-xl font-bold text-white">
                   Attendance Calendar
                 </h2>
-
                 <span className="text-xs text-gray-400">Monthly View</span>
               </header>
 
@@ -278,7 +209,7 @@ const EmpAttendence = () => {
               <div className="flex items-center justify-between my-1">
                 <button
                   onClick={previousMonth}
-                  className="p-1 rounded-lg bg-slate-600 text-white hover:bg-slate-500"
+                  className="p-1 rounded-lg bg-white/5 text-white hover:bg-slate-500"
                 >
                   <FaChevronLeft />
                 </button>
@@ -289,7 +220,7 @@ const EmpAttendence = () => {
 
                 <button
                   onClick={nextMonth}
-                  className="p-1 rounded-lg bg-slate-600 text-white hover:bg-slate-500"
+                  className="p-1 rounded-lg bg-white/5 text-white hover:bg-slate-500"
                 >
                   <FaChevronRight />
                 </button>
@@ -301,7 +232,7 @@ const EmpAttendence = () => {
                   (day) => (
                     <span
                       key={day}
-                      className="text-gray-400 text-xs  font-semibold"
+                      className="text-gray-400 text-xs font-semibold"
                     >
                       {day}
                     </span>
@@ -331,7 +262,7 @@ const EmpAttendence = () => {
                       key={day}
                       onClick={() => setSelectedDate(day)}
                       className={`
-                        p-3 rounded-lg flex items-center justify-center
+                        p-3 rounded-lg flex items-center justify-center bg-white/15 backdrop-blur-xl
                         text-xs sm:text-base font-semibold transition
                         ${getColor(status)}
                         ${isToday ? "ring-1 ring-blue-400 ring-offset-1 ring-offset-slate-700" : ""}
@@ -354,7 +285,7 @@ const EmpAttendence = () => {
 
               {/* Selected Date Details */}
               {selectedDate && (
-                <div className="mt-1 bg-slate-800 rounded-lg p-2">
+                <div className="mt-1 bg-white/5 rounded-lg p-2">
                   <h3 className="font-bold text-white mb-1">
                     {selectedDate} {monthName} {year}
                   </h3>
@@ -401,7 +332,7 @@ const EmpAttendence = () => {
             {/* Monthly Summary + History */}
             <div className="flex flex-col gap-1.5">
               {/* Monthly Summary */}
-              <div className="bg-slate-700 rounded-xl px-2 py-1">
+              <div className="bg-white/5 rounded-xl px-2 py-1">
                 <h2 className="text-xl font-bold text-white mb-5">
                   This Month Summary
                 </h2>
@@ -411,14 +342,13 @@ const EmpAttendence = () => {
                   <div
                     className="w-40 h-40 rounded-full flex items-center justify-center shrink-0"
                     style={{
-                      background: `conic-gradient(#22c55e ${percentage}%, #334155 0)`,
+                      background: `conic-gradient(#22c55e ${percentage}%, #cfe0f8 0)`,
                     }}
                   >
-                    <div className="w-32 h-32 bg-slate-800 rounded-full flex flex-col items-center justify-center">
+                    <div className="w-32 h-32 bg-slate-900/80 rounded-full flex flex-col items-center justify-center">
                       <h1 className="text-3xl font-bold text-white">
                         {percentage}%
                       </h1>
-
                       <p className="text-gray-400 text-xs">Attendance</p>
                     </div>
                   </div>
@@ -450,7 +380,7 @@ const EmpAttendence = () => {
               </div>
 
               {/* Attendance History */}
-              <div className="bg-slate-700 rounded-xl px-2 flex-1">
+              <div className="bg-white/5 backdrop-blur-sm rounded-xl px-2 flex flex-col h-[51.5%]">
                 <header className="flex justify-between items-center mb-4">
                   <h2 className="text-xl font-bold text-white">
                     Attendance History
@@ -461,21 +391,19 @@ const EmpAttendence = () => {
                   </button>
                 </header>
 
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm min-w-[450px]">
-                    <thead>
-                      <tr className="bg-slate-600 text-gray-200">
-                        <th className="p-3">Date</th>
-                        <th className="p-3">Status</th>
-                        <th className="p-3">Work Hours</th>
-                      </tr>
-                    </thead>
+                <div className="bg-white/5 text-white flex px-3 justify-between backdrop-blur-sm">
+                  <span className="w-[35%]">Date</span>
+                  <span className="w-[30%]">Status</span>
+                  <span className="w-[30%]">Work Hours</span>
+                </div>
 
+                <div className="overflow-x-auto overflow-auto h-[80%] rounded-b-xl custom-scrollbar">
+                  <table className="w-full text-left text-sm min-w-[450px]">
                     <tbody>
                       {records.slice(0, 6).map(([date, data]) => (
                         <tr
                           key={date}
-                          className="border-b border-slate-600 text-white"
+                          className="border-b border-slate-600 text-white bg-white/5 backdrop-blur-sm"
                         >
                           <td className="p-3">
                             {new Date(date + "T00:00:00").toLocaleDateString(
@@ -491,10 +419,15 @@ const EmpAttendence = () => {
                           <td className="p-3">
                             <span
                               className={`px-2 py-1 rounded-full text-xs font-semibold
-                              ${data.status === "Present" ? "bg-green-600" : ""}
-                              ${data.status === "Absent" ? "bg-red-600" : ""}
-                              ${data.status === "Half Day" ? "bg-yellow-500 text-black" : ""}
-                            `}
+                                ${data.status === "Present" ? "bg-green-600" : ""}
+                                ${data.status === "Absent" ? "bg-red-600" : ""}
+                                ${
+                                  data.status === "Half-Day" ||
+                                  data.status === "Half Day"
+                                    ? "bg-yellow-500 text-black"
+                                    : ""
+                                }
+                              `}
                             >
                               {data.status}
                             </span>
@@ -526,18 +459,6 @@ const EmpAttendence = () => {
   );
 };
 
-// Summary Card Component
-const SummaryCard = ({ title, count, icon, color, bg }) => (
-  <div className="bg-slate-700 rounded-xl p-4 flex items-center gap-4">
-    <div className={`p-4 rounded-full text-2xl ${color} ${bg}`}>{icon}</div>
-
-    <div>
-      <p className="text-gray-300 text-sm">{title}</p>
-      <h2 className="text-3xl font-bold text-white">{count}</h2>
-    </div>
-  </div>
-);
-
 // Calendar Legend
 const Legend = ({ color, label }) => (
   <span className="flex items-center gap-2 text-gray-300 text-xs">
@@ -553,7 +474,6 @@ const SummaryRow = ({ color, label, count }) => (
       <FaCircle className={color} />
       {label}
     </span>
-
     <span className="font-bold text-white">{count}</span>
   </div>
 );

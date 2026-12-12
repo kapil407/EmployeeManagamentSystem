@@ -21,6 +21,7 @@ import { addLeave, setLeave } from "../Redux/LeaveSlice";
 import { toast } from "react-toastify";
 
 const EmpApplyLeave = () => {
+  
   const [flage, setFlage] = useState(false);
 
   const [leaveType, setLeaveType] = useState("");
@@ -188,7 +189,14 @@ const EmpApplyLeave = () => {
   };
 
   return (
-    <div className="h-screen w-screen flex bg-slate-900">
+    <div 
+    style={{
+        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    className="h-screen w-screen flex ">
       <EmployeeSideBar />
 
       <motion.main
@@ -200,9 +208,9 @@ const EmpApplyLeave = () => {
         transition={{
           duration: 0.4,
         }}
-        className="flex w-full h-full bg-slate-900-600 overflow-hidden  p-2 "
+        className="flex w-full h-full bg-white/5 overflow-hidden  p-2 "
       >
-        <div className="border w-full  border-slate-700 bg-slate-800 rounded-xl px-2 py-1">
+        <div className="border w-full  border-slate-700 bg-white/5 rounded-xl px-2 py-1">
           {/* Page Header */}
           <header className="mb-1">
             <h1 className="text-3xl font-bold text-cyan-400">Apply Leave</h1>
@@ -212,22 +220,7 @@ const EmpApplyLeave = () => {
             </p>
           </header>
 
-          {/* Banner */}
-          <section className="bg-gradient-to-r from-blue-900 to-indigo-900 border border-blue-800 rounded-xl px-3  flex items-center justify-between mb-1">
-            <div className="flex items-center gap-4 py-1">
-              <FaCalendarAlt className="text-4xl text-blue-300" />
-
-              <div>
-                <h2 className="text-xl font-bold text-white">
-                  Apply for Leave
-                </h2>
-
-                <p className="text-blue-200 text-sm">
-                  Manage your leave applications.
-                </p>
-              </div>
-            </div>
-          </section>
+         
 
           {/* Leave Balance */}
           <section className="mb-1.5">
@@ -240,7 +233,7 @@ const EmpApplyLeave = () => {
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
-              <div className="bg-slate-700 flex items-center gap-4 justify-center text-white rounded-xl">
+              <div className="bg-white/5 backdrop-blur-sm border border-slate-600 flex items-center gap-4 justify-center text-white rounded-xl">
                 <FaUmbrellaBeach
                   size={50}
                   className="text-green-400 bg-green-500/15 p-2 rounded-xl"
@@ -254,7 +247,7 @@ const EmpApplyLeave = () => {
                 </div>
               </div>
 
-              <div className="bg-slate-700 flex items-center gap-4 justify-center text-white rounded-xl">
+              <div className="bg-white/5 backdrop-blur-sm border border-slate-600 flex items-center gap-4 justify-center text-white rounded-xl">
                 <FaBriefcaseMedical
                   size={50}
                   className="text-purple-400 bg-purple-500/15 p-2 rounded-xl"
@@ -268,7 +261,7 @@ const EmpApplyLeave = () => {
                 </div>
               </div>
 
-              <div className="bg-slate-700 flex items-center gap-4 justify-center text-white rounded-xl">
+              <div className="bg-white/5 backdrop-blur-sm border border-slate-600 flex items-center gap-4 justify-center text-white rounded-xl">
                 <FaLayerGroup
                   size={50}
                   className="text-blue-400 bg-blue-500/15 p-2 rounded-xl"
@@ -282,7 +275,7 @@ const EmpApplyLeave = () => {
                 </div>
               </div>
 
-              <div className="bg-slate-700 flex items-center gap-4 py-1 justify-center text-white rounded-xl">
+              <div className="bg-white/5 backdrop-blur-sm border border-slate-600 flex items-center gap-4 py-1 justify-center text-white rounded-xl">
                 <FaCalendarCheck
                   size={50}
                   className="text-yellow-400 bg-yellow-500/15 p-2 rounded-xl"
@@ -299,14 +292,14 @@ const EmpApplyLeave = () => {
           </section>
 
           {/* Main Content */}
-          <section className="grid grid-cols-1 xl:grid-cols-2 gap-2 h-[82%] ">
+          <section className="grid grid-cols-1 xl:grid-cols-2 gap-2    h-[73%] rounded-xl ">
             {/* Apply Form */}
-            <div className="bg-slate-700 rounded-xl px-3 py-2 h-[81.5%]">
+            <div className="bg-white/5 rounded-xl px-3 py-2 h-full">
               <h2 className="text-xl font-bold text-white  pb-1 mb-1">
                 Apply New Leave
               </h2>
 
-              <form onSubmit={ApplyLeaveHandler} className="space-y-1.5">
+              <form onSubmit={ApplyLeaveHandler} className="space-y-1.5 h-full">
                 {/* Leave Type */}
                 <div>
                   <label className="text-white text-sm font-semibold block mb-1">
@@ -317,12 +310,12 @@ const EmpApplyLeave = () => {
                     value={leaveType}
                     onChange={(e) => setLeaveType(e.target.value)}
                     required
-                    className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-white outline-none focus:border-cyan-400"
+                    className="w-full bg-white/5 backdrop-blur-sm border border-white/15 rounded-lg px-3 py-1.5 text-white outline-none focus:border-cyan-400"
                   >
-                    <option value="">Select Leave Type</option>
-                    <option value="Casual">Casual Leave</option>
-                    <option value="Sick">Sick Leave</option>
-                    <option value="Earned">Earned Leave</option>
+                    <option  className="text-gray-600 font-bold" value="">Select Leave Type</option >
+                    <option  className="text-gray-600 font-bold" value="Casual">Casual Leave</option >
+                    <option  className="text-gray-600 font-bold" value="Sick">Sick Leave</option >
+                    <option  className="text-gray-600 font-bold" value="Earned">Earned Leave</option >
                   </select>
                 </div>
 
@@ -344,7 +337,7 @@ const EmpApplyLeave = () => {
                         }
                       }}
                       required
-                      className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-white outline-none focus:border-cyan-400"
+                      className="w-full bg-white/5 border border-white/15 backdrop-blur-sm rounded-lg px-3 py-1.5 text-white outline-none focus:border-cyan-400"
                     />
                   </div>
 
@@ -360,13 +353,13 @@ const EmpApplyLeave = () => {
                       onChange={(e) => setEndDate(e.target.value)}
                       required
                       disabled={!startDate}
-                      className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-white outline-none focus:border-cyan-400 disabled:opacity-50"
+                      className="w-full bg-white/5 border border-white/15 backdrop-blur-sm rounded-lg px-3 py-1.5 text-white outline-none focus:border-cyan-400 disabled:opacity-50"
                     />
                   </div>
                 </div>
 
                 {/* Total Days */}
-                <div className="bg-slate-800 rounded-lg px-4 py-1.5 flex justify-between items-center">
+                <div className="bg-white/5 border border-white/15 backdrop-blur-sm rounded-lg px-4 py-1.5 flex justify-between items-center">
                   <span className="text-gray-300 text-sm">
                     Total Requested Days
                   </span>
@@ -389,7 +382,7 @@ const EmpApplyLeave = () => {
                     rows={4}
                     required
                     placeholder="Enter reason for leave..."
-                    className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-white outline-none resize-none focus:border-cyan-400 placeholder:text-gray-500"
+                    className="w-full bg-white/5 border border-white/15 backdrop-blur-lg rounded-lg px-3 py-1.5 text-white outline-none resize-none focus:border-cyan-400 placeholder:text-gray-500 placeholder:text-white"
                   />
 
                   <p className="text-gray-400 text-xs text-right">
@@ -398,7 +391,7 @@ const EmpApplyLeave = () => {
                 </div>
 
                 {/* Available Balance */}
-                <div className="bg-slate-800 rounded-lg px-4 py-1.5 flex justify-between items-center">
+                <div className="bg-white/5 border border-white/15 backdrop-blur-sm rounded-lg px-4 py-1.5 flex justify-between items-center">
                   <span className="text-gray-300 text-sm">
                     Available Balance
                   </span>
@@ -451,7 +444,7 @@ const EmpApplyLeave = () => {
             {/* Right Side */}
             <div className="flex flex-col gap-1 h-full overflow-hidden">
               {/* Leave Summary */}
-              <div className="bg-slate-700 rounded-xl px-3 py-1.5 h-[35%]">
+              <div className="bg-white/5 border border-white/15 backdrop-blur-sm rounded-xl px-3 py-1.5 h-[40%]">
                 <div className="flex items-center gap-4 mb-1">
                   <div className="bg-green-500/15 text-green-400 rounded-full px-2 py-2 text-2xl">
                     <FaCalendarCheck />
@@ -484,7 +477,7 @@ const EmpApplyLeave = () => {
               </div>
 
               {/* Recent Requests */}
-              <div className="bg-slate-700  rounded-xl  px-4 py-2 flex flex-col max-h-[46%]">
+              <div className="bg-white/5 border border-white/15 backdrop-blur-sm  rounded-xl  px- py-2 flex flex-col h-[60%]">
                 <header className="flex justify-between items-center mb-3">
                   <h2 className="text-xl font-bold text-white">
                     Recent Leave Requests
@@ -495,7 +488,7 @@ const EmpApplyLeave = () => {
                   </button>
                 </header>
 
-                <div className="bg-slate-600 text-gray-200 w-full flex justify-between">
+                <div className="bg-white/5 border border-white/15 backdrop-blur-sm text-gray-200 w-full flex justify-between">
                   <span className="py-3 w-[25%]  text-start px-1">
                     Leave Type
                   </span>
@@ -504,7 +497,7 @@ const EmpApplyLeave = () => {
                   <span className="py-3 w-[25%] text-start">Status</span>
                 </div>
 
-                <div className="overflow-x-auto h-full custom-scrollbar">
+                <div className="overflow-x-auto h-full custom-scrollbar ">
                   <table className="w-full h-[10%] text-left text-sm min-w-[480px]">
                     <tbody className="flex flex-col justify-between w-full">
                       {requests.map((request) => {
@@ -514,21 +507,21 @@ const EmpApplyLeave = () => {
                         return (
                           <tr
                             key={request._id}
-                            className="border-b border-slate-600 flex justify-between text-white w-full"
+                            className="border-b border-slate-600 px-2 bg-white/5 border border-white/15 backdrop-blur-xl flex justify-between text-gray-100 w-full"
                           >
                             <td className="py-3 w-[25%]">
                               {request.leaveType}
                             </td>
 
-                            <td className="py-3 w-[25%] text-gray-300 whitespace-nowrap">
+                            <td className="py-3 w-[25%] text-gray-100 whitespace-nowrap">
                               {formatDate(request?.startDate)}
                               <br />
-                              <span className="text-xs text-gray-500">
+                              <span className="text-xs text-gray-200">
                                 To {formatDate(request?.endDate)}
                               </span>
                             </td>
 
-                            <td className="py-3 w-[25%]">
+                            <td className="py-3 w-[25%] text-cyan-400">
                               {request.totalDays}
                             </td>
 

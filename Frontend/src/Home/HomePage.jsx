@@ -1,8 +1,4 @@
 import { Outlet } from "react-router-dom";
-import NavBarHandler from "./PrivateNavbar.jsx";
-
-
-import Footer from "../LandingPages/Footer.jsx";
 
 const Homepage=()=>{
 

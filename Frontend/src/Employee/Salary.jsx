@@ -17,11 +17,25 @@ import {
   FaPrint,
   FaCalendarAlt,
 } from "react-icons/fa";
+import { useSelector } from "react-redux";
 
 const EmpSalary = () => {
   const [selectedMonth, setSelectedMonth] = useState("2026-10");
   const [showPayslip, setShowPayslip] = useState(false);
+  const user=useSelector(store=>store.user.user);
+  const monthlyGross = Math.round((user?.salary || 0) / 12); // 38026
 
+// Earnings Breakdown
+const basicSalary = Math.round(monthlyGross * 0.50); // 50% Basic
+const allowances = monthlyGross - basicSalary;       // Remaining 50% Allowances
+
+// Deductions Breakdown
+const pf = Math.round(basicSalary * 0.12);           // 12% PF (ya Math.min(Math.round(basicSalary * 0.12), 1800) cap ke liye)
+const professionalTax = monthlyGross > 15000 ? 200 : 0;
+const otherDeductions = 0;
+
+const totalDeductions = pf + professionalTax + otherDeductions;
+const netSalary = monthlyGross - totalDeductions;
   // Demo salary data
   const salaryData = {
     monthlySalary: 50000,
@@ -89,7 +103,7 @@ const EmpSalary = () => {
   const formatMoney = (amount) => amount.toLocaleString("en-IN");
 
   const totalEarnings = 660000;
-  const totalDeductions = 36000;
+  // const totalDeductions = 36000;
   const totalPaid = 624000;
 
   const handlePrint = () => {
@@ -99,7 +113,14 @@ const EmpSalary = () => {
   const selectedPayslip = selectedSalary || salaryHistory[0];
 
   return (
-    <div className="min-h-screen w-full flex bg-slate-900">
+    <div 
+     style={{
+        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    className="h-screen w-full flex ">
       <EmployeeSideBar />
 
       <motion.main
@@ -111,9 +132,9 @@ const EmpSalary = () => {
         transition={{
           duration: 0.4,
         }}
-        className="flex-1 min-w-0 px-3 m-2"
+        className="flex  m-1 w-full"
       >
-        <div className="border border-slate-700 bg-slate-800 rounded-xl px-4 py-1.5">
+        <div className="border border-slate-700 bg-white/5 rounded-xl px-2 py-1.5 w-full">
           {/* Page Header */}
           <header className="mb-1">
             <h1 className="text-3xl font-bold text-cyan-400">Salary</h1>
@@ -123,24 +144,11 @@ const EmpSalary = () => {
             </p>
           </header>
 
-          {/* Salary Banner */}
-          <section className="bg-gradient-to-r from-blue-900 to-indigo-900 border border-blue-800 rounded-xl py-1 px-4 flex items-center justify-between mb-1.5">
-            <div className="flex items-center gap-4">
-              <FaWallet className="text-4xl text-blue-300" />
-
-              <div>
-                <h2 className="text-xl font-bold text-white">My Salary</h2>
-
-                <p className="text-blue-200 text-sm">
-                  Manage your salary and payment details.
-                </p>
-              </div>
-            </div>
-          </section>
+         
 
           {/* Salary Summary Cards */}
           <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1 mb-1.5">
-            <div className="flex items-center gap-4 justify-center text-white bg-slate-700 rounded-xl py-1.5 ">
+            <div className="flex items-center gap-4 justify-center text-white bg-white/5 backdrop-blur-sm border border-white/15 rounded-xl py-1.5 ">
               <FaCoins
                 size={50}
                 className="text-green-400 bg-green-500/15 p-2 rounded-xl"
@@ -150,12 +158,12 @@ const EmpSalary = () => {
                   Monthly Salary
                 </span>
                 <span className="text-xl font-bold ">
-                  {salaryData.monthlySalary}
+                  {Math.floor(user?.salary/12)}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 justify-center text-white bg-slate-700 rounded-xl py-1.5 ">
+            <div className="flex items-center gap-4 justify-center text-white bg-white/5 backdrop-blur-sm border border-white/15 rounded-xl py-1.5 ">
               <FaGift
                 size={50}
                 className="text-blue-400 bg-blue-500/15 p-2 rounded-xl"
@@ -163,12 +171,12 @@ const EmpSalary = () => {
               <div className="flex items-center flex-col">
                 <span className="font-bold  text-slate-400">Allowances</span>
                 <span className="text-xl font-bold ">
-                  {salaryData.allowances}
+                  {allowances}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 justify-center text-white bg-slate-700 rounded-xl py-1.5 ">
+            <div className="flex items-center gap-4 justify-center text-white bg-white/5 backdrop-blur-sm border border-white/15 rounded-xl py-1.5 ">
               <FaMinusCircle
                 size={50}
                 className="text-red-400 bg-red-500/15 p-2 rounded-xl"
@@ -176,12 +184,12 @@ const EmpSalary = () => {
               <div className="flex items-center flex-col">
                 <span className="font-bold  text-slate-400">Deductions</span>
                 <span className="text-xl font-bold ">
-                  {salaryData.deductions}
+                  {totalDeductions}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 justify-center text-white bg-slate-700 rounded-xl py-1.5 ">
+            <div className="flex items-center gap-4 justify-center text-white bg-white/5 backdrop-blur-sm border border-white/15 rounded-xl py-1.5 ">
               <FaWallet
                 size={50}
                 className="text-purple-400 bg-purple-500/15 p-2 rounded-xl"
@@ -189,7 +197,7 @@ const EmpSalary = () => {
               <div className="flex items-center flex-col">
                 <span className="font-bold  text-slate-400">Net Salary</span>
                 <span className="text-xl font-bold ">
-                  {salaryData.netSalary}
+                  {netSalary}
                 </span>
               </div>
             </div>
@@ -198,7 +206,7 @@ const EmpSalary = () => {
           {/* Main Grid */}
           <section className="grid grid-cols-1 xl:grid-cols-2 gap-2">
             {/* Latest Payslip */}
-            <div className="bg-slate-700 rounded-xl px-4  py-1.5">
+            <div className="bg-white/5 rounded-xl px-4  py-1.5">
               <header className="flex flex-wrap justify-between items-center gap-3 border-b border-slate-600 pb-2 mb-1">
                 <h2 className="text-xl font-bold text-white flex items-center gap-3">
                   <FaFileInvoice className="text-cyan-400" />
@@ -208,10 +216,10 @@ const EmpSalary = () => {
                 <select
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
-                  className="bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-cyan-400"
+                  className="bg-white/5 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-cyan-400"
                 >
                   {salaryHistory.map((item) => (
-                    <option key={item.date} value={item.date}>
+                    <option key={item.date} value={item.date} className="text-gray-500 font-bold">
                       {item.month}
                     </option>
                   ))}
@@ -219,7 +227,7 @@ const EmpSalary = () => {
               </header>
 
               {/* Employee Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-1 backdrop-blur-sm px-2">
                 <div className="space-y-2">
                   <DetailRow
                     label="Employee ID"
@@ -252,41 +260,39 @@ const EmpSalary = () => {
               </div>
 
               {/* Earnings */}
-              <div className="bg-slate-800 rounded-lg px-3 py-2 mb-2 mt-2">
+              <div className="bg-white/5 backdrop-blur-sm rounded-lg px-3 py-2 mb-2 mt-2">
                 <div className="flex justify-between items-center bg-green-500/15 text-green-400 rounded-lg px-3 py-2 ">
-                  <h3 className="font-bold">Earnings</h3>
+                  <h3 className="font-bold">Gross Salary</h3>
 
                   <span className="font-bold">
                     ₹
-                    {formatMoney(
-                      salaryData.monthlySalary + salaryData.allowances,
-                    )}
+                    {monthlyGross}
                   </span>
                 </div>
 
                 <AmountRow
                   label="Basic Salary"
-                  amount={salaryData.monthlySalary}
+                  amount={basicSalary}
                 />
 
-                <AmountRow label="Allowances" amount={salaryData.allowances} />
+                <AmountRow label="Allowances" amount={allowances} />
               </div>
 
               {/* Deductions */}
-              <div className="bg-slate-800 rounded-lg px-3 mb-1.5 py-1">
+              <div className="bg-white/5 backdrop-blur-sm rounded-lg px-3 mb-1.5 py-1">
                 <div className="flex justify-between items-center bg-red-500/15 text-red-400 rounded-lg px-3 mb-1">
-                  <h3 className="font-bold">Deductions</h3>
+                  <h3 className="font-bold"> Total Deductions</h3>
 
                   <span className="font-bold">
-                    ₹{formatMoney(salaryData.deductions)}
+                    ₹{totalDeductions}
                   </span>
                 </div>
 
-                <AmountRow label="Provident Fund (PF)" amount={1500} />
+                <AmountRow label="Provident Fund (PF)" amount={pf} />
 
-                <AmountRow label="Professional Tax" amount={200} />
+                {/* <AmountRow label="Professional Tax" amount={200} />
 
-                <AmountRow label="Other Deductions" amount={1300} />
+                <AmountRow label="Other Deductions" amount={1300} /> */}
               </div>
 
               {/* Net Salary */}
@@ -297,7 +303,7 @@ const EmpSalary = () => {
 
                 <h2 className="text-2xl font-bold text-cyan-400 flex items-center">
                   <FaRupeeSign />
-                  {formatMoney(selectedPayslip.net)}
+                  {netSalary}
                 </h2>
               </div>
             </div>
@@ -305,7 +311,7 @@ const EmpSalary = () => {
             {/* Right Side */}
             <div className="flex flex-col gap-1.5">
               {/* Annual Overview */}
-              <div className="bg-slate-700 rounded-xl px-4 py-2 ">
+              <div className="bg-white/5 rounded-xl px-4 py-2 ">
                 <h2 className="text-xl font-bold text-white mb-2">
                   Salary Overview (This Year)
                 </h2>
@@ -320,7 +326,7 @@ const EmpSalary = () => {
                   >
                     <div className="w-32 h-32 rounded-full bg-slate-800 flex flex-col items-center justify-center">
                       <h2 className="text-xl font-bold text-white">
-                        ₹{formatMoney(totalPaid)}
+                        ₹{user?.salary}
                       </h2>
 
                       <span className="text-gray-400 text-xs">Net Paid</span>
@@ -331,19 +337,19 @@ const EmpSalary = () => {
                   <div className="w-full space-y-4">
                     <OverviewRow
                       label="Total Earnings"
-                      amount={totalEarnings}
+                      amount={user?.salary}
                       color="text-green-400"
                     />
 
                     <OverviewRow
                       label="Total Deductions"
-                      amount={totalDeductions}
+                      amount={totalDeductions*12}
                       color="text-red-400"
                     />
 
                     <OverviewRow
                       label="Net Paid"
-                      amount={totalPaid}
+                      amount={netSalary*12}
                       color="text-blue-400"
                     />
                   </div>
@@ -351,7 +357,7 @@ const EmpSalary = () => {
               </div>
 
               {/* Salary History */}
-              <div className="bg-slate-700 rounded-xl px-4 py-1 flex-1">
+              <div className="bg-white/5 rounded-xl  py-1 flex-1">
                 <header className="flex justify-between items-center mb-2">
                   <h2 className="text-xl font-bold text-white">
                     Salary History
@@ -365,7 +371,7 @@ const EmpSalary = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[520px] text-left text-sm">
                     <thead>
-                      <tr className="bg-slate-600 text-gray-200">
+                      <tr className="bg-white/15 backdrop-blur-xl text-gray-200">
                         <th className="p-3">Month</th>
 
                         <th className="p-3">Gross Salary</th>

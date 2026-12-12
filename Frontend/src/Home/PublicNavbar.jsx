@@ -1,97 +1,118 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import { useLocation } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
 
 const MotionLink = motion(Link);
 
-const PublicNavbar = () => {
+const NAV_ITEMS = [
+  { id: "Home", label: "Home" },
+  { id: "Feature", label: "Feature" },
+  { id: "AboutUs", label: "About" },
+];
 
-    const navigate=useNavigate();
-  // const location = useLocation();
-  const [path ,setPath]=useState("Home");
+const PublicNavbar = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [activeSection, setActiveSection] = useState("Home");
+
+  useEffect(() => {
+    if (location.pathname !== "/") return;
+
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 180; // Navbar offset
+
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(NAV_ITEMS[i].id);
+        if (el && el.offsetTop <= scrollPosition) {
+          setActiveSection(NAV_ITEMS[i].id);
+          break;
+        }
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
 
   const handleNav = (id) => {
-     setPath(id);
-  if (window.location.pathname !== "/") {
-    navigate("/", {
-      state: {
-        scrollTo: id,
-      },
-    });
-    return;
-  }
- 
+    setActiveSection(id);
 
-  document.getElementById(id)?.scrollIntoView({
-    behavior: "smooth",
-  });
-};
+    if (location.pathname !== "/") {
+      navigate("/", { state: { scrollTo: id } });
+      return;
+    }
+
+    const target = document.getElementById(id);
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  };
+
   return (
-    <>
-      <nav className=" flex justify-between items-center h-[10%] bg-slate-900 fixed w-[100%]  ">
+    <nav
+      style={{
+        backgroundImage: `url('/public.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+      className="fixed top-0 left-0 z-50 flex justify-between items-center h-16 w-full px-4 md:px-2 border-b border-white/10 backdrop-blur-md"
+    >
+      <button
+        type="button"
+        onClick={() => handleNav("Home")}
+        className="cursor-pointer shrink-0"
+      >
         <img
-          src="./HomeLogo.png"
+          src="/HomeLogo.png"
           alt="HomeLogo"
-          className="h-22 w-auto object-cover"
+          className="h-22 w-auto object-contain"
         />
-        <div className="flex justify-between w-[20%] relative text-white">
-          <motion.button
-         onClick={() => handleNav("Home")}
-            className="font-bold text-center text-lg"
-          >
-            Home
-            {
-              path==="Home" && (
-                
-                <motion.div className="absolute left-0 right-0 -bottom-0 bg-gray-200 h-[2px]  w-[16%] text-center" layoutId="outline"/>
-              )
-            }
-          </motion.button>
-          <motion.button
-         onClick={() => handleNav("Feature")}
-            className="px-1 text-lg relative hover:border-blue-600 hover:text-blue-400 font-bold"
-          >
-            Feature
-             {
-              path==="Feature" && (
-                
-                <motion.div className="absolute  left-0 right-0 -bottom-0 bg-gray-200 h-[2px] " layoutId="outline"/>
-              )
-            }
-          
-          </motion.button>
-          <motion.button
-       onClick={() => handleNav("AboutUs")}
-            className="text-lg px-1 relative hover:border-blue-600 hover:text-blue-400 font-bold"
-          >
-            About
-             {
-              path==="AboutUs" && (
-                
-                <motion.div className="absolute  left-0 right-0 -bottom-0 bg-gray-200 h-[2px] " layoutId="outline"/>
-              )
-            }
-         
-          </motion.button>
-        </div>
-        <div className="flex  justify-between w-[12%]">
-          <MotionLink
-            to={"/login"}
-            className=" bg-slate-800 items-center px-4 shadow-lg border-2 hover:bg-blue-600 font-bold border-blue-600 text-white rounded-lg py-1.5"
-          >
-            Login
-          </MotionLink>
-          <MotionLink
-            to={"/sign-up"}
-            className="mr-4 bg-blue-500 items-center px-3 text-white rounded-lg py-1.5 font-bold"
-          >
-            Sign Up
-          </MotionLink>
-        </div>
-      </nav>
-    </>
+      </button>
+
+      <div className="flex items-center gap-6 md:gap-8 text-white">
+        {NAV_ITEMS.map(({ id, label }) => {
+          const isActive = activeSection === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleNav(id)}
+              className={`relative py-1 text-base md:text-lg font-bold transition-colors cursor-pointer ${
+                isActive ? "text-cyan-400" : "text-white hover:text-blue-400"
+              }`}
+            >
+              {label}
+              {isActive && (
+                <motion.div
+                  layoutId="activeNavUnderline"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute left-0 right-0 -bottom-1 h-[2.5px] rounded-full bg-cyan-400"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center gap-3">
+        <MotionLink
+          to="/login"
+          className="bg-white/5 px-4 py-1.5 rounded-lg border-2 border-blue-600 text-white font-bold hover:bg-blue-600 transition-colors"
+        >
+          Login
+        </MotionLink>
+        {/* <MotionLink
+          to="/sign-up"
+          className="bg-blue-500 hover:bg-blue-600 px-3.5 py-2 rounded-lg text-white font-bold transition-colors"
+        >
+          Sign Up
+        </MotionLink> */}
+      </div>
+    </nav>
   );
 };
+
 export default PublicNavbar;

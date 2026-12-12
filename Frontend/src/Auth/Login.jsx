@@ -13,6 +13,7 @@ import { setUser } from "../Redux/UserSlice.js";
 
 import PublicNavbar from "../Home/PublicNavbar.jsx";
 import { setEmployee } from "../Redux/EmployeeSlice.js";
+import { FiCheckCircle } from "react-icons/fi";
 // import Footer from "../LandingPages/Footer.jsx";
 
 const LoginHandler = () => {
@@ -40,15 +41,16 @@ const LoginHandler = () => {
       );
       console.log("res in login ", res);
       if (res.data.success) {
-       
         toast.success(res.data.message);
         dispatch(setUser(res.data.user));
-         dispatch(setEmployee(res.data.user));
+        dispatch(setEmployee(res.data.user));
 
         navigate("/");
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || "Login failed");
+      toast.success(error.response?.data?.message);
+
+      // toast.error(error.response?.data?.message || "Login failed");
       console.error("error in login ");
     }
   };
@@ -56,40 +58,78 @@ const LoginHandler = () => {
     navigate("/sign-up");
   };
   return (
-    <div className="w-screen h-screen">
+    <div
+      style={{
+        backgroundImage: `url('/login3.jpg')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+      className="w-screen h-screen"
+    >
       <PublicNavbar />
       <div className="h-[15%]"></div>
-      <motion.div initial={{ opacity: 0, y: 0 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, }} className=" flex justify-center   items-center h-[81%] w-screen text-white  ">
-        <div className="border border-cyan-950 h-full w-[35%] flex flex-col rounded-l-xl  justify-between items-center">
-          <div>
+      <motion.div
+        initial={{ opacity: 0, y: 0 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className=" flex justify-center   items-center h-[80%] w-screen text-white  "
+      >
+        <div className=" border-cyan-950 h-full w-[40%] pl-8 flex flex-col rounded-xl  bg-white/5 items-center">
+          <div className="w-full ">
             <motion.h1
               animate={{
                 textShadow: "0px 0px 10px rgba(12, 126, 239, 0.8)",
               }}
-              className="text-4xl font-black mr-10 mt-2"
+              className="text-4xl font-black  "
             >
               Employee <br />{" "}
               <span className="text-blue-400">Management System</span>
             </motion.h1>
-            <p className="font-bold text-gray-400 mr-9">
+            <h1 className="font-bold flex flex-start w-full  text-gray-400 ">
               Manage people, streamline operations, and <br />
               build a productive workplace.
-            </p>
+            </h1>
           </div>
-          <img
-            src={`./RegisterImage.png`}
-            alt="photo"
-            className="h-[77%] w-full rounded-l-xl  "
-          />
+          <div className="flex flex-col gap-8 mt-10 w-[90%]">
+          <div className=" px-4 py-3 backdrop-blur-xs rounded-xl">
+             <div className="flex items-center gap-4">
+            <motion.span whileInView={{boxShadow:'0px 0px 27px rgba(241, 244, 245, 0.8)'}} className="rounded-full bg-white/8"> <FiCheckCircle className="w-5 h-5 text-sky-400 shrink-0 " /></motion.span>
+            <h1 className="text-xl font-bold"> Smart Attendance</h1>
+           </div>
+            <h1 className="ml-8 text-gray-200">
+              {" "}
+              Automatic check-in tracking with <br/> custom  half-day & absent logic.
+            </h1>
+          </div>
+           <div className=" px-4 py-3 backdrop-blur-xs rounded-xl">
+             <div className="flex gap-4 items-center">
+             <motion.span whileInView={{boxShadow:'0px 0px 27px rgba(241, 244, 245, 0.8)'}} className="rounded-full bg-white/8"> <FiCheckCircle className="w-5 h-5 text-sky-400 shrink-0 " /></motion.span>
+            <h1 className="text-xl  font-bold">
+              {" "}
+              Department & Role Management  </h1>
+              </div> <h1 className="ml-8 text-gray-200">Easily organize admins, managers, and<br/>
+              employees with role-based dashboard access.
+           </h1>
+           </div>
+          <div className=" px-4 py-3 backdrop-blur-xs rounded-xl">
+             <div className="flex items-center gap-4">
+           <motion.span whileInView={{boxShadow:'0px 0px 27px rgba(241, 244, 245, 0.8)'}} className="rounded-full bg-white/8"> <FiCheckCircle className="w-5 h-5 text-sky-400 shrink-0 " /></motion.span>
+            <h1 className="text-xl font-bold">
+              {" "}
+              Real-Time Insights & Dashboard  </h1>
+            </div> <h1 className="ml-8 text-gray-200">View instant analytics, track
+              working hours, and manage <br/> team performance in one place.</h1>
+          </div>
+           
+          </div>
         </div>
-        <div className="border-b border-t border-r h-full w-[50%] rounded-r-xl  border-cyan-950 flex flex-col  justify-center items-center bg-slate-950 ">
+        <div className=" h-full  w-[50%] rounded-r-xl  border-cyan-950 flex flex-col  justify-center items-center  ">
           <motion.div
             animate={{
               boxShadow: "0px 0px 15px rgba(21, 144, 172, 0.6)",
             }}
-            className="bg-slate-900  border border-slate-600 bg-blur-sm w-[70%] h-[95%] flex justify-center flex-col items-center rounded-xl"
+            className="bg-white/5  border border-slate-600 bg-blur-sm w-[70%] h-full flex justify-center flex-col items-center rounded-xl"
           >
             <motion.strong
               animate={{
@@ -114,7 +154,7 @@ const LoginHandler = () => {
                 transition={{
                   duration: 0.3,
                 }}
-                className="flex mb-6 border h-[65%] mt-4 rounded-lg justify-center items-center  border border-slate-600 hover:border-blue-400"
+                className="flex mb-6 border h-[65%] mt-4 rounded-lg justify-center items-center backdrop-blur-lg  border border-slate-600 hover:border-blue-400"
               >
                 <MdOutlineEmail className="ml-2" size={22} />
                 <input
@@ -139,7 +179,7 @@ const LoginHandler = () => {
                   transition={{
                     duration: 0.3,
                   }}
-                  className="flex border rounded-lg border-slate-600 hover:border-blue-400  h-[65%] justify-center font-black text-lg items-center"
+                  className="flex border backdrop-blur-lg rounded-lg border-slate-600 hover:border-blue-400  h-[65%] justify-center font-black text-lg items-center"
                 >
                   <RiLockPasswordLine className="ml-2" size={22} />
                   <input
@@ -162,11 +202,12 @@ const LoginHandler = () => {
                     )}
                   </span>
                 </motion.div>
-                <span className="text-blue-600 font-bold ml-[68%]  cursor-pointer">
+                <span className="text-blue-600 font-bold ml-[60%]  cursor-pointer">
                   Forgot Password
                 </span>
               </div>
               <motion.button
+                disabled={!email || !password}
                 onClick={loginHandler}
                 whileTap={{
                   scale: 1.05,
@@ -177,12 +218,12 @@ const LoginHandler = () => {
                 transition={{
                   duration: 0.4,
                 }}
-                className="bg-blue-600 py-3 text-xl rounded-lg font-bold cursor-pointer"
+                className="bg-blue-600 py-3 text-xl disabled:cursor-not-allowed disabled:text-gray-600 disabled:bg-blue-400 rounded-lg font-bold cursor-pointer"
               >
                 Login
               </motion.button>
             </div>
-            <div className="text-lg mt-2">
+            {/* <div className="text-lg mt-2">
               <p>
                 Don't have an account?{" "}
                 <span
@@ -192,7 +233,7 @@ const LoginHandler = () => {
                   Sign-up
                 </span>
               </p>
-            </div>
+            </div> */}
           </motion.div>
         </div>
       </motion.div>

@@ -141,7 +141,14 @@ const EmpNotification = () => {
   };
 
   return (
-    <div className="w-screen flex h-screen bg-slate-900 text-white ">
+    <div 
+     style={{
+        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    className="w-screen flex h-screen bg-slate-900 text-white ">
             <EmployeeSideBar/>
       {/* Header */}
       <motion.div 
@@ -152,7 +159,7 @@ const EmpNotification = () => {
       transition={{
         duration:.4
       }}
-      className="flex flex-col w-full p-2 bg-slate-800 rounded-xl my-2">
+      className="flex flex-col w-full p-2 bg-white/5 rounded-xl my-2">
         <div className="flex flex-col sm:flex-row justify-between gap-4 mb-2">
 
         <div>
@@ -181,7 +188,7 @@ const EmpNotification = () => {
       {/* Summary Cards */}
       <div className="grid  grid-cols-1 gap-2 mb-2">
 
-        <div className="bg-slate-900 rounded-xl px-5 py-1 border border-slate-700">
+        <div className="bg-white/5 rounded-xl px-5 py-1 border border-white/15 backdrop-blur-sm">
           <div className="flex justify-between items-center">
             <div>
               <p className="text-gray-400 text-sm">Total Notifications</p>
@@ -195,7 +202,7 @@ const EmpNotification = () => {
           </div>
         </div>
 
-        <div className="bg-slate-900 rounded-xl px-5 py-1 border border-slate-700">
+        <div className="bg-white/5 rounded-xl px-5 py-1 border border-white/15 backdrop-blur-sm">
           <div className="flex justify-between items-center">
             <div>
               <p className="text-gray-400 text-sm">Unread</p>
@@ -209,7 +216,7 @@ const EmpNotification = () => {
           </div>
         </div>
 
-        <div className="bg-slate-900 rounded-xl px-5 py-1 border border-slate-700">
+        <div className="bg-white/5 rounded-xl px-5 py-1 border border-white/15 backdrop-blur-sm">
           <div className="flex justify-between items-center">
             <div>
               <p className="text-gray-400 text-sm">Read</p>
@@ -226,15 +233,15 @@ const EmpNotification = () => {
       </div>
 
       {/* Notification List */}
-      <div className="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 overflow-hidden">
+      <div className="bg-white/5 border border-white/15 rounded-xl px-4 py-2 overflow-hidden">
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
 
           <div>
-            <h2 className="text-lg font-semibold">
+            <h2 className="text-lg font-semibold backdrop-blur-xl px-2 rounded-xl">
               Recent Notifications
             </h2>
-            <p className="text-gray-400 text-xs mt-1">
+            <p className="text-gray-200 text-xs mt-1">
               You have {unreadCount} unread notifications
             </p>
           </div>
@@ -246,11 +253,11 @@ const EmpNotification = () => {
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-2 rounded-lg text-sm transition
+                className={`px-4 py-2 rounded-lg text-sm transition backdrop-blur-sm
                   ${
                     activeFilter === filter
                       ? "bg-blue-500 text-white"
-                      : "bg-slate-800 text-gray-400 hover:text-white"
+                      : "bg-white/5 text-gray-400 hover:text-white"
                   }`}
               >
                 {filter}
@@ -281,8 +288,8 @@ const EmpNotification = () => {
                     border transition cursor-pointer
                     ${
                       notification.read
-                        ? "bg-slate-800/50 border-slate-700"
-                        : "bg-slate-800 border-blue-500/30"
+                        ? "bg-white/5 backdrop-blur-xl border-slate-700"
+                        : "bg-white/5 backdrop-blur-xl border-blue-500/30"
                     }`}
                 >
 
@@ -296,7 +303,7 @@ const EmpNotification = () => {
 
                     <div className="flex flex-wrap items-center gap-2">
 
-                      <h3 className="font-semibold text-sm">
+                      <h3 className="font-semibold text-sm text-cyan-400">
                         {notification.title}
                       </h3>
 
@@ -306,7 +313,7 @@ const EmpNotification = () => {
 
                     </div>
 
-                    <p className="text-gray-400 text-sm mt-1">
+                    <p className="text-white text-sm mt-1">
                       {notification.message}
                     </p>
 

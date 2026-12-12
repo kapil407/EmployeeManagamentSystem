@@ -107,7 +107,14 @@ const Departments=useSelector(store=>store.department.department);
 
   return (
     <>
-      <div className="w-screen h-screen bg-slate-980 ">
+      <div 
+       style={{
+          backgroundImage: `url('/dashboard2.avif')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      className="w-screen h-screen bg-slate-980 ">
         <NavBarHandler />
         <motion.div
           initial={{
@@ -122,20 +129,20 @@ const Departments=useSelector(store=>store.department.department);
             duration: 0.6,
             ease: "easeOut",
           }}
-          className="h-[90%] w-screen  p-2 bg-center overflow-hidden object-cover"
-          style={{
-            backgroundImage: `url('/adminBackground.png')`,
-          }}
+          className="h-[90%] w-screen  px-2 bg-center overflow-hidden object-cover"
+          
         >
-          <h1 className="flex font-bold  h-auto  px-2 text-white items-center gap-2 cursor-pointer">
+         <div className="flex items-center gap-8 pb-1">
+           <h1 className="flex font-bold hover:text-cyan-400  px-2 text-white items-center gap-2 cursor-pointer">
             {" "}
             <FaArrowLeft
               onClick={() => navigate("/all-manager")}
               className=""
-              size={20}
+              size={15}
             />
-            Back to all manager
+            Back 
           </h1>
+          
           <div className="flex items-center gap-2  h-[12%] text-white px-2 rounded-lg">
             <FaUserPlus className="h-12 w-12 p-2 rounded-xl border bg-blue-300 text-blue-600" />
             <div>
@@ -144,7 +151,9 @@ const Departments=useSelector(store=>store.department.department);
               <h1>Create a new manager account and assign their details</h1>
             </div>
           </div>
-          <div className="h-[86%] rounded-lg bg-slate-900 text-white border-2 border-slate-700 py-1 px-2 flex flex-col justify-evenly">
+         
+         </div>
+          <div className="h-[89.5%] rounded-lg bg-white/5 text-white border-2 border-slate-700 py-1 px-2 flex flex-col justify-evenly">
             <div>
               <div className="flex items-center gap-3 px-2 py-1">
                 <FaUser
@@ -163,7 +172,7 @@ const Departments=useSelector(store=>store.department.department);
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
+                  className="border backdrop-blur-lg py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
                  items-center"
                 >
                   <FaUser size={25} />
@@ -172,7 +181,7 @@ const Departments=useSelector(store=>store.department.department);
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="Enter firstName of manager"
-                    className="outline-none w-full"
+                    className="outline-none w-full "
                   />
                 </motion.div>
                 <motion.div
@@ -180,7 +189,7 @@ const Departments=useSelector(store=>store.department.department);
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
+                  className="border py-4 font-bold backdrop-blur-lg px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
                  items-center"
                 >
                   <FaUser size={25} />
@@ -197,7 +206,7 @@ const Departments=useSelector(store=>store.department.department);
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl flex gap-4 
+                  className="border py-4 font-bold backdrop-blur-lg px-3 w-[30%] border-slate-600 rounded-xl flex gap-4 
                  items-center "
                 >
                   <FaEnvelope size={25} />
@@ -214,7 +223,7 @@ const Departments=useSelector(store=>store.department.department);
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
+                  className="border py-4 font-bold px-3 backdrop-blur-lg w-[30%] border-slate-600 rounded-xl  flex gap-4 
                  items-center"
                 >
                   <FaPhone size={25} />
@@ -231,7 +240,7 @@ const Departments=useSelector(store=>store.department.department);
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600  rounded-xl  flex gap-4  items-center"
+                  className="border py-4 font-bold px-3 backdrop-blur-lg w-[30%] border-slate-600  rounded-xl  flex gap-4  items-center"
                 >
                   <FaKey size={25} />
                   <input
@@ -247,10 +256,10 @@ const Departments=useSelector(store=>store.department.department);
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600  rounded-xl  flex gap-4  items-center"
+                  className="border py-4 font-bold px-3 backdrop-blur-lg w-[30%] border-slate-600  rounded-xl  flex gap-4  items-center"
                 >
                   <FaVenusMars size={25} />
-                  <select name="gender" id="" className="outline-none w-full" value={gender} onChange={(e)=>setGender(e.target.value)}>
+                  <select name="gender" id="" className="outline-none backdrop-blur-lg w-full" value={gender} onChange={(e)=>setGender(e.target.value)}>
                     <option value="Select gender"  className="text-gray-800 font-bold">{gender ||"Select gender"}</option>
                     <option value="Male" className="text-gray-800 font-bold">Male</option>
                     <option value="Female"  className="text-gray-800 font-bold">Female</option>
@@ -260,7 +269,7 @@ const Departments=useSelector(store=>store.department.department);
               </div>
             </div>
 
-            <div className="mt-4 border-t pt-4 border-slate-600">
+            <div className="mt-2 border-t pt-2 border-slate-600">
               <div className="flex items-center gap-2 px-2 py-1">
                 <FaBriefcase className="w-12 h-12 text-blue-600 bg-blue-300 rounded-xl p-2" />
                 <div>
@@ -277,14 +286,14 @@ const Departments=useSelector(store=>store.department.department);
                     value={department}
                     type="text"
                     onChange={(e) => setDepartmentName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-600 bg-slate-900 py-4 px-3  text-white outline-none"
+                    className="w-full rounded-xl border border-slate-600 backdrop-blur-lg py-4 px-3  text-white outline-none"
                   >
-                    <option value="">{department || "Select Department"}</option>
+                    <option value="" className="text-gray-200 font-bold bg-blue-600 ">{department || "Select Department"}</option>
                     {
                     Array.isArray(Departments) && Departments?.map((dept)=>(
                       
                      
-                         <option key={dept?._id} value={`${dept?.departmentName}`}>{dept?.departmentName}</option>
+                         <option key={dept?._id} className="text-gray-600 font-bold" value={`${dept?.departmentName}`}>{dept?.departmentName}</option>
                      
                     ))
                    }
@@ -298,7 +307,7 @@ const Departments=useSelector(store=>store.department.department);
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600 rounded-xl flex gap-4 
+                    className="border py-4 backdrop-blur-lg font-bold px-3 w-full border-slate-600 rounded-xl flex gap-4 
                  items-center "
                   >
                     <FaEnvelope size={25} />
@@ -318,7 +327,7 @@ const Departments=useSelector(store=>store.department.department);
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600 rounded-xl  flex gap-4 
+                    className="border py-4 font-bold backdrop-blur-lg px-3 w-full border-slate-600 rounded-xl  flex gap-4 
                  items-center"
                   >
                     <MdWorkOutline size={25} />
@@ -339,7 +348,7 @@ const Departments=useSelector(store=>store.department.department);
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600  rounded-xl  flex gap-4  items-center"
+                    className="border py-4 font-bold backdrop-blur-lg px-3 w-full border-slate-600  rounded-xl  flex gap-4  items-center"
                   >
                     <FaRupeeSign size={25} />
                     <input
@@ -356,13 +365,13 @@ const Departments=useSelector(store=>store.department.department);
                   <select
                     value={employmentType}
                     onChange={(e) => setEmploymentType(e.target.value)}
-                    className="w-full rounded-xl border border-slate-600 bg-slate-900 py-4 px-3 text-white"
+                    className="w-full rounded-xl border border-slate-600 backdrop-blur-lg py-4 px-3 text-white"
                   >
-                    <option value="">Select Employment Type</option>
-                    <option value="FULL_TIME">Full-time</option>
-                    <option value="PART_TIME">Part-time</option>
-                    <option value="INTERN">Intern</option>
-                    <option value="CONTRACT">Contract</option>
+                    <option value="" className="text-gray-200 font-bold bg-blue-600 ">Select Employment Type</option>
+                    <option value="FULL_TIME" className="text-gray-600 font-bold">Full-time</option>
+                    <option value="PART_TIME" className="text-gray-600 font-bold">Part-time</option>
+                    <option value="INTERN" className="text-gray-600 font-bold">Intern</option>
+                    <option value="CONTRACT" className="text-gray-600 font-bold">Contract</option>
                   </select>
                 </div>
                 <div className=" w-[30%] border-slate-600  flex gap-1  flex-col">
@@ -372,7 +381,7 @@ const Departments=useSelector(store=>store.department.department);
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600  rounded-xl  flex gap-4  items-center"
+                    className="border py-4 font-bold px-3 backdrop-blur-lg w-full border-slate-600  rounded-xl  flex gap-4  items-center"
                   >
                     <FaUser size={25} />
                     <input
@@ -409,12 +418,13 @@ const Departments=useSelector(store=>store.department.department);
                       Cancel
                     </motion.button>
                     <motion.button
+                    disabled={!firstName || !lastName || !email || !phoneNumber || !password || !gender || !department || !joiningDate || !designation || !salary || !employmentType || !role}
                       onClick={CreateManagerHandler}
                       whileTap={{
                         scale: 1.04,
                         boxShadow: "0px 0px 15px rgba(246, 235, 235, 0.6)",
                       }}
-                      className="flex items-center gap-2 cursor-pointer  border border-slate-600 px-4 py-1 rounded-xl bg-blue-600 font-bold"
+                      className="flex items-center disabled:cursor-not-allowed disabled:bg-gray-600 gap-2 cursor-pointer  border border-slate-600 px-4 py-1 rounded-xl bg-blue-600 font-bold"
                     >
                       <FaPlusCircle size={25} />
                       Create Manager

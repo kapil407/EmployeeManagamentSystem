@@ -15,7 +15,9 @@ import useFetchTeamLeave from "../Hooks/useFetchLeave";
 import { useState } from "react";
 import axios from "axios";
 import { useEffect } from "react";
+
 const TeamMembersComponent = () => {
+
   const [loading, setLoading] = useState(false);
   const teamMembers = useFetchMyTeam();
 
@@ -29,13 +31,12 @@ const TeamMembersComponent = () => {
 
   useEffect(() => {
     if (!searchText.trim()) {
-      setSearchedMember([]);
+      setSearchedMember([]); 
       return;
     }
-    setLoading((prev) => !prev);
-
     const timer = setTimeout(async () => {
-      try {
+      try {    
+        setLoading(true)
         const res = await axios.post(
           "http://localhost:5200/search-team-member",
           { value: searchText.trim() },
@@ -44,13 +45,13 @@ const TeamMembersComponent = () => {
         console.log("res in search members", res);
         if (res.data.success) {
           setSearchedMember(res.data.SearchMembers);
-          // setLoading(prev=>!prev)
+          
         }
       } catch (error) {
         setSearchedMember([]);
         console.error("error", error);
       } finally {
-        setLoading((prev) => !prev);
+        setLoading(false);
       }
     }, 500);
     return () => clearTimeout(timer);
@@ -58,12 +59,19 @@ const TeamMembersComponent = () => {
 
   return (
     <>
-      <main className="flex justify-between bg-slate-950 text-white h-screen w-screen">
+      <main 
+       style={{
+    backgroundImage: `url('/employeeSide.webp')`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+      className="flex justify-between bg-slate-950 text-white h-screen w-screen">
         <SideBar />
         <motion.div
           initial={{
             opacity: 0,
-            y: 5,
+            y: 0,
           }}
           whileInView={{
             opacity: 1,
@@ -72,7 +80,7 @@ const TeamMembersComponent = () => {
           transition={{
             duration: 1,
           }}
-          className="m-2  min-w-[82%] p-2"
+          className=" w-full m-1"
         >
           <header className="flex justify-between flex-col">
             <div className="flex justify-between">
@@ -81,7 +89,7 @@ const TeamMembersComponent = () => {
                 <h1>View and manage your team members</h1>
               </div>
               <div className="flex items-center gap-6 mr-4 min-w-[45%]">
-                <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl border border-slate-700 font-bold min-w-full bg-slate-800">
+                <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl border border-slate-700 font-bold min-w-full ">
                   <FaSearch />
                   <input
                     value={searchText}
@@ -91,15 +99,12 @@ const TeamMembersComponent = () => {
                     placeholder="Search team member"
                   />
                 </div>
-                {/* <button className="flex items-center bg-green-600 font-semibold gap-3 border border-green-900 px-2 py-1.5 rounded-xl">
-                  <FaPlus />
-                  Add Member
-                </button> */}
+              
               </div>
             </div>
-            <div className="flex gap-4 flex-wrap   min-w-full mt-2">
-              <div className="flex items-center gap-5  bg-slate-800 p-6 rounded-xl ">
-                <FaUsers size={85} className="bg-blue-600 p-1 rounded-xl " />
+            <div className="flex gap-3 flex-wrap   min-w-full mt-2">
+              <div className="flex items-center gap-5 bg-white/5 backdrop-blur-xl border border-slate-600 px-6 rounded-xl ">
+                <FaUsers size={55} className="bg-blue-600 p-1 rounded-xl " />
                 <div className="flex flex-col">
                   <span className="font-bold text-2xl">Team Members</span>
                   <span className="text-4xl font-bold">
@@ -107,9 +112,9 @@ const TeamMembersComponent = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-5 bg-slate-800 p-6 rounded-xl ">
+              <div className="flex items-center gap-5 bg-white/5 backdrop-blur-xl border border-slate-600 px-6 rounded-xl ">
                 <FaCalendarCheck
-                  size={85}
+                  size={55}
                   className="bg-green-600 p-1 rounded-xl"
                 />
                 <div className="flex flex-col">
@@ -127,9 +132,9 @@ const TeamMembersComponent = () => {
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-5 bg-slate-800 p-6 rounded-xl ">
+              <div className="flex items-center gap-5 bg-white/5 backdrop-blur-xl border border-slate-600 px-6 rounded-xl ">
                 <FaCalendarAlt
-                  size={85}
+                  size={55}
                   className="bg-yellow-600 p-1 rounded-xl"
                 />
                 <div className="flex flex-col">
@@ -139,8 +144,8 @@ const TeamMembersComponent = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-5 bg-slate-800 p-6 rounded-xl ">
-                <FaTasks size={85} className="bg-purple-600 p-1.5 rounded-xl" />
+              <div className="flex items-center gap-5 bg-white/5 backdrop-blur-xl border border-slate-600 px-6 rounded-xl ">
+                <FaTasks size={55} className="bg-purple-600 p-1.5 rounded-xl" />
                 <div className="flex flex-col">
                   <span className="font-bold text-2xl">My Tasks</span>
                   <span className="text-4xl font-bold">8</span>
@@ -148,8 +153,8 @@ const TeamMembersComponent = () => {
               </div>
             </div>
           </header>
-          <div className="overflow-hidden h-[71%] rounded-xl border mt-2 border-slate-700">
-            <div className="pt-3 px-4 pb-4 flex items-center justify-between bg-slate-800 ">
+          <div className="overflow-hidden h-[74.8%] rounded-xl border mt-2 border-slate-700">
+            <div className="pt-3 px-4 pb-4 flex items-center justify-between bg-white/5 backdrop-blur-xl border border-slate-600 ">
               <span className="min-w-[5%] ">Sr. No.</span>
               <span className="min-w-[15%]">Name</span>
               <span className="min-w-[15%] ">EmpId</span>
@@ -172,22 +177,20 @@ const TeamMembersComponent = () => {
                   (memeber) => {
                     cnt++;
                     return (
-                      <div className="mt-3 font-bold flex justify-between mx-2 items-center py-1.5 rounded-xl bg-white/8">
+                      <div className="mt-3 font-bold flex justify-between mx-2 items-center backdrop-blur-xs py-1 rounded-xl bg-white/8">
                         <span className="w-[1%] px-4 font-bold">{cnt}.</span>
                         <span
                           onClick={() =>
                             navigate(`/emp-profile/${memeber?._id}`)
                           }
-                          className="flex items-center gap-4 font-bold text-xl text-cyan-400"
+                          className="flex items-center gap-4 cursor-pointer  w-[20%] font-bold text-xl text-cyan-400"
                         >
-                          {memeber.profilePicture ? (
+                         
                             <img
-                              src={memeber?.profilePicture}
-                              className="w-14 h-14 object-cover bg-center border rounded-full"
+                              src={memeber?.profilePicture || `${memeber.gender==='MALE'?'/Male.png':'/Female.png'}`}
+                              className="w-14 h-14 object-cover  bg-center border rounded-full"
                             />
-                          ) : (
-                            <FaUserCircle size={35} />
-                          )}
+                          
                           {memeber?.name} {memeber?.lastName}
                         </span>
 

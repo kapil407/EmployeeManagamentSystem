@@ -14,6 +14,7 @@ const UpdateProfile = () => {
   const [address, setAddress] = useState(user.address||"");
   const [phone, setPhone] = useState(user.phone||"");
   const [bio, setBio] = useState(user.Bio||"");
+  const [cnt,setCountCharacter]=useState(0);
 
   // console.log(name,lastName,phone,address)
   const navigate = useNavigate();
@@ -47,9 +48,10 @@ const UpdateProfile = () => {
   return (
     <>
       <motion.div
+      style={{backgroundImage:`url('/updateProfile2.avif')`}}
         initial={{
           opacity: 0,
-          y: 12,
+          y: 0,
         }}
         animate={{
           opacity: 1,
@@ -58,9 +60,12 @@ const UpdateProfile = () => {
         transition={{
           ease: "easeInOut",
         }}
-        className="text-white w-screen h-screen bg-slate-900 p-2 flex items-center justify-center flex-col"
+        className="text-white w-screen h-screen bg-slate-900 p-2 flex items-center justify-center flex-col overflow-hidden"
       >
-        <div className="w-[60%] h-[88%] bg-slate-800 rounded-xl p-2">
+        
+        <motion.div 
+      whileInView={{boxShadow:'0px 0px 15px rgba(92, 203, 236, 0.6)'}}
+        className="w-[60%] h-[98%] backdrop-blur-lg border border-slate-600 rounded-xl p-2 overflow-hidden">
           <h1
             className="flex items-center gap-3 cursor-pointer"
             onClick={() => navigate("/my-profile")}
@@ -102,7 +107,7 @@ const UpdateProfile = () => {
             </div>
             <div className="flex  flex-col w-[60%] gap-1">
               <label htmlFor="firstName" className="font-bold text-gray-400">
-                Phone Number
+                phoneNumber
               </label>
               <input
                 type="Number"
@@ -115,7 +120,7 @@ const UpdateProfile = () => {
             </div>
             <div className="flex  flex-col w-[60%] gap-1">
               <label htmlFor="firstName" className="font-bold text-gray-400">
-                Address
+                address
               </label>
               <input
                 type="text"
@@ -128,27 +133,31 @@ const UpdateProfile = () => {
             </div>
             <div className="flex  flex-col w-[60%] gap-1">
               <label htmlFor="firstName" className="font-bold text-gray-400">
-                Bio
+                bio
               </label>
               <textarea
                 type="text"
+               
+                maxLength={350}
                 placeholder="Enter Bio"
                 id="firstName"
-                className="w-full outline-none border px-2 py-3 font-bold border-slate-600 rounded-xl"
+                className="w-full outline-none border px-2 py-2 custom-scrollbar font-bold border-slate-600 rounded-xl "
                 value={bio}
-                onChange={(e) => setBio(e.target.value)}
+                onChange={(e) => {setBio(e.target.value),setCountCharacter(e.target.value.length)}}
               />
+              <span>{cnt}/350 </span>
             </div>
           </div>
-          <div className="mt-4 text-right font-bold">
+          <div className="mt-1 text-center font-bold">
             <button
-              className="border border-green-900 cursor-pointer px-2 py-1 mr-4 rounded-xl bg-green-600"
+            disabled={!name ||!lastName || !bio || !phone || !address}
+              className="border border-green-900 cursor-pointer px-2 py-1 mr-4 disabled:cursor-not-allowed disabled:text-gray-400 disabled:bg-gray-200 rounded-xl bg-green-600"
               onClick={EditeProfileHandler}
             >
               Save Changes
             </button>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </>
   );

@@ -104,23 +104,29 @@ const AdminProfile = () => {
   };
 
   return (
-    <div className="w-screen h-screen">
+    <div 
+     style={{
+    backgroundImage: "url('/dashboard2.avif')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+    className="w-screen h-screen overflow-hidden text-white">
       <NavBarHandler />
-      <motion.div
+      {/* <motion.div
+      
         initial={{ opacity: 0, y: 0 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: 0.6,
           ease: "easeOut",
         }}
-        className="w-screen h-[76%] bg-slate-900 text-white flex justify-center"
-      >
-        <div className="flex flex-col   h-full w-[90%] px-4 py-1.5 rounded-lg">
-          <header className="flex justify-between w-full items-center px-2 bg-white/8  rounded-xl mb-2 h-[10%]">
+        className="w-screen h-[90%] bg-slate-900 text-white flex justify-center"
+      > */}
+        <div className="flex flex-col   h-full w-full px-4 py- rounded-lg">
+          <header className="flex justify-between w-full items-center px-2  py-0.5 rounded-xl mb-1  h-[10%]">
             <div className="flex items-center gap-8 h-full gap-1">
-              {/* <button className="flex items-center gap-2 cursor-pointer hover:text-cyan-500 font-bold">
-                <FaLeftLong /> Back{" "}
-              </button> */}
+              
               <div>
                 <h1 className="text-2xl font-bold text-cyan-500">
                   Admin Profile
@@ -154,28 +160,19 @@ const AdminProfile = () => {
                 whileInView={{
                   boxShadow: "0px 0px 10px rgba(239, 233, 233, 0.5)",
                 }}
-                style={{
-                  backgroundImage: "url('/adminBackground.png')",
-                }}
-                className="w-full bg-cover bg-center overflow-hidden py-4  bg-slate-600 rounded-lg"
+                
+                className="w-full bg-cover bg-center overflow-hidden py-7 backdrop-blur-xs bg-white/5 rounded-lg"
               >
                 <div className="flex items-center h-full justify-between  mx-4">
                   <div className="flex items-center justify-between w-[85%]">
-                    <div className="flex items-center  relative">
+                    <div className="flex items-center  w-[25%] relative">
                       <input
                         type="file"
                         id="file"
                         hidden
                         onChange={(e) => ProfileImageHandler(e)}
                       />
-                      {!user?.profilePicture ? (
-                        <FaUserCircle
-                          style={{
-                            boxShadow: "0px 0px 10px rgba(230, 220, 220, 0.4)",
-                          }}
-                          className={` ${user.Bio? 'w-44 h-44':"w-44 h-44"}  border-4 border-gray-400 rounded-full absolute`}
-                        />
-                      ) : (
+                      {
                         <>
                           {imageLoading && (
                             <motion.div
@@ -192,17 +189,17 @@ const AdminProfile = () => {
                             whileInView={{
                               boxShadow: "0px 0px 15px rgba(23, 140, 243, 0.7)",
                             }}
-                            src={user.profilePicture}
+                            src={user.profilePicture || '/User.png'}
                             alt="Profile"
-                            className={`w-43 h-43 border-4 border-gray-400 object-cover rounded-full absolute ${
+                            className={`w-[84%] h-52 border-4 border-gray-400 object-cover rounded-full absolute ${
                               imageLoading ? "opacity-0" : "opacity-100"
                             }`}
                           />
                         </>
-                      )}
+                      }
                       <label
                         htmlFor="file"
-                        className="cursor-pointer z-[50] abosulte   left-0 ml-38 mt-10 right-0 buttom-0"
+                        className="cursor-pointer z-[50] abosulte   left-0 ml-45 mt-17 right-0 buttom-0"
                       >
                         <FaCamera
                           className="text-slate-600 text-xl "
@@ -238,13 +235,11 @@ const AdminProfile = () => {
                 </div>
               </motion.div>
 
-              <div className="flex gap-4">
-                <div className="w-[50%] h-auto bg-slate-800 mt-2 rounded-lg px-4 py-2">
+              <div className="flex gap-4 h-[52%] ">
+                <div className="w-[50%] h-[95%] bg-white/5 mt-1 backdrop-blur-xl rounded-lg px-4 py-2">
                   <div className="">
                     <h1 className="text-xl font-bold flex items-center gap-3"><FaUser size={35} className="bg-blue-400  rounded-xl p-2"/> Personal information</h1>
-                    <h1 className="text-gray-200">
-                      Your basic details and contact information
-                    </h1>
+                    
                   </div>
                   <div className="flex justify-evenly  gap-1 py-2 mt-2 font-bold">
                     <div className="flex flex-col gap-4 px-2 text-slate-400">
@@ -279,7 +274,7 @@ const AdminProfile = () => {
                     </div>
                   </div>
                 </div>
-                <div className="w-[50%]  h-auto rounded-lg mt-1 py-2 bg-slate-800">
+                <div className="w-[50%]  h-[95%] rounded-lg mt-1 py-2 bg-white/5 backdrop-blur-xl">
                   <div className="flex  flex-col ">
                     <div className="flex justify-between mx-2 ">
                       <div className="flex items-center gap-1">
@@ -329,7 +324,7 @@ const AdminProfile = () => {
                       </div>
 
                       <div className="mt-1">
-                        <h1 className="text-lg font-bold ">Quick actions</h1>
+                        {/* <h1 className="text-lg font-bold ">Quick actions</h1> */}
                         <div className="flex flex-wrap mt-2 gap-4">
                           <motion.button
                             onClick={() => setSelected((prev) => !prev)}
@@ -375,8 +370,8 @@ const AdminProfile = () => {
             </div>
           </div>
         </div>
-      </motion.div>
-      <Footer />
+      {/* </motion.div> */}
+      {/* <Footer /> */}
 
       {selected && (
         <div className="fixed inset-0 z-50 backdrop-blur-sm flex items-center justify-center p-3">

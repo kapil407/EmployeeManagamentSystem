@@ -12,6 +12,7 @@ import { useDispatch } from "react-redux";
 import { setUser } from "../Redux/UserSlice.js";
 import PublicNavbar from "../Home/PublicNavbar.jsx";
 import Footer from "../LandingPages/Footer.jsx";
+import { FiCheckCircle } from "react-icons/fi";
 const RegisterController = () => {
   const dispatch=useDispatch();
   const [FocuseInput, setFocusInput] = useState(null);
@@ -53,16 +54,23 @@ const RegisterController = () => {
     navigate("/login");
   };
   return (
-    <div className="w-screen h-screen ">
+    <div  
+    style={{
+        backgroundImage: `url('/login3.jpg')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    className="w-screen h-screen ">
     <PublicNavbar/>
      <div className="h-[15%]"></div>
       <motion.div initial={{ opacity: 0, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, }} className=" flex justify-center  items-center h-[81%] w-screen  text-white  ">
          
-        <div className="border border-cyan-950 h-full  w-[35%] flex flex-col rounded-l-xl  justify-between items-center">
+        <div className="border bg-white/5 border-cyan-950 h-full pl-8 w-[35%] flex flex-col rounded-xl   items-center">
           
-          <div>
+          <div className="flex flex-col w-full">
             <motion.h1
               animate={{
                 textShadow: "0px 0px 15px rgba(15, 73, 235, 0.7)",
@@ -77,19 +85,45 @@ const RegisterController = () => {
               build a productive workplace.
             </p>
           </div>
-          <img
-            src={`./RegisterImage.png`}
-            alt="photo"
-            className="h-[77%] w-full rounded-l-xl"
-          />
+        
+                   <div className="flex flex-col gap-6 mr-4 mt-10 w-[95%]">
+                   <div className="backdrop-blur-lg px-2 rounded-xl">
+                      <div className="flex items-center gap-4">
+                     <motion.span whileInView={{boxShadow:'0px 0px 27px rgba(241, 244, 245, 0.8)'}} className="rounded-full bg-white/8"> <FiCheckCircle className="w-5 h-5 text-sky-400 shrink-0 " /></motion.span>
+                     <h1 className="text-xl font-bold"> Quick Onboarding & Setup</h1>
+                    </div>
+                     <h1 className="ml-8 text-gray-200">
+                       {" "}
+                       Create your account in seconds, connect with your assigned <br/> department, and get ready to manage your daily work from day one.
+                     </h1>
+                   </div>
+                    <div className="backdrop-blur-sm px-1 rounded-xl">
+                      <div className="flex gap-4 items-center">
+                      <motion.span whileInView={{boxShadow:'0px 0px 27px rgba(241, 244, 245, 0.8)'}} className="rounded-full bg-white/8"> <FiCheckCircle className="w-5 h-5 text-sky-400 shrink-0 " /></motion.span>
+                     <h1 className="text-xl  font-bold">
+                       {" "}
+                       Effortless Shift & Time Tracking </h1>
+                       </div> <h1 className="ml-8 text-gray-200">Log your check-ins and check-outs smoothly while the system <br/> automatically calculates your working hours and daily attendance status.
+                    </h1>
+                    </div>
+                   <div className="backdrop-blur-sm px- rounded-xl">
+                      <div className="flex items-center gap-4">
+                    <motion.span whileInView={{boxShadow:'0px 0px 27px rgba(241, 244, 245, 0.8)'}} className="rounded-full bg-white/8"> <FiCheckCircle className="w-5 h-5 text-sky-400 shrink-0 " /></motion.span>
+                     <h1 className="text-xl font-bold">
+                       {" "}
+                       Clear Team & Role Visibility </h1>
+                     </div> <h1 className="ml-8 text-gray-200">Access a dedicated dashboard tailored to your role so you can <br/> stay aligned  with your manager, team updates, and workplace workflows.</h1>
+                   </div>
+                    
+                   </div>
         </div>
-        <motion.div className="border-b border-t border-r h-full  w-[35%] w-[50%] border-cyan-950 flex flex-col rounded-r-xl  justify-center items-center bg-slate-950 ">
+        <motion.div className="h-full  w-[35%] w-[50%] border-cyan-950 flex flex-col rounded-r-xl  justify-center items-center  ">
         
           <motion.div
             animate={{
               boxShadow: "0px 0px 15px rgba(21, 144, 172, 0.6)",
             }}
-            className="bg-slate-900 border border-slate-600 bg-blur-sm w-[70%] h-[95%] py-2 flex justify-center  flex-col items-center rounded-xl"
+            className="bg-white/5 border border-slate-600 bg-blur-sm w-[70%] h-full py-3 flex justify-center  flex-col items-center rounded-xl"
           >
             <motion.strong
               animate={{
@@ -100,7 +134,7 @@ const RegisterController = () => {
               Create an Account
             </motion.strong>
             <p className="text-gray-400">Get started with your free account</p>
-            <div className="flex flex-col gap-6  w-[70%] ">
+            <div className="flex flex-col gap-4  w-[70%] ">
               <motion.div
                 animate={{
                   scale: FocuseInput === "FirstName" ? 1.05 : 1,
@@ -112,7 +146,7 @@ const RegisterController = () => {
                 transition={{
                   duration: 0.4,
                 }}
-                className="flex mb-4 border h-[13%] justify-center items-center mt-6 border border-slate-600 rounded-lg hover:border-blue-400"
+                className="flex mb-4 border h-[13%] backdrop-blur-lg justify-center items-center mt-6 border border-slate-600 rounded-lg hover:border-blue-400"
               >
                 <IoPersonOutline className="ml-2 " size={22} />
                 <motion.input
@@ -136,7 +170,7 @@ const RegisterController = () => {
                 transition={{
                   duration: 0.4,
                 }}
-                className="flex mb-4 border h-[13%] justify-center items-center border border-slate-600 rounded-lg hover:border-blue-400"
+                className="flex mb-4 border h-[13%] justify-center backdrop-blur-lg items-center border border-slate-600 rounded-lg hover:border-blue-400"
               >
                 <IoPersonOutline className="ml-2" size={22} />
                 <motion.input
@@ -161,7 +195,7 @@ const RegisterController = () => {
                 transition={{
                   duration: 0.4,
                 }}
-                className="flex mb-4 border h-[13%] justify-center items-center  border border-slate-600 rounded-lg hover:border-blue-400"
+                className="flex mb-4 border h-[13%] justify-center backdrop-blur-lg items-center  border border-slate-600 rounded-lg hover:border-blue-400"
               >
                 <MdOutlineEmail className="ml-2" size={22} />
                 <motion.input
@@ -185,7 +219,7 @@ const RegisterController = () => {
                 transition={{
                   duration: 0.4,
                 }}
-                className="flex rounded-lg border border-slate-600 hover:border-blue-400  h-[13%] justify-center font-black text-lg items-center"
+                className="flex rounded-lg border border-slate-600 backdrop-blur-lg hover:border-blue-400  h-[13%] justify-center font-black text-lg items-center"
               >
                 <RiLockPasswordLine className="ml-2" size={22} />
                 <motion.input
@@ -210,6 +244,7 @@ const RegisterController = () => {
                 </span>
               </motion.div>
               <motion.button
+              disabled={!name || !lastName || !email || !password}
               onClick={registerHandler}
                 whileTap={{
                   scale: 1.05,
@@ -220,7 +255,7 @@ const RegisterController = () => {
                 transition={{
                   duration: 0.4,
                 }}
-                className="bg-blue-600 py-3 text-lg rounded-lg font-black cursor-pointer"
+                className="bg-blue-600 py-3 disbaled:text-gray-400 disabled:cursor-not-allowed disabled:bg-blue-400 text-lg rounded-lg font-black cursor-pointer"
               >
                 Create Account
               </motion.button>

@@ -56,6 +56,12 @@ const DepartmentDetails = () => {
   return (
     <>
       <motion.main
+        style={{
+    backgroundImage: "url('/dashboard2.avif')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
         initial={{
             opacity:0,y:0
         }}
@@ -65,7 +71,7 @@ const DepartmentDetails = () => {
         transition={{
             duration:0.6
         }}
-        className="w-screen h-screen shrink-0 bg-slate-950 text-white p-2 space-y-3"
+        className="w-screen h-screen shrink-0 overflow-hidden  text-white p-2 space-y-3 "
       >
         <motion.header
         whileInView={{
@@ -113,10 +119,10 @@ const DepartmentDetails = () => {
           </div>
         </motion.header>
 
-        <div className="grid grid-cols-2 mt-4 bg-slate-950 min-h-[62%] rounded-xl w-full">
-          <section className="bg-green-400 p-2 bg-slate-900 rounded-l-xl space-y-6">
-            <div className="flex items-center gap-4 bg-slate-700 p-2 rounded-xl mt-1">
-              <FaHashtag size={60} className="bg-gray-800 p-2 rounded-xl" />
+        <div className="grid grid-cols-2 mt-1  min-h-[62%] rounded-xl w-full">
+          <section className=" px-2 py-1  rounded-l-xl space-y-6">
+            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl px-2 rounded-xl mt-1">
+              <FaHashtag size={50} className="bg-gray-800 p-2 rounded-xl" />
               <div>
                 <h1 className="text-lg font-semibold text-slate-400">
                   DepartmentID
@@ -126,8 +132,8 @@ const DepartmentDetails = () => {
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-4 bg-slate-700 p-2 rounded-xl">
-              <FaBuilding size={60} className="bg-gray-800 p-2 rounded-xl" />
+            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl px-2 rounded-xl">
+              <FaBuilding size={50} className="bg-gray-800 p-2 rounded-xl" />
 
               <div>
                 <h1 className="text-lg font-semibold text-slate-400">
@@ -138,8 +144,8 @@ const DepartmentDetails = () => {
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-4 bg-slate-700 max-h-[17%] p-2 rounded-xl shrink-0">
-              <FaUserTie size={60} className="bg-gray-800 p-2 rounded-xl" />
+            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl max-h-[17%] p-2 rounded-xl shrink-0">
+              <FaUserTie size={50} className="bg-gray-800 p-2 rounded-xl" />
               <div className="flex gap-3 items-center">
                {manager?.profilePicture ?<img onClick={()=>navigate(`/manager-profile/${manager?._id}`)} src={manager?.profilePicture} alt=""  className="h-15 w-15 object-cover cursor-pointer rounded-full"/>:
                
@@ -157,8 +163,8 @@ const DepartmentDetails = () => {
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-4 bg-slate-700 p-2 rounded-xl">
-              <FaCalendarAlt size={60} className="bg-gray-800 p-2 rounded-xl" />
+            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl px-2 rounded-xl">
+              <FaCalendarAlt size={50} className="bg-gray-800 p-2 rounded-xl" />
               <div>
                 <h1 className="text-lg font-semibold text-slate-400">
                   Date Created
@@ -168,7 +174,7 @@ const DepartmentDetails = () => {
                 </span>
               </div>
             </div>
-            <div className="bg-slate-900 gap-8 flex justify-end ">
+            <div className=" gap-8 flex justify-end ">
               <motion.button
                 onClick={() => navigate(`/update-dept/${id}`)}
                 whileTap={{
@@ -185,24 +191,12 @@ const DepartmentDetails = () => {
                 Update Department
               </motion.button>
 
-              {/* <motion.button
-                whileTap={{
-                  scale: 1.02,
-                  boxShadow: "0px 0px 15px rgba(232, 50, 50, 0.7)",
-                }}
-                transition={{
-                  duration: 0.2,
-                  ease: easeInOut,
-                }}
-                className=" bg-red-600 flex gap-2 py-2 items-center px-2 rounded-xl cursor-pointer"
-              >
-                <FaTrash /> Delete Department
-              </motion.button> */}
+              
             </div>
           </section>
-          <section className="bg-green-400 p-2 bg-slate-900 rounded-r-xl space-y-3">
-            <div className="flex items-center gap-4 bg-slate-700 p-2 rounded-xl mt-1">
-              <FaTag size={60} className="bg-gray-800 p-2 rounded-xl" />
+          <section className=" p-2  rounded-r-xl space-y-3">
+            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl px-2 rounded-xl mt-1">
+              <FaTag size={50} className="bg-gray-800 p-2 rounded-xl" />
               <div>
                 <h1 className="text-lg font-semibold text-slate-400">
                   DepartmentCode
@@ -212,9 +206,9 @@ const DepartmentDetails = () => {
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-10 bg-slate-700  p-2 rounded-xl">
+            <div className="flex items-center gap-10 bg-white/5 backdrop-blur-xl  p-2 rounded-xl">
               <FaFileAlt
-                size={60}
+                size={50}
                 className="bg-gray-800 p-2 rounded-xl shrink-0"
               />
 
@@ -225,15 +219,15 @@ const DepartmentDetails = () => {
                 <p className="text-lg font-bold">{department?.description}</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 bg-slate-700 p-2 rounded-xl">
-              <FaUsers size={60} className="bg-gray-800 p-2 rounded-xl" />
+            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl px-2 py-1 rounded-xl">
+              <FaUsers size={50} className="bg-gray-800 p-2 rounded-xl" />
               <div>
                 <h1 className="font-bold text-slate-400">Total Employees</h1>
                 <span className="text-xl font-bold">25</span>
               </div>
             </div>
-            <div className="flex items-center gap-4 bg-slate-700 p-2 rounded-xl">
-              <FaClock size={60} className="bg-gray-800 p-2 rounded-xl" />
+            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-xl px-2 rounded-xl">
+              <FaClock size={50} className="bg-gray-800 p-2 rounded-xl" />
               <div>
                 <h1 className="text-lg font-semibold text-slate-400">
                   Last Updated

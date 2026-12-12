@@ -58,32 +58,34 @@ const AllEmployee = () => {
 }, [searchText]);
 
   return (
-    <div className="w-screen h-screen">
+    <div 
+    style={{
+    backgroundImage: "url('/dashboard2.avif')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+    className="w-screen h-screen overflow-hidden text-white ">
       <NavBarHandler />
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 8,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.7,
-          ease: "easeOut",
-        }}
-        className="text-white  w-screen p-2 flex flex-col h-[76%] gap-2 items-center bg-slate-950"
-      >
-        <div className="flex justify-between w-screen items-center text-center">
-          <div className="w-[33%]"></div>
+      
+        <div className="flex justify-between h-[10%] w-screen items-center text-center mt-2 mx-2 pb-2">
+          <motion.button
+            onClick={() => navigate("/add-employee")}
+            whileHover={{
+              scale: 1.02,
+              boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
+            }}
+            className="mb-2 border font-bold  border-slate-600 px-2 py-1 rounded-lg cursor-pointer"
+          >
+            <span className="text-xl">+</span> Add new employee
+          </motion.button>
           <h1 className="mt-1 text-2xl font-bold w-[33%]">All Employees</h1>
           <motion.div
             whileHover={{
               scale: 1.02,
               boxShadow: "0px 0px 15px rgba(241, 116, 104, 0.4)",
             }}
-            className="px-4 py-2 flex items-center gap-4 mr-4 font-bold rounded-lg border-slate-700 bg-slate-800 border outline-none w-[33%]"
+            className="px-4 py-2 flex items-center gap-4 mr-4 font-bold rounded-lg border-slate-700 bg-white/5 border outline-none min-w-[33%]"
           >
             <FaSearch size={20} />
             <input
@@ -96,19 +98,8 @@ const AllEmployee = () => {
           </motion.div>
          
         </div>
-        <motion.div className="flex w-full">
-          <motion.button
-            onClick={() => navigate("/add-employee")}
-            whileHover={{
-              scale: 1.02,
-              boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
-            }}
-            className="mb-2 border font-bold  border-slate-600 px-2 py-1 rounded-lg cursor-pointer"
-          >
-            <span className="text-xl">+</span> Add new employee
-          </motion.button>
-        </motion.div>
-        <motion.div className="flex   p-2  flex-wrap gap-8 w-full max-h-full overflow-y-auto custom-scrollbar">
+       
+        <motion.div className="flex   p-2  flex-wrap gap-8 w-full h-[80%] overflow-y-auto custom-scrollbar">
           {/* {employee profile card} */}
           {Array.isArray(employee) &&
             (searchedEmp?.length?searchedEmp:employee)?.map((emp) => {
@@ -116,10 +107,10 @@ const AllEmployee = () => {
               return (
                 <>
                   <motion.div
-                    initial={cnt > 10 ? { opacity: 0, y: 50 } : undefined}
-                    whileInView={cnt > 10 ? { opacity: 1, y: 0 } : undefined}
+                    initial={cnt > 8 ? { opacity: 0, y: 50 } : undefined}
+                    whileInView={cnt > 8 ? { opacity: 1, y: 0 } : undefined}
                     transition={
-                      cnt > 10
+                      cnt > 8
                         ? {
                             duration: 0.8,
                           }
@@ -130,25 +121,20 @@ const AllEmployee = () => {
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
                     }}
-                    className="rounded-lg border-l  border-r border-slate-600 px-3 py-4  min-w-[15%]  h-auto"
+                    className="rounded-lg border-l backdrop-blur-xs border-r border-slate-600 px-3 py-4  min-w-[15%]  h-auto"
                   >
                     <div className="flex items-center  justify-between ">
                       <div></div>
-                      {emp?.profilePicture ? (
+                      
                         <motion.img
                           whileInView={{
                             boxShadow: "0px 0px 19px rgba(249, 153, 153, 0.7)",
                           }}
-                          src={emp?.profilePicture}
-                          className="h-22 w-22 object-cover bg-center border rounded-xl ml-12"
+                          src={emp?.profilePicture || `${emp.gender==='MALE'?'/Male.png':'/Female.png'}`}
+                          className="h-32 w-32 object-cover bg-center border rounded-full ml-12"
                           alt=""
                         />
-                      ) : (
-                        <h1 className="text-center flex ml-10  items-center justify-center">
-                          {" "}
-                          <FaCircleUser size={85} />
-                        </h1>
-                      )}
+                      
                       <motion.button
                         onClick={() => SHowEmloyeeHandler(emp?._id)}
                         whileHover={{
@@ -190,14 +176,14 @@ const AllEmployee = () => {
                         </span>
                       </h1>
                     </div>
-                    {/* </motion.div> */}
+                   
                   </motion.div>
                 </>
               );
             })}
-        </motion.div>
+        
       </motion.div>
-      <Footer />
+     
     </div>
   );
 };

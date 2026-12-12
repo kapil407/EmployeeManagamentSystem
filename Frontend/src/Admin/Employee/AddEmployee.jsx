@@ -30,7 +30,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
-import {addEmployee} from '../../Redux/EmployeeSlice.js'
+import { addEmployee } from "../../Redux/EmployeeSlice.js";
 
 const AddEmployee = () => {
   const Manager = useSelector((store) => store.manager.manager);
@@ -53,7 +53,19 @@ const AddEmployee = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  console.log(name,lastName,email,password,phone,department,designation,joiningDate,salary,manager,gender)
+  console.log(
+    name,
+    lastName,
+    email,
+    password,
+    phone,
+    department,
+    designation,
+    joiningDate,
+    salary,
+    manager,
+    gender,
+  );
 
   const CreateEmployeeHandler = async () => {
     try {
@@ -70,7 +82,7 @@ const AddEmployee = () => {
           joiningDate,
           salary,
           manager,
-          gender
+          gender,
         },
         {
           withCredentials: true,
@@ -89,41 +101,50 @@ const AddEmployee = () => {
 
   return (
     <>
-      <div className="w-screen h-screen bg-slate-980 ">
+      <div
+        style={{
+          backgroundImage: `url('/dashboard2.avif')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+        className="w-screen h-screen bg-slate-980 "
+      >
         <NavBarHandler />
         <motion.div
-           initial={{
-            opacity:0,y:0
-        }}
-        whileInView={{
-            opacity:1,y:0
-        }}
-        transition={{
-            duration:0.4
-        }}
-          className="h-[90%] w-screen  p-2 bg-center overflow-hidden object-cover"
-          style={{
-            backgroundImage: `url('/adminBackground.png')`,
+          initial={{
+            opacity: 0,
+            y: 0,
           }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.4,
+          }}
+          className="h-[90%] w-screen  px-2 bg-center overflow-hidden object-cover"
         >
-          <h1 className="flex font-bold  h-auto  px-2 text-white items-center gap-2 cursor-pointer">
-            {" "}
-            <FaArrowLeft
-              onClick={() => navigate("/all-manager")}
-              className=""
-              size={20}
-            />
-            Back to all manager
-          </h1>
-          <div className="flex items-center gap-2  h-[12%] text-white px-2 rounded-lg">
-            <FaUserPlus className="h-12 w-12 p-2 rounded-xl border bg-blue-300 text-blue-600" />
-            <div>
-              <h1 className=" text-2xl font-bold">Add employee</h1>
+          <div className="flex items-center pb-1">
+            <h1 className="flex font-bold hover:text-cyan-400 h-auto  px-2 text-white items-center gap-2 cursor-pointer">
+              {" "}
+              <FaArrowLeft
+                onClick={() => navigate("/all-employee")}
+                className=""
+                size={20}
+              />
+              Back
+            </h1>
+            <div className="flex items-center gap-2  h-[12%] text-white px-2 rounded-lg">
+              <FaUserPlus className="h-12 w-12 p-2 rounded-xl border bg-blue-300 text-blue-600" />
+              <div>
+                <h1 className=" text-2xl font-bold">Add employee</h1>
 
-              <h1>Create a new employee account and assign their details</h1>
+                <h1>Create a new employee account and assign their details</h1>
+              </div>
             </div>
           </div>
-          <div className="h-[86%] rounded-lg bg-slate-900 text-white border-2 border-slate-700 py-2 px-2 flex flex-col justify-evenly">
+          <div className="h-[90%] rounded-lg bg-white/5 text-white border-2 border-slate-700 py-1 px-2 flex flex-col justify-evenly">
             <div>
               <div className="flex items-center gap-3 px-2 py-1">
                 <FaUser
@@ -142,7 +163,7 @@ const AddEmployee = () => {
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
+                  className="border py-4 font-bold px-3 w-[30%] border-white/5 backdrop-blur-lg rounded-xl  flex gap-4 
                  items-center"
                 >
                   <FaUser size={25} />
@@ -159,7 +180,7 @@ const AddEmployee = () => {
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
+                  className="border py-4 font-bold px-3 w-[30%] border-white/5 backdrop-blur-lg rounded-xl  flex gap-4 
                  items-center"
                 >
                   <FaUser size={25} />
@@ -176,7 +197,7 @@ const AddEmployee = () => {
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl flex gap-4 
+                  className="border py-4 font-bold px-3 w-[30%] border-white/5 backdrop-blur-lg rounded-xl flex gap-4 
                  items-center "
                 >
                   <FaEnvelope size={25} />
@@ -193,7 +214,7 @@ const AddEmployee = () => {
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600 rounded-xl  flex gap-4 
+                  className="border py-4 font-bold px-3 w-[30%] border-white/5 backdrop-blur-lg rounded-xl  flex gap-4 
                  items-center"
                 >
                   <FaPhone size={25} />
@@ -210,7 +231,7 @@ const AddEmployee = () => {
                     scale: 1.02,
                     boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                   }}
-                  className="border py-4 font-bold px-3 w-[30%] border-slate-600  rounded-xl  flex gap-4  items-center"
+                  className="border py-4 font-bold px-3 w-[30%] border-white/5 backdrop-blur-lg  rounded-xl  flex gap-4  items-center"
                 >
                   <FaKey size={25} />
                   <input
@@ -227,7 +248,7 @@ const AddEmployee = () => {
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600 rounded-xl  flex gap-2 
+                    className="border py-4 font-bold px-3 w-full border-white/5 backdrop-blur-lg rounded-xl  flex gap-2 
                  items-center"
                   >
                     <FaUser size={25} />
@@ -239,7 +260,7 @@ const AddEmployee = () => {
                         }
                         className="w-full flex items-center justify-between
                           px-4 
-                          bg-slate-900
+                           backdrop-blur-sm
                       
                           rounded-xl
                           text-gray-300"
@@ -256,8 +277,8 @@ const AddEmployee = () => {
                       {openGenderDropDown && (
                         <div
                           className="absolute z-50 mt-2 w-full
-                            bg-slate-900
-                            border border-slate-600
+                            bg-white/5
+                            border border-white/5 backdrop-blur-xl
                             rounded-xl
                             overflow-hidden
                             shadow-lg"
@@ -270,8 +291,8 @@ const AddEmployee = () => {
                                 setGender(g);
                                 setOpenGenderDropDown(false);
                               }}
-                              className="w-full text-left px-4 py-3
-                                text-gray-300
+                              className="w-full text-left px-4 py-1 z-50
+                                text-gray-300 backdrop-blur-xl
                                 hover:bg-blue-600
                                 hover:text-white
                                 transition"
@@ -287,7 +308,7 @@ const AddEmployee = () => {
               </div>
             </div>
 
-            <div className="mt-2 border-t pt-4 border-slate-600">
+            <div className="mt-1 border-t pt-2 border-white/5 ">
               <div className="flex items-center gap-2 px-2 py-1">
                 <FaBriefcase className="w-12 h-12 text-blue-600 bg-blue-300 rounded-xl p-2" />
                 <div>
@@ -298,24 +319,24 @@ const AddEmployee = () => {
                 </div>
               </div>
               <div className="flex flex-wrap w-full gap-4 p-3">
-                <div className=" font-bold  w-[30%] flex-col flex gap-1">
+                <div
+                  className={`font-bold w-[30%] flex-col flex gap-1 ${
+                    openDeptDropdown ? "relative z-50" : "relative z-0"
+                  }`}
+                >
                   <h1 className="text-start">Select Department</h1>
                   <motion.div
-                    whileHover={{
-                      scale: 1.02,
-                      boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
-                    }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600 rounded-xl  flex gap-2 
+                    className="border py-4 font-bold px-3 w-full border-white/5 backdrop-blur-lg rounded-xl  flex gap-2 
                  items-center"
                   >
                     <FaUser size={25} />
-                    <div className="relative w-full">
+                    <div className="relative w-full ">
                       <button
                         type="button"
                         onClick={(e) => setOpenDeptDropdown(!openDeptDropdown)}
                         className="w-full flex items-center justify-between
                           px-4 
-                          bg-slate-900
+                          
                       
                           rounded-xl
                           text-gray-300"
@@ -330,11 +351,12 @@ const AddEmployee = () => {
                       {openDeptDropdown && (
                         <div
                           className="absolute z-50 mt-2 w-full
-                            bg-slate-900
-                            border border-slate-600
-                            rounded-xl
-                            overflow-hidden
-                            shadow-lg"
+                          max-h-48 overflow-y-auto
+                          border border-white/10
+                          backdrop-blur-2xl
+                          rounded-xl bg-slate-800 pb-2
+                          custom-scrollbar
+                          shadow-lg"
                         >
                           {Department.map((dept) => (
                             <button
@@ -345,10 +367,10 @@ const AddEmployee = () => {
                                 setOpenDeptDropdown(false);
                               }}
                               className="w-full text-left px-4 py-3
-                                text-gray-300
-                                hover:bg-blue-600
-                                hover:text-white
-                                transition"
+                                          text-gray-300
+                                          hover:bg-blue-600
+                                          hover:text-white
+                                          transition"
                             >
                               {dept.departmentName}
                             </button>
@@ -358,14 +380,18 @@ const AddEmployee = () => {
                     </div>
                   </motion.div>
                 </div>
-                <div className="w-[30%] rounded-xl  flex flex-col gap-2">
+                <div
+                  className={`w-[30%] rounded-xl flex flex-col gap-2 ${
+                    openManagerDropdown ? "relative z-50" : "relative z-0"
+                  }`}
+                >
                   <h1 className="font-bold">Select Manager</h1>
                   <motion.div
                     whileHover={{
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600 rounded-xl  flex gap-2 
+                    className="border py-4 font-bold px-3 w-full border-white/5 backdrop-blur-lg rounded-xl  flex gap-2 
                  items-center"
                   >
                     <FaUserTie size={25} />
@@ -377,7 +403,7 @@ const AddEmployee = () => {
                         }
                         className="w-full flex items-center justify-between
                           px-4 
-                          bg-slate-900
+                         
                       
                           rounded-xl
                           text-gray-300"
@@ -394,11 +420,12 @@ const AddEmployee = () => {
                       {openManagerDropdown && (
                         <div
                           className="absolute z-50 mt-2 w-full
-                            bg-slate-900
-                            border border-slate-600
-                            rounded-xl
-                            overflow-hidden
-                            shadow-lg"
+                          max-h-48 overflow-y-auto
+                          border border-white/10
+                          backdrop-blur-2xl
+                          rounded-xl bg-slate-800 pb-3
+                          custom-scrollbar
+                          shadow-lg"
                         >
                           {Manager.map((m) => (
                             <button
@@ -422,14 +449,14 @@ const AddEmployee = () => {
                     </div>
                   </motion.div>
                 </div>
-                <div className=" w-[30%] border-slate-600 rounded-xl flex gap-2 flex-col">
+                <div className=" w-[30%] border-white/5  rounded-xl flex gap-2 flex-col">
                   <h1 className="font-bold">Select Joining date</h1>
                   <motion.div
                     whileHover={{
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600 rounded-xl flex gap-4 
+                    className="border py-4 font-bold px-3 w-full border-white/5 backdrop-blur-lg rounded-xl flex gap-4 
                  items-center "
                   >
                     <FaEnvelope size={25} />
@@ -442,14 +469,14 @@ const AddEmployee = () => {
                     />
                   </motion.div>
                 </div>
-                <div className=" w-[30%] border-slate-600    flex gap-1 flex-col">
+                <div className=" w-[30%] border-white/5       flex gap-1 flex-col">
                   <h1 className="font-bold">Employee Designation</h1>
                   <motion.div
                     whileHover={{
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600 rounded-xl  flex gap-4 
+                    className="border py-4 font-bold px-3 w-full border-white/5 backdrop-blur-lg rounded-xl  flex gap-4 
                  items-center"
                   >
                     <FaUser size={25} />
@@ -463,14 +490,14 @@ const AddEmployee = () => {
                   </motion.div>
                 </div>
 
-                <div className=" w-[30%] border-slate-600  flex gap-1  flex-col">
+                <div className=" w-[30%] border-white/5 backdrop-blur-lg  flex gap-1  flex-col">
                   <h1 className="font-bold">Employee Salary</h1>
                   <motion.div
                     whileHover={{
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(237, 231, 231, 0.5)",
                     }}
-                    className="border py-4 font-bold px-3 w-full border-slate-600  rounded-xl  flex gap-4  items-center"
+                    className="border py-4 font-bold px-3 w-full border-white/5 backdrop-blur-lg  rounded-xl  flex gap-4  items-center"
                   >
                     <FaRupeeSign size={25} />
                     <input
@@ -489,7 +516,7 @@ const AddEmployee = () => {
                         scale: 1.04,
                         boxShadow: "0px 0px 15px rgba(246, 235, 235, 0.6)",
                       }}
-                      className="font-bold cursor-pointer hover:bg-red-600 border border-slate-600 px-4 py-1 rounded-xl"
+                      className="font-bold cursor-pointer hover:bg-red-600 border border-white/5 backdrop-blur-lg px-4 py-1 rounded-xl"
                     >
                       Cancel
                     </motion.button>
@@ -499,7 +526,7 @@ const AddEmployee = () => {
                         scale: 1.04,
                         boxShadow: "0px 0px 15px rgba(246, 235, 235, 0.6)",
                       }}
-                      className="flex items-center gap-2 cursor-pointer  border border-slate-600 px-4 py-1 rounded-xl bg-blue-600 font-bold"
+                      className="flex items-center gap-2 cursor-pointer  border border-white/5 backdrop-blur-lg px-4 py-1 rounded-xl bg-blue-600 font-bold"
                     >
                       <FaPlusCircle size={25} />
                       Create Employee

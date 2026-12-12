@@ -45,6 +45,7 @@ import { IoClose, IoEyeOff } from "react-icons/io5";
 const EmpProfile = () => {
   const dispatch = useDispatch();
   const emp = useSelector((store) => store.employee.employee);
+  console.log("emp",emp)
   const navigate = useNavigate();
   const [imageLoading, setImageLoading] = useState(false);
   const [email, setEmail] = useState("");
@@ -107,18 +108,19 @@ const EmpProfile = () => {
       const res = await axios.patch(
         "http://localhost:5200/change-email",
         {
-          email,
+          email
         },
         { withCredentials: true },
       );
       console.log("res in change emp email", res);
       if (res.data.success) {
+        console.log("kail")
         dispatch(updateEmployee(res.data.user));
         setSelectEmail((prev) => !prev);
         toast.success(res.data.message);
       }
     } catch (error) {
-      console.error("error in change password", error);
+      console.error("error in change email", error);
     }
   };
 
@@ -127,7 +129,7 @@ const EmpProfile = () => {
       const res = await axios.patch(
         "http://localhost:5200/change-password",
         {
-          password,
+          password
         },
         { withCredentials: true },
       );
@@ -143,7 +145,14 @@ const EmpProfile = () => {
   };
   return (
     <>
-      <main className="flex w-screen h-screen">
+      <main 
+       style={{
+        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+      className="flex w-screen h-screen " >
         <EmployeeSideBar />
         <motion.div
           initial={{ opacity: 0, y: 0 }}
@@ -156,7 +165,7 @@ const EmpProfile = () => {
           }}
           className="h-full w-full "
         >
-          <main className="bg-slate-900 h-[98%] rounded-xl w-[99%]  m-2 p-2">
+          <main className="bg-white/5 h-[99%] rounded-xl w-[99%] border border-slate-700  mx-1 mt-1 mb-1 px-2">
             <header className="text-white">
               <motion.div className="flex justify-between px-3 py-1">
                 <motion.div>
@@ -178,35 +187,26 @@ const EmpProfile = () => {
                 whileInView={{
                   boxShadow: "0px 0px 10px rgba(244, 239, 239, 0.5)",
                 }}
-                className="bg-slate-700 px-2 py-3 mt-1 mb-1 rounded-xl object-cover bg-center flex items-center gap-8"
-                style={{ backgroundImage: `url(./adminBackground.png)` }}
+                className="bg-white/5 px-2 py-2 mt-1 mb-1 rounded-xl object-cover bg-center flex items-center gap-8"
+                
               >
                 <motion.div className="relative flex min-w-[10%]  ml-4">
-                  {!emp?.profilePicture ? (
-                    <FaUserCircle
-                      size={186}
-                      className={` border-4 rounded-full ${emp.Bio?'w-56':"w-56"} `}
-                    />
-                  ) : imageLoading ? (
+                  { imageLoading ? (
                     <motion.div
-                      whileInView={{
-                        boxShadow: "0px 0px 15px rgba(248, 242, 242, 0.6)",
-                      }}
-                      className={` border-4  ${emp?.Bio ? "w-56" : "w-45"} text-white justify-center bg-white/15 flex items-center h-45  rounded-full `}
+                     
+                      className={` border-4  ${emp?.Bio ? "w-62" : "w-50"} text-white justify-center bg-white/15 flex items-center h-47  rounded-full `}
                     >
                       <ClipLoader />
                     </motion.div>
                   ) : (
                     <motion.img
-                      whileInView={{
-                        boxShadow: "0px 0px 15px rgba(248, 242, 242, 0.6)",
-                      }}
-                      src={emp?.profilePicture}
+                     
+                      src={emp?.profilePicture || '/User.png'}
                       alt=""
-                      className={` border-4  ${emp?.Bio ? "w-60 h-49" : "w-55 h-45"}  object-cover bg-center rounded-full `}
+                      className={`  border-1 ${emp?.Bio ? "w-71 h-55" : "w-71 h-55"}  object-cover bg-center rounded-full `}
                     />
                   )}
-                  <label htmlFor="file" className="absolute ml-45 mt-26">
+                  <label htmlFor="file" className="absolute ml-47 mt-39">
                     <FaCamera size={27} className="text-slate-300" />
                   </label>
                   <input
@@ -235,7 +235,7 @@ const EmpProfile = () => {
               </motion.div>
             </header>
             <main className="w-full  my-2 mx-1 flex gap-2 flex-wrap">
-              <section className="text-white  w-[49.5%] bg-slate-800 mt-2 rounded-xl px-2 py-3 ">
+              <section className="text-white  w-[49.5%] bg-white/5 backdrop-blur-xl mt-2 rounded-xl px-2 py-3 ">
                 <h1 className="text-xl flex items-center gap-2 font-bold text-blue-400">
                   {" "}
                   <FaUser />
@@ -288,7 +288,7 @@ const EmpProfile = () => {
                   </motion.div>
                 </motion.div>
               </section>
-              <section className="text-white  w-[49.5%] bg-slate-800 mt-2 p-2  font-bold rounded-xl">
+              <section className="text-white  w-[49.5%] bg-white/5 backdrop-blur-xl mt-2 p-2  font-bold rounded-xl">
                 <h1 className="text-xl flex items-center gap-2 text-blue-400">
                   {" "}
                   <FaBriefcase /> Professional Information
@@ -347,18 +347,18 @@ const EmpProfile = () => {
                   </motion.div>
                 </motion.div>
               </section>
-              <section className="text-white w-[99.5%] rounded-xl bg-slate-800 p-2">
-                <h1 className="text-xl  font-bold flex items-center gap-2">
+              <section className="text-white w-[99.5%] rounded-xl bg-white/5 backdrop-blur-xl px-2 py-2 flex gap-8">
+                <h1 className="text-xl  font-bold flex items-center gap-2 ">
                   <FaShieldAlt
                     size={35}
                     className="text-red-600 bg-red-300 p-2 rounded-xl"
                   />{" "}
                   <span className="text-blue-400">Account & Security</span>
                 </h1>
-                <motion.div className=" flex gap-4 py-2">
+                {/* <motion.div className=" flex gap-4  bg-red-800"> */}
                   <motion.div
                     onClick={() => setSelectEmail((prev) => !prev)}
-                    className="flex items-center gap-3 border bg-slate-700 py-3 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
+                    className="flex items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
                   >
                     <FaEnvelope
                       size={45}
@@ -373,7 +373,7 @@ const EmpProfile = () => {
                   </motion.div>
                   <motion.div
                     onClick={() => setSelectPassword((prev) => !prev)}
-                    className="flex items-center gap-3 border bg-slate-700 py-3 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
+                    className="flex items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
                   >
                     <FaLock
                       size={45}
@@ -388,7 +388,7 @@ const EmpProfile = () => {
                   </motion.div>
                   <motion.div
                     onClick={LogOutHandler}
-                    className="flex items-center gap-3 border bg-slate-700 py-3 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
+                    className="flex items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
                   >
                     <FaSignOutAlt
                       size={45}
@@ -401,7 +401,7 @@ const EmpProfile = () => {
                       </span>
                     </motion.div>
                   </motion.div>
-                </motion.div>
+                {/* </motion.div> */}
               </section>
             </main>
           </main>

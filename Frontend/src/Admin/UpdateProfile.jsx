@@ -47,9 +47,10 @@ const UpdateAdminProfile = () => {
   return (
     <>
       <motion.div
+      style={{backgroundImage:`url('updateProfile2.avif')`}}
         initial={{
           opacity: 0,
-          y: 8,
+          y: 0,
         }}
         animate={{
           opacity: 1,
@@ -58,13 +59,13 @@ const UpdateAdminProfile = () => {
         transition={{
           ease: "easeInOut",
         }}
-        className="text-white bg-slate-900 h-screen w-screen p-2 flex justify-center items-center"
+        className="text-white  h-screen w-screen overflow-hidden p-2 flex justify-center items-center"
       >
         <motion.div
           whileInView={{
             boxShadow: "0px 0px 15px rgba(18, 137, 240, 0.7)",
           }}
-          className="w-[60%] h-[88%] bg-white/2 border border-slate-500 p-1 rounded-xl"
+          className="w-[60%] h-[94%] backdrop-blur-lg bg-white/7 border border-slate-500 p-1 rounded-xl"
         >
           <div className="hover:text-cyan-400">
             <h1
@@ -77,8 +78,8 @@ const UpdateAdminProfile = () => {
               Update Your Profile
             </h1>
           </div>
-          <div className="w-[99.5%] h-[99%] mx-1 mt-1 flex-col flex items-center">
-            <motion.div className="flex flex-col flex  justify-center w-[60%] mt-4">
+          <div className="w-[99.5%] h-full mx-1 mt-1 flex-col flex items-center">
+            <motion.div className="flex flex-col flex  justify-center w-[60%] mt-2">
               <label htmlFor="firstName" className="ml-2">
                 firstName
               </label>
@@ -94,7 +95,7 @@ const UpdateAdminProfile = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter firstName "
-                className="outline-none px-2 py-3 border hover:border-cyan-600 w-full rounded-xl border-slate-600"
+                className="outline-none px-2 py-2 border hover:border-cyan-600 w-full rounded-xl border-slate-500"
               />
             </motion.div>
             <div className="flex flex-col flex  justify-center w-[60%] mt-4">
@@ -113,12 +114,12 @@ const UpdateAdminProfile = () => {
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Enter FirstName "
-                className="outline-none px-2 py-3 border w-full rounded-xl border-slate-600 hover:border-cyan-600"
+                className="outline-none px-2 py-2 border w-full rounded-xl border-slate-500 hover:border-cyan-600"
               />
             </div>
             <div className="flex flex-col flex  justify-center w-[60%] mt-4">
               <label htmlFor="firstName" className="ml-2">
-                Email
+                email
               </label>
               <motion.input
                 whileHover={{
@@ -132,12 +133,12 @@ const UpdateAdminProfile = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter Email "
-                className="outline-none px-2 py-3 border w-full rounded-xl border-slate-600 hover:border-cyan-600"
+                className="outline-none px-2 py-2 border w-full rounded-xl border-slate-500 hover:border-cyan-600"
               />
             </div>
             <div className="flex flex-col flex  justify-center w-[60%] mt-4">
               <label htmlFor="firstName" className="ml-2">
-                Phone Number
+                phoneNumber
               </label>
               <motion.input
                 whileHover={{
@@ -151,12 +152,12 @@ const UpdateAdminProfile = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Enter Phone Number "
-                className="outline-none px-2 py-3 border w-full rounded-xl border-slate-600 hover:border-cyan-600"
+                className="outline-none px-2 py-2 border w-full rounded-xl border-slate-500 hover:border-cyan-600"
               />
             </div>
             <div className="flex flex-col flex  justify-center w-[60%] mt-4">
               <label htmlFor="firstName" className="ml-2">
-                Address
+                address
               </label>
               <motion.input
                 whileHover={{
@@ -170,12 +171,12 @@ const UpdateAdminProfile = () => {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Enter Address "
-                className="outline-none px-2 py-3 border w-full rounded-xl border-slate-600 hover:border-cyan-600"
+                className="outline-none px-2 py-2 border w-full rounded-xl border-slate-500 hover:border-cyan-600"
               />
             </div>
             <div className="flex flex-col flex  justify-center w-[60%] mt-4 ">
               <label htmlFor="firstName" className="ml-2">
-                Bio
+                bio
               </label>
               <motion.textarea
                 whileHover={{
@@ -187,20 +188,22 @@ const UpdateAdminProfile = () => {
                 }}
                 type="text"
                 value={bio}
-                m
+                maxLength={350}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Enter Bio "
-                className="outline-none px-2 py-2 hover:border-cyan-600 min-h-[99%] border custom-scrollbar w-full rounded-xl border-slate-600"
+                className="outline-none px-2 py-2 hover:border-cyan-600 min-h-[99%] border custom-scrollbar w-full rounded-xl border-slate-500"
               />
             </div>
-            <div className="text-right  w-full mt-1">
+            <div className="text-right  w-full mt-5 flex items-center justify-evenly">
+              <h1 className="text-sm ml-2">{bio.length}/350</h1>
               <motion.button
+
                 whileTap={{
                   scale: 1.02,
                   boxShadow: "0px 0px 15px rgba(10, 212, 47, 0.4)",
                 }}
                 onClick={UpdateHandler}
-                className="border px-3 py-1 font-bold hover:bg-green-700 rounded-xl bg-green-600 border-green-900 mr-6 cursor-pointer"
+                className="border px-3 mr-50 py-1 font-bold hover:bg-green-700 rounded-xl bg-green-600 border-green-900 mr-6 cursor-pointer"
               >
                 Save Changes
               </motion.button>

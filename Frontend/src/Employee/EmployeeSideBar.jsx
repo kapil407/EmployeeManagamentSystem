@@ -33,25 +33,25 @@ const links = [
 const EmployeeSideBar = () => {
   
   return (
-    <motion.aside className="border border-slate-700 m-2 rounded-xl min-w-[16%] shrink-0 p-1 bg-slate-800 justify-between flex flex-col">
+    <motion.aside className="border border-white/28 backdrop-blur-sm  mt-1 mb-1 mx-2 rounded-xl min-w-[16%] shrink-0 p-1 bg-white/5 justify-between flex flex-col h-[99%]">
       <img
         src="./ManagerLogo.png"
         alt="#logo"
-        className="rounded-xl h-15 object-cover bg-center w-full"
+        className="rounded-xl h-15  object-cover  bg-center w-full"
       />
-      <nav className="flex flex-col mb-8 text-white  gap-8">
+      <nav className="flex flex-col   gap-8  mb-1  text-gray-500">
         {links.map(({ name, path, icon: Icon }) => (
           <MotionNavLink
             key={path}
             to={path}
-            className="relative flex items-center gap-3 rounded-xl px-4 py-3 text-lg font-semibold text-gray-300"
+            className="relative flex items-center gap-3 rounded-xl px-4 py-2 text-lg font-semibold text-white "
           >
             {({ isActive }) => (
               <>
                 {isActive && (
                   <motion.div
                     layoutId="sidebar-active"
-                    className="absolute inset-0 rounded-xl bg-white/8 "
+                    className="absolute inset-0 rounded-xl bg-white/25  "
                     transition={{
                       type: "spring",
                       stiffness: 350,
@@ -67,7 +67,7 @@ const EmployeeSideBar = () => {
           </MotionNavLink>
         ))}
       </nav>
-      <footer className="flex bg-slate-900 text-white items-center p-3 gap-4 text-xl rounded-xl">
+      <footer className="flex bg-white/15 text-gray-500 font-bold  items-center px-3 py-2 gap-4 text-xl rounded-xl">
         <FaHeadset />
         Need Help ? <br /> Contact Manager
       </footer>

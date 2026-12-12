@@ -31,6 +31,7 @@ import AttendenceComponent from "./Manager/Attendence.jsx";
 import LeaveComponent  from './Manager/TeamLeave.jsx'
 import MyTaskComponent from "./Manager/MyTasks.jsx";
 import NotificationComponent from "./Manager/Notification.jsx";
+import NotificationsLayout from "./Manager/NotificationsLayout.jsx";
 import UpdateProfile from "./Manager/UpdateProfile.jsx";
 import UpdateAdminProfile from "./Admin/UpdateProfile.jsx";
 import EmployeeProfile from "./Admin/Employee/EmployeeProfile.jsx";
@@ -44,6 +45,10 @@ import EditeEmpProfile from "./Employee/Editeprofile.jsx";
 // import UpdateEmpPassword from "./Employee/UpdatePassword.jsx";
 import EmployeeTasks from "./Employee/MyTasks.jsx";
 import TeamEmployeeProfile from "./Manager/EmployeeProfile.jsx";
+import ApplyLeaveComponent from "./Manager/ApplyLeave.jsx";
+import ManagerLeaveComponent from "./Admin/LeaveRequests.jsx";
+
+import ManagersAttendenceComponent from "./Admin/EmployeeAttendence.jsx";
 
 
 
@@ -71,10 +76,6 @@ const Body = () => {
             <Route index element={<AdminDashboard />} />
           )}
 
-          {user.role === "MANAGER" && (
-            <Route index element={<ManagerDashboard />} />
-          )}
-
           {user.role === "EMPLOYEE" && (
             <Route index element={<EmployeeDashboard />} />
           )}
@@ -95,7 +96,8 @@ const Body = () => {
           }
           {
             user.role==="MANAGER" && (
-              <>
+              <Route element={<NotificationsLayout key={user._id} />}>
+              <Route index element={<ManagerDashboard />} />
              
               <Route path="/my-profile" element={<MyProfileComponent/>}/>
               <Route path="team-member" element={<TeamMembersComponent/>}/>
@@ -105,7 +107,8 @@ const Body = () => {
               <Route path="notification" element={<NotificationComponent/>}/>
               <Route path="edite-profile" element={<UpdateProfile/>}/>
               <Route path="/emp-profile/:id" element={<TeamEmployeeProfile/>}/>
-              </>
+              <Route path="/apply-leave" element={<ApplyLeaveComponent/>}/>
+              </Route>
             )
           }
 
@@ -118,7 +121,7 @@ const Body = () => {
               <Route path="all-manager" element={<AllManagerProfile />} />
               <Route path="all-department" element={<AllDepartment />} />
               <Route path="report" element={<Report />} />
-              <Route path="admin-notification" element={<Notification />} />
+              <Route path="admin-notification/tasks" element={<Notification />} />
               <Route path="admin-profile" element={<AdminProfile />} />
               <Route path="/add-employee" element={<AddEmployee/>}/>
               <Route path="/add-manager" element={<AddManager/>}/>
@@ -128,6 +131,8 @@ const Body = () => {
                <Route path="edite-manager/:id" element={<EditeManagerDetails/>}/>
                <Route path="dept-details/:id" element={<DepartmentDetails/>}/>
                 <Route path="edite-profile" element={<UpdateAdminProfile/>}/>
+                <Route path="/admin-notification/leave" element={<ManagerLeaveComponent/>}/>
+                <Route path="/admin-notification/attendance" element={<ManagersAttendenceComponent/>}/>
               
             </>
           )}

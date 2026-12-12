@@ -43,9 +43,17 @@ const AllDepartment = () => {
     return () => clearTimeout(timer);
   }, [searchText]);
   return (
-    <div className="w-screen h-screen">
+    <div 
+    style={{
+    backgroundImage: "url('/dashboard2.avif')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+    className="w-screen text-white h-screen overflow-hidden">
       <NavBarHandler />
-      <motion.div
+      {/* <motion.div
+       
         initial={{
           opacity: 0,
           y: 0,
@@ -57,17 +65,27 @@ const AllDepartment = () => {
         transition={{
           duration: 0.6,
         }}
-        className="text-white  w-screen p-2 flex flex-col h-[76%] gap-2 items-center bg-slate-950"
-      >
-        <div className="flex justify-between w-screen items-center text-center">
-          <div className="w-[33%]"></div>
+        className="text-white  w-screen p-2 flex flex-col h-[90%] gap-2 items-center bg-slate-950"
+      > */}
+        <div className="flex justify-between mt-2 h-[10%]  mx-1 pb-2 w-screen items-center text-center">
+           <motion.button
+            onClick={() => navigate("/add-department")}
+            whileHover={{
+              scale: 1.02,
+              boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
+            }}
+            className="mb-2 border font-bold  border-slate-600 px-2 py-1 rounded-lg cursor-pointer"
+          >
+            <span className="text-xl ">+</span> Add New Department
+          </motion.button>
+          
           <h1 className="mt-1 text-2xl font-bold w-[33%]">All Department</h1>
           <motion.div
             whileHover={{
               scale: 1.02,
               boxShadow: "0px 0px 15px rgba(134, 213, 232, 0.4)",
             }}
-            className="px-4 py-2 flex items-center gap-2 mr-4 font-bold rounded-lg border-slate-700 bg-slate-800 border outline-none w-[33%]"
+            className="px-4 py-2 flex items-center gap-2 mr-4 font-bold rounded-lg border-slate-700  border outline-none min-w-[33%]"
           >
             <FaSearch size={20} />
             <input
@@ -78,20 +96,12 @@ const AllDepartment = () => {
               className=" font-black rounded-lg  outline-none w-full px-2"
             />
           </motion.div>
-        </div>
-        <motion.div className="flex w-full">
-          <motion.button
-            onClick={() => navigate("/add-department")}
-            whileHover={{
-              scale: 1.02,
-              boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
-            }}
-            className="mb-2 border font-bold  border-slate-600 px-2 py-1 rounded-lg cursor-pointer"
-          >
-            <span className="text-xl ">+</span> Add New Department
-          </motion.button>
-        </motion.div>
-        <motion.div className="flex   p-2  flex-wrap gap-8 w-full max-h-full overflow-y-auto custom-scrollbar">
+       
+        {/* <motion.div className="flex w-full"> */}
+         
+        {/* </motion.div> */}
+         </div>
+        <motion.div className="flex   p-2  flex-wrap gap-8 w-full h-[80%] overflow-y-auto custom-scrollbar">
           {/* {employee profile card} */}
 
           {searchText.length && !searchedDept.length ? (
@@ -134,7 +144,7 @@ const AllDepartment = () => {
                       scale: 1.02,
                       boxShadow: "0px 0px 15px rgba(58, 152, 223, 0.7)",
                     }}
-                    className="rounded-lg border-l   border-r border-slate-600 p-4  w-[32%] h-auto"
+                    className="rounded-lg border-l-2 backdrop-blur-xl  border-r-2 border-slate-500 p-4  w-[30%] h-auto"
                   >
                     <div className="flex items-center justify-between">
                       <h1 className="font-black text-2xl text-cyan-600 mb-2">
@@ -181,8 +191,8 @@ const AllDepartment = () => {
             })
           )}
         </motion.div>
-      </motion.div>
-      <Footer />
+      {/* </motion.div> */}
+      {/* <Footer /> */}
     </div>
   );
 };

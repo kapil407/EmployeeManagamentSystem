@@ -3,11 +3,14 @@ import { FaGithub } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaBriefcase } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
+
 const Footer = () => {
   return (
     <>
-      <div className="h-[14%] bg-slate-950 border-cyan-950  shadow-lg z-50 border-t slate-900 flex justify-between w-screen">
-        <div className="flex flex-col  w-[29%] h-full justify-center  gap-1">
+      <div 
+      
+      className="h-[14%]   border-cyan-950  shadow-lg z-50 border-t  flex justify-between w-screen">
+        <div  className="flex flex-col  w-[29%] h-full justify-center  gap-1">
           <img
             src="./HomeLogo.png"
             alt="Homelogo"

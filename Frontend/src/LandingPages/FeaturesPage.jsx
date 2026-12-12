@@ -3,9 +3,21 @@ import PublicNavbar from '../Home/PublicNavbar';
 import Footer from './Footer';
 const FeaturesLandingPage = () => {
   return (
-    <div className='w-screen h-screen flex   justify-center flex-col bg-slate-950 overflow-y-hidden '>
+    <div 
+     style={{
+        backgroundImage: `url('/public.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    className='w-screen h-screen flex pb-12  justify-center flex-col  overflow-y-hidden '>
     {/* <PublicNavbar/> */}
-      <div className="text-white flex flex-col gap-2 bg-slate-950 h-[95%]  w-full justify-evenly items-center ">
+      <div  style={{
+        backgroundImage: `url('/public.avif')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }} className="text-white flex flex-col gap-2 bg-slate-900 h-[95%]  w-full justify-evenly items-center ">
         <motion.div 
          initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -50,9 +62,9 @@ const FeaturesLandingPage = () => {
           transition={{
             duration:.8
           }}
-          className="flex flex-col border-2 bg-white/5 rounded-lg border-slate-600 justify-center items-center  px-3  py-2">
-            <h1 className="text-xl text-cyan-600 font-bold">Employee </h1>
-            <h1 className="text-gray-400">
+          className="flex flex-col border-1 backdrop-blur-sm bg-white/5 rounded-lg border-slate-600 justify-center items-center  px-3  py-2">
+            <h1 className="text-xl text-cyan-400 font-bold">Employee </h1>
+            <h1 className="text-gray-100">
               Manage employee <br />
               profiles, departments,
               <br />
@@ -70,9 +82,9 @@ const FeaturesLandingPage = () => {
           transition={{
             duration:.8
           }}
-          className="flex flex-col border-2 bg-white/5 rounded-lg border-slate-600 justify-center items-center px-3 py-2">
-            <h1 className="text-xl text-cyan-600 font-bold">Attendance </h1>
-            <h1 className="text-gray-400">
+          className="flex flex-col border-1 backdrop-blur-sm bg-white/5 rounded-lg border-slate-600 justify-center items-center px-3 py-2">
+            <h1 className="text-xl text-cyan-400 font-bold">Attendance </h1>
+            <h1 className="text-gray-100">
               Track daily attendance <br /> and working hours <br />{" "}
               efficiently.
             </h1>
@@ -88,9 +100,9 @@ const FeaturesLandingPage = () => {
           transition={{
             duration:.8
           }}
-          className="flex flex-col border-2 bg-white/5 rounded-lg border-slate-600 justify-center items-center px-3 py-2">
-            <h1 className="text-xl text-cyan-600 font-bold">Leave </h1>
-            <h1 className="text-gray-400">
+          className="flex flex-col border-1 backdrop-blur-sm bg-white/5 rounded-lg border-slate-600 justify-center items-center px-3 py-2">
+            <h1 className="text-xl text-cyan-400 font-bold">Leave </h1>
+            <h1 className="text-gray-100">
               Apply, approve <br /> and manage employee <br /> leaves.
             </h1>
           </motion.div >
@@ -105,9 +117,9 @@ const FeaturesLandingPage = () => {
           transition={{
             duration:.8
           }}
-          className="flex flex-col border-2 bg-white/5 rounded-lg border-slate-600 justify-center items-center px-3 py-2">
-            <h1 className="text-xl text-cyan-600 font-bold">Task </h1>
-            <h1 className="text-gray-400">
+          className="flex flex-col border-1 backdrop-blur-sm bg-white/5 rounded-lg border-slate-600 justify-center items-center px-3 py-2">
+            <h1 className="text-xl text-cyan-400 font-bold">Task </h1>
+            <h1 className="text-gray-100">
               Assign and track tasks <br /> with deadlines and <br />{" "}
               priorities.
             </h1>
@@ -127,15 +139,15 @@ const FeaturesLandingPage = () => {
          animate={{
             boxShadow:"0px 0px 15px rgba(34, 149, 199, 0.7)"
           }}
-          className="border border-cyan-600 px-2 py-1 mb-2 rounded-xl text-cyan-400">
-            Role-Based Access
+          className="border border-slate-600 backdrop-blur-lg font-bold px-2 py-1 mb-2 rounded-xl text-gray-200">
+            Different dashboards for different responsibilities
           </motion.h1>
-          <h1 className="text-3xl font-bold">
+         {/* <div className='backdrop-blur-lg px-3 rounded-xl'> <h1 className="text-3xl font-bold">
             Built For <span className="text-cyan-400"> Every Role</span>
           </h1>
           <h1 className="text-gray-400">
             Different dashboards for different responsibilties
-          </h1>
+          </h1></div> */}
         </motion.div>
         <motion.div 
          initial={{ opacity: 0, y: 50 }}
@@ -157,8 +169,8 @@ const FeaturesLandingPage = () => {
           transition={{
             duration:.8
           }}
-          className="flex flex-col border-2 border-slate-600 px-3 py-2 rounded-xl">
-            <h1 className="font-bold  text-cyan-600">Admin</h1>
+          className="flex flex-col border-1 backdrop-blur-sm border-slate-600 px-3 py-2 rounded-xl">
+            <h1 className="font-bold text-xl text-cyan-400">Admin</h1>
             <h1>Manage your organization</h1>
             <h1>Manage employees</h1>
             <h1> Create departments</h1>
@@ -176,8 +188,8 @@ const FeaturesLandingPage = () => {
           transition={{
             duration:.8
           }}
-          className="flex flex-col border-2 border-slate-600 px-3 py-2 rounded-xl">
-            <h1 className="font-bold  text-cyan-600">Manager</h1>
+          className="flex flex-col border-1 backdrop-blur-sm border-slate-600 px-3 py-2 rounded-xl">
+            <h1 className="font-bold text-xl text-cyan-400">Manager</h1>
             <h1>Manage your team</h1>
             <h1>View team members</h1>
             <h1>Assign tasks</h1>
@@ -195,8 +207,8 @@ const FeaturesLandingPage = () => {
           transition={{
             duration:.8
           }}
-          className="flex flex-col border-2 border-slate-600 px-3 py-2 rounded-xl">
-            <h1 className="font-bold  text-cyan-400">Employee</h1>
+          className="flex flex-col border-1 backdrop-blur-sm border-slate-600 px-5 py-2 rounded-xl">
+            <h1 className="font-bold text-xl text-cyan-400">Employee</h1>
             <h1>View Profile</h1>
             <h1>Track Attendance</h1>
             <h1>Manage Your Tasks</h1>

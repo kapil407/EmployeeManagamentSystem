@@ -43,7 +43,14 @@ const formattedDate = joiningDate.toLocaleDateString("en-GB", {
 }).replace(",", ".");
  
   return (
-    <main className="flex justify-between bg-slate-950 text-white h-screen w-screen">
+    <main 
+     style={{
+        backgroundImage: `url('/employeeSide.webp')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    className="flex justify-between bg-slate-950 text-white h-screen w-screen">
       <SideBar />
       <motion.div
         initial={{
@@ -57,10 +64,10 @@ const formattedDate = joiningDate.toLocaleDateString("en-GB", {
         transition={{
           duration: 1,
         }}
-        className="m-2  min-w-[82%] p-2 "
+        className="m-2  min-w-[82%] px-2 "
       >
-        <button onClick={()=>navigate('/team-member')} className="flex items-center gap-4 hover:text-cyan-400 cursor-pointer"><FaLeftLong/> Back</button>
-        <header className="mt-2 ml-2 flex justify-between items-center">
+        <button onClick={()=>navigate('/team-member')} className="flex  items-center gap-4 hover:text-cyan-400 cursor-pointer"><FaLeftLong/> Back</button>
+        <header className=" ml-2 flex justify-between items-center">
          
           <div>
             <h1 className="text-4xl font-bold text-cyan-500">Employee Profile</h1>
@@ -71,28 +78,26 @@ const formattedDate = joiningDate.toLocaleDateString("en-GB", {
           whileInView={{
             boxShadow: "0px 0px 20px rgba(241, 236, 236, 0.6)",
           }}
-          className="mt-2  flex justify-between  px-2 py-6 rounded-xl bg-center object-cover"
-          style={{ backgroundImage: `url(./adminBackground.png)` }}
+          className="mt-1  flex justify-between  px-2 py-2 rounded-xl bg-center bakdrop-blur-xl bg-white/5 object-cover"
+         
         >
           <div className="flex items-center gap-8">
-            <div className="px-2    relative flex">
-              {empProfileData?.profilePicture ? (
+            <div className="ml-2 w-[50%]   relative flex ">
+             
                 <motion.img
                   whileInView={{
                     boxShadow: "0px 0px 15px rgba(246, 226, 226, 0.6)",
                   }}
-                  src={empProfileData?.profilePicture}
+                  src={empProfileData?.profilePicture || `${empProfileData.gender==='MALE'?'/Male.png':'/Female.png'}`}
                   alt="profile Image"
-                  className={`h-48 ${empProfileData.Bio ? "w-64" : "w-48"}  text-blue-400 object-cover border bg-center rounded-full`}
+                  className={` ${empProfileData.Bio ? "w-full h-55" : "w-48 h-48"}  text-blue-400 object-cover border bg-center rounded-full`}
                 />
-              ) : (
-                <FaCircleUser className={` ${empProfileData.Bio?'w-50 h-50':'h-48 w-48'} border-2 p-1 rounded-full text-blue-400 `} />
-              )}
+              
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-3xl font-bold text-cyan-500">
+              <div className="flex items-center gap-2 ">
+                <span className="text-3xl  font-bold text-cyan-500">
                   {empProfileData?.name} {empProfileData?.lastName}
                 </span>
                 <span className="font-semibold px-2 py-1 ml-2 rounded-xl bg-green-600">
@@ -104,14 +109,14 @@ const formattedDate = joiningDate.toLocaleDateString("en-GB", {
               </h1>
               <p className="font-bold break-lines max-w-[80%]">
                 {" "}
-              <span className="text-cyan-400"> Bio</span> : {empProfileData?.Bio}
+              <span className="text-cyan-400"> Bio</span> : {empProfileData?.Bio || 'N/A'}
               </p>
             </div>
           </div>
         </motion.div>
 
         <div className="flex min-h-[45%] mt-6 rounded-xl gap-4">
-          <section className=" rounded-xl min-w-[50%] bg-slate-800 px-3 py-4 ">
+          <section className=" rounded-xl min-w-[50%] bg-white/5 backdrop-blur-lg px-3 py-4 ">
             <div className="flex items-center justify-between">
               <h1 className="text-3xl font-bold flex items-center gap-2 text-cyan-500">
                 <FaUser size={25} /> Personal Information
@@ -143,7 +148,7 @@ const formattedDate = joiningDate.toLocaleDateString("en-GB", {
             </div>
           </section>
           <section className=" rounded-xl min-w-[49%] flex gap-2 ">
-            <div className="bg-slate-800 w-full px-2 py-4 rounded-xl">
+            <div className="bg-white/5 backdrop-blur-lg w-full px-2 py-4 rounded-xl">
               <h1 className="text-3xl font-bold text-cyan-500 flex items-center gap-2">
                 {" "}
                 <FaBriefcase /> Professional Information

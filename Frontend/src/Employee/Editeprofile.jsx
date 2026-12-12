@@ -43,7 +43,14 @@ const EditeEmpProfile = () => {
   };
   return (
     <>
-      <motion.main className="flex w-screen h-screen ">
+      <motion.main 
+       style={{
+        backgroundImage: `url('/editProfile1.webp')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+      className="flex w-screen h-screen overflow-hidden">
         <EmployeeSideBar />
         <motion.div
           initial={{
@@ -57,7 +64,7 @@ const EditeEmpProfile = () => {
           transition={{
             duration: 0.4,
           }}
-          className="w-[99%] h-[98%] rounded-xl bg-slate-800 m-2 text-white p-2"
+          className="w-full  rounded-xl bg-white/5 border border-slate-600 m-1 text-white"
         >
           <button
             className="flex items-center gap-3 font-bold px-4 cursor-pointer hover:text-cyan-400"
@@ -71,7 +78,7 @@ const EditeEmpProfile = () => {
               whileInView={{
                 boxShadow: "0px 0px 15px rgba(238, 226, 226, 0.5)",
               }}
-              className="w-[70%] h-[70%] rounded-xl p-2 bg-white/5"
+              className="w-[70%] h-[75%] rounded-xl p-2 bg-white/5"
             >
               <h1 className="text-center text-2xl text-cyan-400 font-bold">
                 Edite your profile
@@ -94,7 +101,7 @@ const EditeEmpProfile = () => {
                   onChange={(e) => setName(e.target.value)}
                   type="text"
                   placeholder="Enter FirstName"
-                  className="w-[70%] ml-50 border-slate-600 outline-none border hover:border-cyan-400 px-2 py-3 rounded-xl"
+                  className="w-[70%] ml-50 border-slate-600 outline-none backdrop-blur-lg border hover:border-cyan-400 px-2 py-3 rounded-xl"
                 />
                 <motion.input
                   animate={{
@@ -113,7 +120,7 @@ const EditeEmpProfile = () => {
                   onChange={(e) => setLastName(e.target.value)}
                   type="text"
                   placeholder="Enter lastName"
-                  className="w-[70%] ml-50 border-slate-600 outline-none border hover:border-cyan-400 px-2 py-3 rounded-xl"
+                  className="w-[70%] ml-50 border-slate-600 backdrop-blur-lg outline-none border hover:border-cyan-400 px-2 py-3 rounded-xl"
                 />
 
                 <motion.input
@@ -133,7 +140,7 @@ const EditeEmpProfile = () => {
                   onChange={(e) => setPhone(e.target.value)}
                   type="Number"
                   placeholder="Enter Phone Number"
-                  className="w-[70%] ml-50 hover:border-cyan-400 border-slate-600 outline-none border px-2 py-3 rounded-xl"
+                  className="w-[70%] ml-50 hover:border-cyan-400 backdrop-blur-lg border-slate-600 outline-none border px-2 py-3 rounded-xl"
                 />
                 <motion.input
                   animate={{
@@ -153,7 +160,7 @@ const EditeEmpProfile = () => {
                  
                   type="text"
                   placeholder="Enter Address"
-                  className="w-[70%] ml-50 hover:border-cyan-400 border-slate-600 outline-none border px-2 py-3 rounded-xl"
+                  className="w-[70%] ml-50 hover:border-cyan-400 backdrop-blur-lg border-slate-600 outline-none border px-2 py-3 rounded-xl"
                 />
                 <motion.textarea
                 maxLength={350}
@@ -174,18 +181,20 @@ const EditeEmpProfile = () => {
                 
                   type="text"
                   placeholder="Enter Bio"
-                  className="w-[70%]  hover:border-cyan-400 ml-50 border-slate-600 outline-none border px-2 py-3 rounded-xl"
+                  className="w-[70%] custom-scrollbar backdrop-blur-lg  hover:border-cyan-400 ml-50 border-slate-600 outline-none border px-2 py-3 rounded-xl"
                 />
-                <h1 className="text-sm text-end  w-full">{bio.length}/350</h1>
+               
               </motion.div>
+               <h1 className="text-sm text-center ml-57  w-full">{bio.length}/350</h1>
               <motion.div className="w-full items-center flex justify-center">
                 <motion.button
+                disabled={!name || !lastName || !bio || !phone || !address}
                   onClick={SaveChangesHandler}
                   whileTap={{
                     scale: 1.03,
                     boxShadow: "0px 0px 10px rgba(31, 234, 234, 0.5)",
                   }}
-                  className="bg-green-800 cursor-pointer rounded-xl font-bold w-fit py-1.5 px-2 "
+                  className="bg-green-800 cursor-pointer disabled:cursor-not-allowed disabled:bg-gray-600 rounded-xl font-bold w-fit py-1.5 px-2 "
                 >
                   Save Changes
                 </motion.button>
