@@ -81,5 +81,12 @@ test("production startup, CORS, login cookies and health", { timeout: 30000 }, a
     assert.match(cookie, /HttpOnly/);
     assert.match(cookie, /Secure/);
     assert.match(cookie, /SameSite=None/);
+    assert.match(cookie, /Partitioned/);
   }
+  const { sessionId } = await login.json();
+  const session = await fetch(base + "/sessions", {
+    headers: { Origin: origin, Cookie: cookies.map(c => c.split(";")[0]).join("; ") },
+  });
+  assert.equal(session.status, 200);
+  assert.equal((await session.json()).devices.find(d => d.current).id, sessionId);
 });

@@ -56,6 +56,7 @@ const loginController = async (req, res) => {
       message: "Login successfully",
       user: safeUser,
       mode: tokens.mode,
+      sessionId: tokens.sessionId,
       success: true,
     });
   } catch (error) {

@@ -84,7 +84,7 @@ export async function startSession(req, res, user) {
           { ...active(user._id), sessionId: { $ne: sessionId }, createdAt: { $lte: now } },
           { $push: { loginAlerts: { $each: [alert], $slice: -5 } } },
         ).catch(error => console.error("Login alert failed", error.message));
-        return { ...tokens, mode };
+        return { ...tokens, mode, sessionId };
       }
     } catch (error) {
       if (error.code !== 11000) throw error;
