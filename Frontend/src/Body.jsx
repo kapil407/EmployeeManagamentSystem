@@ -5,14 +5,12 @@ import Homepage from "./Home/HomePage.jsx";
 import AdminDashboard from "./Dashboard/AdminDashboard.jsx";
 import EmployeeDashboard from "./Dashboard/EmployeeDashboard.jsx";
 import ManagerDashboard from "./Dashboard/ManagerDashboard.jsx";
-import Dashboard from "./Home/Dashboard.jsx";
 import HomeLandingPage from "./LandingPages/HomeLandingPage.jsx";
-import FeaturesLandingPage from "./LandingPages/FeaturesPage.jsx";
-import AboutUs from "./LandingPages/AboutUs.jsx";
 import AllEmployee from './Admin/Employee/EmployeeProfileCard.jsx'
 import AllManagerProfile from './Admin/OperationOnManager/Managers_Profile.jsx'
 import AllDepartment from "./Admin/Department/departmentCard.jsx";
 import Report from "./Admin/Report.jsx";
+import AnnouncementsPage from "./Announcements/AnnouncementsPage.jsx";
 import Notification from "./Admin/Notification.jsx";
 
 import AdminProfile from "./Admin/Profile.jsx";
@@ -40,6 +38,7 @@ import EmpAttendence from "./Employee/Attendence.jsx";
 import EmpApplyLeave from "./Employee/Leave.jsx";
 import EmpSalary from "./Employee/Salary.jsx";
 import EmpNotification from "./Employee/Notification.jsx";
+import EmployeeNotificationsLayout from "./Employee/NotificationsLayout.jsx";
 import EditeEmpProfile from "./Employee/Editeprofile.jsx";
 // import UpdateEmpEmail from "./Employee/ChangeEmail.jsx";
 // import UpdateEmpPassword from "./Employee/UpdatePassword.jsx";
@@ -76,22 +75,21 @@ const Body = () => {
             <Route index element={<AdminDashboard />} />
           )}
 
-          {user.role === "EMPLOYEE" && (
-            <Route index element={<EmployeeDashboard />} />
-          )}
           {
             user.role=="EMPLOYEE" &&(
-             <>
+             <Route element={<EmployeeNotificationsLayout key={user._id} />}>
+             <Route index element={<EmployeeDashboard />} />
              <Route path="/my-profile" element={<EmpProfile/>}/>
              <Route path="/my-attendence" element={<EmpAttendence/>}/>
              <Route path="/apply-leave" element={<EmpApplyLeave/>}/>
              <Route path="/salary" element={<EmpSalary/>}/>
              <Route path="/notification" element={<EmpNotification/>}/>
+             <Route path="/notification/announcements" element={<AnnouncementsPage key={user._id} />} />
              <Route path="/edite-profile" element={<EditeEmpProfile/>}/>
              {/* <Route path="/Update-email" element={<UpdateEmpEmail/>}/>
              <Route path="/change-password" element={<UpdateEmpPassword/>}/> */}
              <Route path="/my-tasks" element={<EmployeeTasks/>}/>
-             </>
+             </Route>
             )
           }
           {
@@ -105,6 +103,7 @@ const Body = () => {
               <Route path="leave" element={<LeaveComponent/>}/>
               <Route path="my-tasks" element={<MyTaskComponent/>}/>
               <Route path="notification" element={<NotificationComponent/>}/>
+              <Route path="notification/announcements" element={<AnnouncementsPage key={user._id} />} />
               <Route path="edite-profile" element={<UpdateProfile/>}/>
               <Route path="/emp-profile/:id" element={<TeamEmployeeProfile/>}/>
               <Route path="/apply-leave" element={<ApplyLeaveComponent/>}/>
@@ -122,6 +121,7 @@ const Body = () => {
               <Route path="all-department" element={<AllDepartment />} />
               <Route path="report" element={<Report />} />
               <Route path="admin-notification/tasks" element={<Notification />} />
+              <Route path="admin-notification/announcements" element={<AnnouncementsPage key={user._id} />} />
               <Route path="admin-profile" element={<AdminProfile />} />
               <Route path="/add-employee" element={<AddEmployee/>}/>
               <Route path="/add-manager" element={<AddManager/>}/>

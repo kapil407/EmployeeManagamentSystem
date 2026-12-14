@@ -1,21 +1,13 @@
 import { motion } from "motion/react";
-import { NavLink } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { NavLink, useOutletContext } from "react-router-dom";
 import {
-  FaUsers,
   FaCalendarCheck,
   FaCalendarAlt,
   FaTasks,
-  FaChartPie,
-  FaClock,
-  FaCheckCircle,
   FaHome,
   FaUser,
   FaBell,
   FaHeadset,
-  FaSearch,
-  FaCircle,
-  FaUserCircle,
   FaWallet,
 } from "react-icons/fa";
 
@@ -27,16 +19,17 @@ const links = [
   { name: "Apply Leave", path: "/apply-leave", icon: FaCalendarAlt },
   { name: "My Salary", path: "/salary", icon: FaWallet },
   { name: "My Tasks", path: "/my-tasks", icon: FaTasks },
-  { name: "Notifiction", path: "/notification", icon: FaBell },
+  { name: "Notifications", path: "/notification", icon: FaBell },
 ];
 
 const EmployeeSideBar = () => {
+  const { unread = 0 } = useOutletContext() ?? {};
   
   return (
     <motion.aside className="border border-white/28 backdrop-blur-sm  mt-1 mb-1 mx-2 rounded-xl min-w-[16%] shrink-0 p-1 bg-white/5 justify-between flex flex-col h-[99%]">
       <img
-        src="./ManagerLogo.png"
-        alt="#logo"
+        src="/ManagerLogo.png"
+        alt="EmpManage"
         className="rounded-xl h-15  object-cover  bg-center w-full"
       />
       <nav className="flex flex-col   gap-8  mb-1  text-gray-500">
@@ -44,6 +37,7 @@ const EmployeeSideBar = () => {
           <MotionNavLink
             key={path}
             to={path}
+            aria-label={path === "/notification" && unread > 0 ? `Notifications, ${unread} unread` : undefined}
             className="relative flex items-center gap-3 rounded-xl px-4 py-2 text-lg font-semibold text-white "
           >
             {({ isActive }) => (
@@ -62,6 +56,11 @@ const EmployeeSideBar = () => {
 
                 <Icon className="relative z-10" size={25} />
                 <span className="relative z-10">{name}</span>
+                {path === "/notification" && unread > 0 && (
+                  <span aria-hidden="true" className="relative z-10 ml-auto min-w-6 rounded-full bg-rose-600 px-1.5 py-0.5 text-center text-xs font-bold tabular-nums text-white">
+                    {unread > 99 ? "99+" : unread}
+                  </span>
+                )}
               </>
             )}
           </MotionNavLink>

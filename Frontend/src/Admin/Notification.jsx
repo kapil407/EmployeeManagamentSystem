@@ -12,6 +12,7 @@ const taskTabs = [
   { value: "", label: "All" },
   { value: "MANAGER", label: "Managers Tasks" },
   { value: "EMPLOYEE", label: "Employees Tasks" },
+   
 ];
 
 const Notification = () => {

@@ -20,6 +20,7 @@ const NavBarHandler = ({ dashboard = false }) => {
     { label: "Leave", path: "/admin-notification/leave" },
     { label: "Tasks", path: "/admin-notification/tasks" },
     { label: "Attendance", path: "/admin-notification/attendance" },
+    { label: "Announcements", path: "/admin-notification/announcements" },
   ];
 
   return (
@@ -28,7 +29,7 @@ const NavBarHandler = ({ dashboard = false }) => {
         {/* Logo */}
         <Link to="/" className="ml-2 pt-2 pb-2 object-cover">
           <img
-            src={'/Logo.png'}
+            src={"/Logo.png"}
             alt="logo"
             className="h-15 w-20 object-cover rounded-lg"
           />
