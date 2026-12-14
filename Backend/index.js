@@ -20,6 +20,49 @@ import initAttendanceCrons from "./src/Controller/AttendenceCron.js";
 const { port, origins } = serverConfig(process.env);
 const app = express();
 
+// Allowed frontend origins
+const allowedOrigins = new Set([
+  ...origins,
+  "http://localhost:5173",
+  "https://ems-8uid.onrender.com",
+]);
+
+// CORS configuration
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow Android, Postman and server-to-server requests
+      if (!origin || allowedOrigins.has(origin)) {
+        return callback(null, true);
+      }
+
+      console.log("Blocked CORS origin:", origin);
+
+      return callback(new Error("Origin not allowed by CORS"));
+    },
+
+    credentials: true,
+
+    methods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
+
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+    ],
+  })
+);
+
+app.use(cookieParser());
+app.use(express.json());
+
+// Root route
 app.get("/", (req, res) => {
   return res.status(200).json({
     message: "Employee Management System API is running",
@@ -27,22 +70,12 @@ app.get("/", (req, res) => {
   });
 });
 
+// Health check
 app.get("/health", (_req, res) => {
   const ready = mongoose.connection.readyState === 1;
+
   res.status(ready ? 200 : 503).json({ ready });
 });
-
-// Native mobile requests may have no Origin. Browser credentials are limited to known sites.
-app.use((req, res, next) => {
-  const origin = req.get("Origin");
-  if (origin && !origins.has(origin)) {
-    return res.status(403).json({ message: "Origin not allowed" });
-  }
-  next();
-});
-app.use(cors({ origin: [...origins], credentials: true }));
-app.use(cookieParser());
-app.use(express.json());
 
 // Get all departments
 app.get("/api/departments", async (req, res) => {
@@ -57,6 +90,7 @@ app.get("/api/departments", async (req, res) => {
   }
 });
 
+// Routes
 app.use("/", authRouter);
 app.use("/", profileRouter);
 app.use("/", GeminiRouter);
@@ -66,13 +100,20 @@ app.use("/", managerRouter);
 app.use("/api/tasks", tasksRouter);
 app.use("/api/announcements", announcementRouter);
 
+// Start server
 try {
   await dbConnect();
+
   app.listen(port, "0.0.0.0", () => {
     console.log("Server listening on port " + port);
     initAttendanceCrons();
   });
 } catch (error) {
-  console.error("Backend startup failed:", error.name, "Check mongoUrl and database network access.");
+  console.error(
+    "Backend startup failed:",
+    error.name,
+    "Check mongoUrl and database network access."
+  );
+
   process.exitCode = 1;
 }
