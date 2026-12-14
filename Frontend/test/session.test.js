@@ -1,8 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import axios from "axios";
-import { installSessionRefresh } from "../src/Auth/session.js";
+import { confirmLogin, installSessionRefresh } from "../src/Auth/session.js";
 import { API_END_POINT } from "../src/constant.js";
+
+test("only the newly signed in device can open the dashboard", async () => {
+  const client = { async get(url, options) {
+    assert.equal(url, API_END_POINT + "/sessions");
+    assert.equal(options.withCredentials, true);
+    return { data: { devices: [{ id: "new", current: true }, { id: "other", current: false }] } };
+  } };
+  assert.equal(await confirmLogin(client, "new"), true);
+  assert.equal(await confirmLogin(client, "other"), false);
+  client.get = async () => { throw { response: { status: 401 } }; };
+  assert.equal(await confirmLogin(client, "new"), false);
+});
 
 function setup(refreshStatus) {
   globalThis.window = { location: { origin: "http://localhost:5173" } };

@@ -1,5 +1,6 @@
 import { FiCheckCircle } from "react-icons/fi";
 import DeviceDialog from "./DeviceDialog.jsx";
+import { confirmLogin } from "./session.js";
 import { API_END_POINT } from "../constant.js";
 import { useState } from "react";
 import { RiLockPasswordLine } from "react-icons/ri";
@@ -46,6 +47,11 @@ const LoginHandler = () => {
       );
 
       if (res.data.success) {
+        setDevices(null);
+        if (!await confirmLogin(axios, res.data.sessionId)) {
+          toast.error("Session could not be verified. Check site cookies and sign in again.");
+          return;
+        }
         toast.success(res.data.message);
         dispatch(setUser(res.data.user));
         dispatch(setEmployee(res.data.user));

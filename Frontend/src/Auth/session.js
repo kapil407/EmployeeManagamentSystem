@@ -3,6 +3,19 @@ import { API_END_POINT } from "../constant.js";
 const publicPaths = new Set(["/login", "/register", "/reset-password", "/logout"]);
 const refreshPath = "/refresh-token";
 
+export async function confirmLogin(client, sessionId) {
+  try {
+    const { data } = await client.get(API_END_POINT + "/sessions", {
+      withCredentials: true,
+      timeout: 15000,
+    });
+    return data.devices.some(device => device.current && (!sessionId || device.id === sessionId));
+  } catch (error) {
+    if (error.response?.status === 401) return false;
+    throw error;
+  }
+}
+
 export function installSessionRefresh(clients, currentUserId, onExpired) {
   let pending;
   let generation = 0;

@@ -10,5 +10,6 @@ export async function signOutLocally() {
     store.dispatch(clear());
   }
   await persistor.flush();
-  window.location.replace("/login");
+  window.history.replaceState(null, "", "/login");
+  window.dispatchEvent(new PopStateEvent("popstate"));
 }
