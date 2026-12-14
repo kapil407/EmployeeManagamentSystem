@@ -144,7 +144,7 @@ export default function EmployeeNotifications() {
     <div
       className="flex h-dvh bg-slate-950 bg-cover bg-center text-white"
       style={{
-        backgroundImage: `url('/empProfile1.avif')`,
+          backgroundImage: `url('/empProfile2.jpg')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

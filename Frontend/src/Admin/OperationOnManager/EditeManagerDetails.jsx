@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import { FaLeftLong } from "react-icons/fa6";
 import { motion } from "motion/react";
 import { FaSave } from "react-icons/fa";
@@ -29,7 +30,7 @@ const EditeManagerDetails = () => {
   const EditeHandler = async () => {
     try {
       const res = await axios.patch(
-        `http://localhost:5200/update-manager/${id}`,
+        `${API_END_POINT}/update-manager/${id}`,
         {
           designation,
           department,
@@ -55,7 +56,7 @@ const EditeManagerDetails = () => {
     <>
       <motion.div
        style={{
-    backgroundImage: `url('/updateProfile2.avif')`,
+    backgroundImage: `url('/dashboard9.avif')`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

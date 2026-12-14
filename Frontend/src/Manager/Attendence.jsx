@@ -35,7 +35,7 @@ const AttendenceComponent = () => {
   return (
     <main
       style={{
-        backgroundImage: `url('/employeeSide.webp')`,
+         backgroundImage: `url('/employeeSide2.webp')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

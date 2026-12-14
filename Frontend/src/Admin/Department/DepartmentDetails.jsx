@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import {
   FaBuilding,
   FaHashtag,
@@ -36,7 +37,7 @@ const DepartmentDetails = () => {
     const fetchDepartment = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5200/get-deptById/${id}`,
+          `${API_END_POINT}/get-deptById/${id}`,
           {
             withCredentials: true,
           },
@@ -57,7 +58,7 @@ const DepartmentDetails = () => {
     <>
       <motion.main
         style={{
-    backgroundImage: "url('/dashboard2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
@@ -77,13 +78,8 @@ const DepartmentDetails = () => {
         whileInView={{
           boxShadow:"0px 0px 20px rgba(240, 237, 237, 0.7)"
         }}
-          className="flex mt-1 shrink-0 w-full min-h-[15%] p-2 rounded-xl flex-col justify-center gap-5 bg-slate-800"
-          style={{
-            backgroundImage: "url('/adminBackground.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
+          className="flex mt-1 shrink-0 w-full min-h-[15%] p-2 rounded-xl flex-col justify-center gap-5 "
+         
         >
           <div
             onClick={() => navigate("/all-department")}

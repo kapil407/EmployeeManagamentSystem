@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import { FaUser } from "react-icons/fa";
 import { FaLeftLong } from "react-icons/fa6";
 import { motion, useScroll } from "motion/react";
@@ -29,7 +30,7 @@ const UpdateDepartment = () => {
   const updateDepartmentHandler = async () => {
     try {
       const res = await axios.patch(
-        `http://localhost:5200/update-department/${id}`,
+        `${API_END_POINT}/update-department/${id}`,
         {
           departmentName,
           departmentCode: departmentCode,
@@ -56,7 +57,7 @@ const UpdateDepartment = () => {
     <>
       <motion.div
        style={{
-    backgroundImage: "url('/updateProfile2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

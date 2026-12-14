@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "motion/react";
@@ -42,7 +43,7 @@ const ManagerProfile = () => {
   useEffect(() => {
     const fetch = async () => {
       const res = await axios.get(
-        `http://localhost:5200/get-managerById/${id}`,
+        `${API_END_POINT}/get-managerById/${id}`,
         {
           withCredentials: true,
         },
@@ -58,7 +59,7 @@ const ManagerProfile = () => {
   
   useEffect(()=>{
     const fetchTeam=async()=>{
-      const res=await axios.get(`http://localhost:5200/get-manager-team/${id}`,{withCredentials:true});
+      const res=await axios.get(`${API_END_POINT}/get-manager-team/${id}`,{withCredentials:true});
       console.log("res in managerteam",res);
       if(res.data.success){
         setManagersTeams(res.data.teams);
@@ -107,7 +108,7 @@ const ManagerProfile = () => {
   return (
     <motion.div
      style={{
-    backgroundImage: "url('/dashboard2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

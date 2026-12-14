@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import NavBarHandler from "../../Home/PrivateNavbar.jsx";
 import { easeOut, motion } from "motion/react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -28,7 +29,7 @@ const AllManagersProfile = () => {
     const timer = setTimeout(async () => {
       try {
         const res = await axios.post(
-          "http://localhost:5200/search-manager",
+          `${API_END_POINT}/search-manager`,
           { Searchedtext: searchText.trim() },
           { withCredentials: true },
         );
@@ -48,7 +49,7 @@ const AllManagersProfile = () => {
     <motion.div 
     
     style={{
-    backgroundImage: "url('/dashboard2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

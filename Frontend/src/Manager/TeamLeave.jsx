@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import { FaSearch, FaUserCircle } from "react-icons/fa";
 import SideBar from "./SideBar";
 import { motion } from "motion/react";
@@ -60,7 +61,7 @@ const TeamLeaveComponent = () => {
       try {
         setLoading(true);
         const res = await axios.post(
-          "http://localhost:5200/Emp-leave/search-leave",
+          `${API_END_POINT}/Emp-leave/search-leave`,
           { value: searchText?.trim() },
           { withCredentials: true },
         );
@@ -83,7 +84,7 @@ const TeamLeaveComponent = () => {
     <>
       <div
         style={{
-          backgroundImage: `url('/employeeSide.webp')`,
+           backgroundImage: `url('/employeeSide2.webp')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import NavBarHandler from "../../Home/PrivateNavbar.jsx";
 import { FaUserPlus, FaVenusMars } from "react-icons/fa";
 import { motion } from "motion/react";
@@ -70,7 +71,7 @@ const AddEmployee = () => {
   const CreateEmployeeHandler = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5200/create-employee",
+        `${API_END_POINT}/create-employee`,
         {
           name,
           lastName,
@@ -103,7 +104,7 @@ const AddEmployee = () => {
     <>
       <div
         style={{
-          backgroundImage: `url('/dashboard2.avif')`,
+          backgroundImage: `url('/dashboard9.avif')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

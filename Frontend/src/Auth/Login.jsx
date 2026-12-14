@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
-import { IoPersonOutline } from "react-icons/io5";
+import { FiCheckCircle } from "react-icons/fi";
+import DeviceDialog from "./DeviceDialog.jsx";
+import { API_END_POINT } from "../constant.js";
+import { useState } from "react";
 import { RiLockPasswordLine } from "react-icons/ri";
 import { MdOutlineEmail } from "react-icons/md";
 import { BiShow } from "react-icons/bi";
@@ -13,7 +15,6 @@ import { setUser } from "../Redux/UserSlice.js";
 
 import PublicNavbar from "../Home/PublicNavbar.jsx";
 import { setEmployee } from "../Redux/EmployeeSlice.js";
-import { FiCheckCircle } from "react-icons/fi";
 // import Footer from "../LandingPages/Footer.jsx";
 
 const LoginHandler = () => {
@@ -27,19 +28,23 @@ const LoginHandler = () => {
   const showPasswordHandler = () => {
     setShowPassword(!showPassword);
   };
-  const loginHandler = async () => {
+  const [devices, setDevices] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const loginHandler = async (replaceSessionId) => {
+    setBusy(true);
     try {
       const res = await axios.post(
-        "http://localhost:5200/login",
+        API_END_POINT + "/login",
         {
           email,
           password,
+          replaceSessionId,
         },
         {
           withCredentials: true,
         },
       );
-      console.log("res in login ", res);
+
       if (res.data.success) {
         toast.success(res.data.message);
         dispatch(setUser(res.data.user));
@@ -48,14 +53,16 @@ const LoginHandler = () => {
         navigate("/");
       }
     } catch (error) {
-      toast.success(error.response?.data?.message);
-
-      // toast.error(error.response?.data?.message || "Login failed");
-      console.error("error in login ");
+      const data = error.response?.data;
+      if (data?.code === "DEVICE_LIMIT") {
+        setDevices(data);
+      } else {
+        setDevices(null);
+        toast.error(data?.message || "Login failed");
+      }
+    } finally {
+      setBusy(false);
     }
-  };
-  const signUpHandler = () => {
-    navigate("/sign-up");
   };
   return (
     <div
@@ -68,6 +75,7 @@ const LoginHandler = () => {
       className="w-screen h-screen"
     >
       <PublicNavbar />
+      {devices && <DeviceDialog data={devices} busy={busy} onSelect={loginHandler} onClose={() => setDevices(null)} />}
       <div className="h-[15%]"></div>
       <motion.div
         initial={{ opacity: 0, y: 0 }}
@@ -207,8 +215,8 @@ const LoginHandler = () => {
                 </span>
               </div>
               <motion.button
-                disabled={!email || !password}
-                onClick={loginHandler}
+                disabled={busy || !email || !password}
+                onClick={() => loginHandler()}
                 whileTap={{
                   scale: 1.05,
                 }}

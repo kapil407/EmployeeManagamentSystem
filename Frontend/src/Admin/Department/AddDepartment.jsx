@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import { FaUser } from "react-icons/fa";
 import { FaLeftLong } from "react-icons/fa6";
 import { motion, useScroll } from "motion/react";
@@ -23,7 +24,7 @@ const AddNewDepartment = () => {
   const createDepartmentHandler = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5200/create-department",
+        `${API_END_POINT}/create-department`,
         {
           departmentName,
           DepartmentCode,
@@ -52,7 +53,7 @@ const AddNewDepartment = () => {
     <>
       <motion.div
         style={{
-          backgroundImage: `url('/dashboard2.avif')`,
+          backgroundImage: `url('/dashboard9.avif')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

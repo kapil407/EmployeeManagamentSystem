@@ -27,7 +27,7 @@ const Notification = () => {
     <>
       <main
         style={{
-          backgroundImage: `url('/dashboard2.avif')`,
+          backgroundImage: `url('/dashboard9.avif')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

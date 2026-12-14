@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
@@ -7,7 +8,7 @@ const useFetchAllEmployee = () => {
   const [empData, setEmpData] = useState([]);
   useEffect(() => {
     const fetchDept = async () => {
-      const res = await axios.get("http://localhost:5200/get-all-employee", {
+      const res = await axios.get(`${API_END_POINT}/get-all-employee`, {
         withCredentials: true,
       });
       if (res.data.success) {

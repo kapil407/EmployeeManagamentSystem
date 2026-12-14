@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import SideBar from "./SideBar";
 
 import { useEffect, useState } from "react";
@@ -87,7 +88,7 @@ const ApplyLeaveComponent = () => {
     try {
   
       const res = await axios.post(
-        "http://localhost:5200/apply-my-leave",
+        `${API_END_POINT}/apply-my-leave`,
         { leaveType, startDate, endDate, reason, totalDays },
         { withCredentials: true },
       );
@@ -112,7 +113,7 @@ const ApplyLeaveComponent = () => {
   useEffect(() => {
     const LeaveHistory = async () => {
       try {
-        const res = await axios.get("http://localhost:5200/get-my-leavehistory", {
+        const res = await axios.get(`${API_END_POINT}/get-my-leavehistory`, {
           withCredentials: true,
         });
         console.log("res ", res);
@@ -197,7 +198,7 @@ let totalUsed=balance.Casual+balance.Sick+balance.Earned;
   return (
     <div 
       style={{
-        backgroundImage: `url('/employeeSide.webp')`,
+         backgroundImage: `url('/employeeSide2.webp')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

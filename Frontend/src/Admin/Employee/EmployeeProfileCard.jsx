@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import NavBarHandler from "../../Home/PrivateNavbar";
 import { easeOut, motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
@@ -39,7 +40,7 @@ const AllEmployee = () => {
   const timer = setTimeout(async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5200/search-employee",
+        `${API_END_POINT}/search-employee`,
         { Searchedtext: searchText.trim() },
         { withCredentials: true }
       );
@@ -60,7 +61,7 @@ const AllEmployee = () => {
   return (
     <div 
     style={{
-    backgroundImage: "url('/dashboard2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import { useState } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
@@ -10,7 +11,7 @@ const useFetchTeamLeave = (flage) => {
     const fetchData = async () => {
       try {
         console.log("fetching data ");
-        const res = await axios.get("http://localhost:5200/get-All-teamleave", {
+        const res = await axios.get(`${API_END_POINT}/get-All-teamleave`, {
           withCredentials: true,
         });
         console.log("res in fetch team leave ", res);

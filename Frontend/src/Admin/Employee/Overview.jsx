@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import {
   FaArrowLeft,
   FaUserCircle,
@@ -78,7 +79,7 @@ const EmployeeOver = ({ empProfile, setUpdateprofile }) => {
   const UpdateEmpInfo = async () => {
     try {
       const res = await axios.patch(
-        `http://localhost:5200/update-employee/${id}`,
+        `${API_END_POINT}/update-employee/${id}`,
         {
           role,
           department,
@@ -104,7 +105,7 @@ const EmployeeOver = ({ empProfile, setUpdateprofile }) => {
     console.log("id  ", id);
     try {
       const res = await axios.patch(
-        `http://localhost:5200/update-annualPackage/${id}`,
+        `${API_END_POINT}/update-annualPackage/${id}`,
         { annaulPackage },
         {
           withCredentials: true,

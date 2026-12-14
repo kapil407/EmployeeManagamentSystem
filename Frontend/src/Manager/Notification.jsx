@@ -101,7 +101,7 @@ export default function NotificationComponent() {
 
   return (
     <div
-      style={{ backgroundImage: "url('/employeeSide.webp')" }}
+      style={{  backgroundImage: `url('/employeeSide2.webp')`, }}
       className="flex h-screen w-screen overflow-hidden bg-slate-950 bg-cover bg-center text-white"
     >
       <SideBar />

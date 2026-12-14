@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import { useEffect, useState } from "react";
 import EmployeeSideBar from "../Employee/EmployeeSideBar";
 import { motion } from "motion/react";
@@ -89,7 +90,7 @@ const EmpApplyLeave = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5200/apply-leave",
+        `${API_END_POINT}/apply-leave`,
         { leaveType, startDate, endDate, reason, totalDays },
         { withCredentials: true },
       );
@@ -113,7 +114,7 @@ const EmpApplyLeave = () => {
   useEffect(() => {
     const LeaveHistory = async () => {
       try {
-        const res = await axios.get("http://localhost:5200/get-leavehistory", {
+        const res = await axios.get(`${API_END_POINT}/get-leavehistory`, {
           withCredentials: true,
         });
         console.log("res ", res);
@@ -191,7 +192,7 @@ const EmpApplyLeave = () => {
   return (
     <div 
     style={{
-        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundImage: `url('/empProfile2.jpg')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -478,7 +479,7 @@ const EmpApplyLeave = () => {
 
               {/* Recent Requests */}
               <div className="bg-white/5 border border-white/15 backdrop-blur-sm  rounded-xl  px- py-2 flex flex-col h-[60%]">
-                <header className="flex justify-between items-center mb-3">
+                <header className="flex justify-between items-center mb-3 px-2">
                   <h2 className="text-xl font-bold text-white">
                     Recent Leave Requests
                   </h2>
@@ -507,7 +508,7 @@ const EmpApplyLeave = () => {
                         return (
                           <tr
                             key={request._id}
-                            className="border-b border-slate-600 px-2 bg-white/5 border border-white/15 backdrop-blur-xl flex justify-between text-gray-100 w-full"
+                            className="border-b border-slate-600 px-2 bg-white/5 border border-white/15 backdrop-blur-xs flex justify-between text-gray-100 w-full"
                           >
                             <td className="py-3 w-[25%]">
                               {request.leaveType}

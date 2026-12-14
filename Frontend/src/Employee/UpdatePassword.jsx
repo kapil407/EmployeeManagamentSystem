@@ -1,3 +1,4 @@
+// import { API_END_POINT } from "../constant.js";
 // import { useState } from "react";
 // import EmployeeSideBar from "./EmployeeSideBar";
 // import { motion } from "motion/react";
@@ -15,7 +16,7 @@
 
 //     //  const ChangePasswordHandler=async()=>{
 //     //     try {
-//     //         const res=await axios.patch('http://localhost:5200/change-password',{
+//     //         const res=await axios.patch(`${API_END_POINT}/change-password`,{
 //     //                 password
 //     //         },{withCredentials:true})
 //     //         console.log("res in change emp password",res);

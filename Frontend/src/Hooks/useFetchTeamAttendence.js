@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
@@ -7,7 +8,7 @@ const useFetchTeamAttendence=()=>{
   useEffect(() => {
     const empAttendenceHandler = async () => {
       try {
-        const res = await axios.get("http://localhost:5200/get-Empattendence", {
+        const res = await axios.get(`${API_END_POINT}/get-Empattendence`, {
           withCredentials: true,
         });
         console.log("res", res);

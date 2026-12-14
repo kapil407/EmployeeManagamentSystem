@@ -1,3 +1,4 @@
+import SessionGate from "./Auth/SessionGate.jsx";
 import { Routes, Route } from "react-router-dom";
 import LoginHandler from "./Auth/Login.jsx";
 import RegisterController from "./Auth/Register.jsx";
@@ -77,7 +78,7 @@ const Body = () => {
 
           {
             user.role=="EMPLOYEE" &&(
-             <Route element={<EmployeeNotificationsLayout key={user._id} />}>
+             <Route element={<SessionGate key={user._id}><EmployeeNotificationsLayout /></SessionGate>}>
              <Route index element={<EmployeeDashboard />} />
              <Route path="/my-profile" element={<EmpProfile/>}/>
              <Route path="/my-attendence" element={<EmpAttendence/>}/>
@@ -94,7 +95,7 @@ const Body = () => {
           }
           {
             user.role==="MANAGER" && (
-              <Route element={<NotificationsLayout key={user._id} />}>
+              <Route element={<SessionGate key={user._id}><NotificationsLayout /></SessionGate>}>
               <Route index element={<ManagerDashboard />} />
              
               <Route path="/my-profile" element={<MyProfileComponent/>}/>

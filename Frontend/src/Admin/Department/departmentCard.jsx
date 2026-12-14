@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import NavBarHandler from "../../Home/PrivateNavbar.jsx";
 import { easeOut, motion, time } from "motion/react";
 import { useNavigate } from "react-router-dom";
@@ -28,7 +29,7 @@ const AllDepartment = () => {
     const timer = setTimeout(async () => {
      try {
        const res = await axios.post(
-         "http://localhost:5200/search-department",
+         `${API_END_POINT}/search-department`,
          { searchText: searchText.trim() },
          { withCredentials: true },
        );
@@ -45,7 +46,7 @@ const AllDepartment = () => {
   return (
     <div 
     style={{
-    backgroundImage: "url('/dashboard2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

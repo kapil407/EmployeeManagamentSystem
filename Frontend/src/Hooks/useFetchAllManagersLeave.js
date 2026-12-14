@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -10,7 +11,7 @@ const useFetchManagersLeave = (flag) => {
   useEffect(() => {
     const fetchManagerHandler = async () => {
       try {
-        const res = await axios.get("http://localhost:5200/get-managerleave", {
+        const res = await axios.get(`${API_END_POINT}/get-managerleave`, {
           withCredentials: true,
         });
         console.log("res----", res);

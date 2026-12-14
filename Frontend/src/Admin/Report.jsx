@@ -281,7 +281,7 @@ export default function Report() {
       className="flex h-dvh flex-col bg-slate-950 bg-cover bg-center text-white"
       style={{
         backgroundImage:
-          "linear-gradient(145deg, rgb(3 8 23 / 85%), rgb(5 16 36 / 38%) 62%, rgb(2 9 22 / 75%)), url('/dashboard2.avif')",
+          " url('/dashboard9.avif')",
       }}
     >
       <NavBarHandler  />

@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import {
   FaUserCircle,
   FaUser,
@@ -24,7 +25,7 @@ const navigate=useNavigate();
   useEffect(() => {
     const fetchData = async () => {
       const res = await axios.get(
-        `http://localhost:5200/get-team-empprofile/${id}`,
+        `${API_END_POINT}/get-team-empprofile/${id}`,
         { withCredentials: true },
       );
       console.log("res in get emp data ", res);

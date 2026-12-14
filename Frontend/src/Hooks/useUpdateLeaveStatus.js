@@ -1,9 +1,8 @@
+import { API_END_POINT } from "../constant.js";
 
 import axios from "axios";
 import { useState } from "react";
 import { toast } from "react-toastify";
-
-const BASE_URL = "http://localhost:5200";
 
 const useUpdateLeaveStatus = () => {
   
@@ -16,7 +15,7 @@ const useUpdateLeaveStatus = () => {
           : "/manager/Update-Leavestatus";
 
       const res = await axios.patch(
-        `${BASE_URL}${endpoint}`,
+        `${API_END_POINT}${endpoint}`,
         data,
         { withCredentials: true }
       );

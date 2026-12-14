@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import axios from "axios";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +11,7 @@ const DeleteWarning=({setOpenWarning,id})=>{
  const deleteManagerHandler = async () => {
     try {
       const res = await axios.delete(
-        `http://localhost:5200/delete-manager/${id}`,
+        `${API_END_POINT}/delete-manager/${id}`,
         {
           withCredentials: true,
         },

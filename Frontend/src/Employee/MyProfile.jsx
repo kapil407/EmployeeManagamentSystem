@@ -1,3 +1,5 @@
+import { API_END_POINT } from "../constant.js";
+import ManageDevices from "../Auth/ManageDevices.jsx";
 // import {  } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import EmployeeSideBar from "./EmployeeSideBar";
@@ -63,7 +65,7 @@ const EmpProfile = () => {
         formData.append("image", file);
       }
       const res = await axios.patch(
-        `http://localhost:5200/change-profileImage`,
+        `${API_END_POINT}/change-profileImage`,
         formData,
         {
           withCredentials: true,
@@ -85,7 +87,7 @@ const EmpProfile = () => {
   const LogOutHandler = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5200/logout",
+        `${API_END_POINT}/logout`,
         {},
         {
           withCredentials: true,
@@ -106,7 +108,7 @@ const EmpProfile = () => {
   const ChangeEmailHandler = async () => {
     try {
       const res = await axios.patch(
-        "http://localhost:5200/change-email",
+        `${API_END_POINT}/change-email`,
         {
           email
         },
@@ -127,7 +129,7 @@ const EmpProfile = () => {
   const ChangePasswordHandler = async () => {
     try {
       const res = await axios.patch(
-        "http://localhost:5200/change-password",
+        `${API_END_POINT}/change-password`,
         {
           password
         },
@@ -147,7 +149,7 @@ const EmpProfile = () => {
     <>
       <main 
        style={{
-        backgroundImage: `url('/empProfile1.avif')`,
+        backgroundImage: `url('/empProfile2.jpg')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -187,7 +189,7 @@ const EmpProfile = () => {
                 whileInView={{
                   boxShadow: "0px 0px 10px rgba(244, 239, 239, 0.5)",
                 }}
-                className="bg-white/5 px-2 py-2 mt-1 mb-1 rounded-xl object-cover bg-center flex items-center gap-8"
+                className="bg-white/5 px-2 py-2 mt-1 mb-1 rounded-xl object-cover bg-center flex items-center gap-8 backdrop-blur-xs"
                 
               >
                 <motion.div className="relative flex min-w-[10%]  ml-4">
@@ -235,7 +237,7 @@ const EmpProfile = () => {
               </motion.div>
             </header>
             <main className="w-full  my-2 mx-1 flex gap-2 flex-wrap">
-              <section className="text-white  w-[49.5%] bg-white/5 backdrop-blur-xl mt-2 rounded-xl px-2 py-3 ">
+              <section className="text-white  w-[49.5%] bg-white/5 backdrop-blur-sm mt-2 rounded-xl px-2 py-3 ">
                 <h1 className="text-xl flex items-center gap-2 font-bold text-blue-400">
                   {" "}
                   <FaUser />
@@ -288,7 +290,7 @@ const EmpProfile = () => {
                   </motion.div>
                 </motion.div>
               </section>
-              <section className="text-white  w-[49.5%] bg-white/5 backdrop-blur-xl mt-2 p-2  font-bold rounded-xl">
+              <section className="text-white  w-[49.5%] bg-white/5 backdrop-blur-sm mt-2 p-2  font-bold rounded-xl">
                 <h1 className="text-xl flex items-center gap-2 text-blue-400">
                   {" "}
                   <FaBriefcase /> Professional Information
@@ -347,8 +349,8 @@ const EmpProfile = () => {
                   </motion.div>
                 </motion.div>
               </section>
-              <section className="text-white w-[99.5%] rounded-xl bg-white/5 backdrop-blur-xl px-2 py-2 flex gap-8">
-                <h1 className="text-xl  font-bold flex items-center gap-2 ">
+              <section className="text-white w-[99.5%] rounded-xl bg-white/5 backdrop-blur-sm px-2 py-2 flex justify-between">
+                <h1 className="col-span-full text-xl font-bold flex items-center gap-2">
                   <FaShieldAlt
                     size={35}
                     className="text-red-600 bg-red-300 p-2 rounded-xl"
@@ -358,14 +360,14 @@ const EmpProfile = () => {
                 {/* <motion.div className=" flex gap-4  bg-red-800"> */}
                   <motion.div
                     onClick={() => setSelectEmail((prev) => !prev)}
-                    className="flex items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
+                    className="flex max-w-55 items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl hover:bg-white/10"
                   >
                     <FaEnvelope
-                      size={45}
+                      size={35}
                       className="text-blue-400 bg-blue-500/15 p-2 rounded-xl"
                     />
                     <motion.div className="flex flex-col font-bold">
-                      <span>Change Email</span>
+                      <span className="text-xl">Change Email</span>
                       <span className="text-xs text-slate-300">
                         Update your email address
                       </span>
@@ -373,7 +375,7 @@ const EmpProfile = () => {
                   </motion.div>
                   <motion.div
                     onClick={() => setSelectPassword((prev) => !prev)}
-                    className="flex items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
+                    className="flex  max-w-60 items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl hover:bg-white/10"
                   >
                     <FaLock
                       size={45}
@@ -386,9 +388,10 @@ const EmpProfile = () => {
                       </span>
                     </motion.div>
                   </motion.div>
+                  <ManageDevices variant="employee" />
                   <motion.div
                     onClick={LogOutHandler}
-                    className="flex items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl w-[20%]"
+                    className="flex  max-w-55 items-center gap-3 border bg-white/5 backdrop-blur-xl py-1 border-slate-700 cursor-pointer px-2 rounded-xl hover:bg-white/10"
                   >
                     <FaSignOutAlt
                       size={45}

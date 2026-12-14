@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
@@ -6,7 +7,7 @@ const useFetchMyTeam = () => {
   useEffect(() => {
     const fetchTeam = async () => {
       try {
-        const res = await axios.get("http://localhost:5200/get-myteam", {
+        const res = await axios.get(`${API_END_POINT}/get-myteam`, {
           withCredentials: true,
         });
         console.log("res in get team ", res);

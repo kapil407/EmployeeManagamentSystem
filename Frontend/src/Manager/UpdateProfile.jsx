@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import {  FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
@@ -23,7 +24,7 @@ const UpdateProfile = () => {
     try {
       console.log("kapi");
       const res = await axios.patch(
-        "http://localhost:5200/update-myProfile",
+        `${API_END_POINT}/update-myProfile`,
         {
           name,
           lastName,

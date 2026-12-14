@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { setManager } from "../Redux/ManagerSlice";
@@ -10,7 +11,7 @@ export const useFetchAllManager = () => {
      useEffect(()=>{
 
      const fetchManager=async()=>{
-        const res = await axios.get("http://localhost:5200/get-all-manager", {
+        const res = await axios.get(`${API_END_POINT}/get-all-manager`, {
         withCredentials: true,
       });
 

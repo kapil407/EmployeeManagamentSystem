@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -8,7 +9,7 @@ const useFetchMyAttendence = () => {
     useEffect(() => {
       const fetchMyAttendence = async () => {
       
-        const res = await axios.get("http://localhost:5200/get-myattendence", {
+        const res = await axios.get(`${API_END_POINT}/get-myattendence`, {
           withCredentials: true,
         });
         console.log("res in my attendemce ", res);

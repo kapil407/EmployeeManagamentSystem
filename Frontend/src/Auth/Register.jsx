@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import { useState } from "react";
 import { IoPersonOutline } from "react-icons/io5";
 import { RiLockPasswordLine } from "react-icons/ri";
@@ -29,7 +30,7 @@ const RegisterController = () => {
     const registerHandler=async()=>{
        try {
         console.log("error");
-         const res=await axios.post('http://localhost:5200/register',{
+         const res=await axios.post(`${API_END_POINT}/register`,{
            name,lastName,email,password
          },
          {

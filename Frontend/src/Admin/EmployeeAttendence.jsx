@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import {
   FaUsers,
   FaCalendarCheck,
@@ -32,7 +33,7 @@ const ManagersAttendenceComponent = () => {
     try {
       const fetchAttendence = async () => {
         const res = await axios.get(
-          "http://localhost:5200/get-Allemployee-attendence",
+          `${API_END_POINT}/get-Allemployee-attendence`,
           { withCredentials: true },
         );
         console.log("res attendence", res);
@@ -111,7 +112,7 @@ const ManagersAttendenceComponent = () => {
   return (
     <main
       style={{
-        backgroundImage: `url('/dashboard2.avif')`,
+        backgroundImage: `url('/dashboard9.avif')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

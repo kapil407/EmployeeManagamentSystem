@@ -43,7 +43,7 @@ const netSalary = monthlyGross - totalDeductions;
   return (
     <motion.div 
      style={{
-        backgroundImage: `url('/empProfile1.avif')`,
+         backgroundImage: `url('/empProfile2.jpg')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

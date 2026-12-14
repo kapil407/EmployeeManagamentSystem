@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import NavBarHandler from "../../Home/PrivateNavbar";
 import { FaUserPlus, FaVenusMars } from "react-icons/fa";
 import { motion } from "motion/react";
@@ -72,7 +73,7 @@ const Departments=useSelector(store=>store.department.department);
   const CreateManagerHandler = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5200/create-manager",
+        `${API_END_POINT}/create-manager`,
         {
           name: firstName,
           lastName,
@@ -109,7 +110,7 @@ const Departments=useSelector(store=>store.department.department);
     <>
       <div 
        style={{
-          backgroundImage: `url('/dashboard2.avif')`,
+          backgroundImage: `url('/dashboard9.avif')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

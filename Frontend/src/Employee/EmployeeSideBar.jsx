@@ -1,3 +1,4 @@
+import LeaveModeControls from "../Auth/LeaveSidebar.jsx";
 import { motion } from "motion/react";
 import { NavLink, useOutletContext } from "react-router-dom";
 import {
@@ -23,7 +24,11 @@ const links = [
 ];
 
 const EmployeeSideBar = () => {
-  const { unread = 0 } = useOutletContext() ?? {};
+  const context = useOutletContext();
+  const visibleLinks = context?.leaveMode
+    ? links.filter(link => ["/my-profile", "/apply-leave"].includes(link.path))
+    : links;
+  const { unread = 0 } = context ?? {};
   
   return (
     <motion.aside className="border border-white/28 backdrop-blur-sm  mt-1 mb-1 mx-2 rounded-xl min-w-[16%] shrink-0 p-1 bg-white/5 justify-between flex flex-col h-[99%]">
@@ -33,7 +38,7 @@ const EmployeeSideBar = () => {
         className="rounded-xl h-15  object-cover  bg-center w-full"
       />
       <nav className="flex flex-col   gap-8  mb-1  text-gray-500">
-        {links.map(({ name, path, icon: Icon }) => (
+        {visibleLinks.map(({ name, path, icon: Icon }) => (
           <MotionNavLink
             key={path}
             to={path}
@@ -66,6 +71,7 @@ const EmployeeSideBar = () => {
           </MotionNavLink>
         ))}
       </nav>
+      {context?.leaveMode && <LeaveModeControls {...context} />}
       <footer className="flex bg-white/15 text-gray-500 font-bold  items-center px-3 py-2 gap-4 text-xl rounded-xl">
         <FaHeadset />
         Need Help ? <br /> Contact Manager

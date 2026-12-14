@@ -266,7 +266,7 @@ export default function TaskDialog({
           <FiX size={20} />
         </button>
       </header>
-      <div className="p-5 text-sm bg-white/5">
+      <div className="p-5 text-sm bg-black/5">
         {!current && (
           <p role="status" className="text-slate-300">
             Loading…

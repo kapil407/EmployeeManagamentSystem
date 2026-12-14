@@ -1,3 +1,5 @@
+import { API_END_POINT } from "../constant.js";
+import ManageDevices from "../Auth/ManageDevices.jsx";
 import NavBarHandler from "../Home/PrivateNavbar";
 import {
   FaAddressBook,
@@ -62,7 +64,7 @@ const AdminProfile = () => {
     try {
       setImageLoading(true);
       const res = await axios.patch(
-        "http://localhost:5200/change-profileImage",
+        `${API_END_POINT}/change-profileImage`,
         formData,
         {
           withCredentials: true,
@@ -84,7 +86,7 @@ const AdminProfile = () => {
   const LogoutHandler = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5200/logout",
+        `${API_END_POINT}/logout`,
         {},
         { withCredentials: true },
       );
@@ -106,7 +108,7 @@ const AdminProfile = () => {
   return (
     <div 
      style={{
-    backgroundImage: "url('/dashboard2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
@@ -338,6 +340,7 @@ const AdminProfile = () => {
                             <FaLock className="text-blue-600" />
                             Change password
                           </motion.button>
+                          <ManageDevices />
                           <motion.button
                             onClick={LogoutHandler}
                             whileTap={{
@@ -350,7 +353,7 @@ const AdminProfile = () => {
                             <FaSignOutAlt className="text-red-600" />
                             Logout
                           </motion.button>
-                          <motion.button
+                          {/* <motion.button
                             whileTap={{
                               scale: 1.02,
                               boxShadow:
@@ -360,7 +363,7 @@ const AdminProfile = () => {
                           >
                             <FaSignOutAlt className="text-red-600" />
                             Logout from all devices
-                          </motion.button>
+                          </motion.button> */}
                         </div>
                       </div>
                     </div>

@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import {
   FaPlus,
   FaSearch,
@@ -38,7 +39,7 @@ const TeamMembersComponent = () => {
       try {    
         setLoading(true)
         const res = await axios.post(
-          "http://localhost:5200/search-team-member",
+          `${API_END_POINT}/search-team-member`,
           { value: searchText.trim() },
           { withCredentials: true },
         );
@@ -61,7 +62,7 @@ const TeamMembersComponent = () => {
     <>
       <main 
        style={{
-    backgroundImage: `url('/employeeSide.webp')`,
+     backgroundImage: `url('/employeeSide2.webp')`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

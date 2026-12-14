@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constant.js";
 import {
   FaArrowLeft,
   FaUserCircle,
@@ -49,7 +50,7 @@ const EmployeeProfile = () => {
   useEffect(() => {
     const FetchEmpProfile = async () => {
       try {
-        const res = await axios.get(`http://localhost:5200/get-empById/${id}`, {
+        const res = await axios.get(`${API_END_POINT}/get-empById/${id}`, {
           withCredentials: true,
         });
         console.log("res in profile ", res);
@@ -80,7 +81,7 @@ const EmployeeProfile = () => {
     <>
       <motion.div
        style={{
-    backgroundImage: `url('/dashboard2.avif')`,
+    backgroundImage: `url('/dashboard9.avif')`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

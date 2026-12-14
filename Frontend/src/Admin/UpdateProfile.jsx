@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import axios from "axios";
 import { useState } from "react";
 import { FaArrowLeft } from "react-icons/fa";
@@ -21,7 +22,7 @@ const UpdateAdminProfile = () => {
   const UpdateHandler = async () => {
     try {
       const res = await axios.patch(
-        "http://localhost:5200/update-myProfile",
+        `${API_END_POINT}/update-myProfile`,
         {
           name,
           lastName,
@@ -47,7 +48,7 @@ const UpdateAdminProfile = () => {
   return (
     <>
       <motion.div
-      style={{backgroundImage:`url('updateProfile2.avif')`}}
+      style={{backgroundImage:`url('dashboard9.avif')`}}
         initial={{
           opacity: 0,
           y: 0,

@@ -1,6 +1,8 @@
+import useDeviceAlerts from "../Auth/useDeviceAlerts.js";
 import { Outlet } from "react-router-dom";
 
 const Homepage=()=>{
+    useDeviceAlerts();
 
 
 

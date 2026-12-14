@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import { FaLeftLong } from "react-icons/fa6";
 import EmployeeSideBar from "./EmployeeSideBar";
 import { useNavigate } from "react-router-dom";
@@ -25,7 +26,7 @@ const EditeEmpProfile = () => {
   const SaveChangesHandler = async () => {
     try {
       const res = await axios.patch(
-        `http://localhost:5200/update-myProfile`,
+        `${API_END_POINT}/update-myProfile`,
         { name, lastName, address, Bio: bio, phone },
         {
           withCredentials: true,

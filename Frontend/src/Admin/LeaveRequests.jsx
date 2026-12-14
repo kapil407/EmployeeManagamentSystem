@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constant.js";
 import { FaSearch, FaUserCircle } from "react-icons/fa";
 
 import { motion } from "motion/react";
@@ -64,7 +65,7 @@ const ManagerLeaveComponent = () => {
       try {
         setLoading(true)
         const res = await axios.post(
-          "http://localhost:5200/manager-leave/search-leave",
+          `${API_END_POINT}/manager-leave/search-leave`,
           { value: searchText?.trim() },
           { withCredentials: true },
         );
@@ -86,7 +87,7 @@ const ManagerLeaveComponent = () => {
   return (
     <>
       <div  style={{
-    backgroundImage: "url('/dashboard2.avif')",
+    backgroundImage: "url('/dashboard9.avif')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

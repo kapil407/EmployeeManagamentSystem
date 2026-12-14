@@ -1,3 +1,5 @@
+import { API_END_POINT } from "../constant.js";
+import ManageDevices from "../Auth/ManageDevices.jsx";
 import {
   FaCamera,
   FaEdit,
@@ -49,7 +51,7 @@ const MyProfileComponent = () => {
       const formData = new FormData();
       formData.append("image", file);
       const res = await axios.patch(
-        "http://localhost:5200/change-profileImage",
+        `${API_END_POINT}/change-profileImage`,
         formData,
         {
           withCredentials: true,
@@ -70,7 +72,7 @@ const MyProfileComponent = () => {
   const logoutHandler = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5200/logout",
+        `${API_END_POINT}/logout`,
         {},
         {
           withCredentials: true,
@@ -90,7 +92,7 @@ const MyProfileComponent = () => {
   const ChangePasswordHandler = async () => {
     try {
       const res = await axios.patch(
-        "http://localhost:5200/change-password",
+        `${API_END_POINT}/change-password`,
         { password },
         {
           withCredentials: true,
@@ -111,7 +113,7 @@ const MyProfileComponent = () => {
   const ChangeEmailHandler = async () => {
     try {
       const res = await axios.patch(
-        "http://localhost:5200/change-email",
+        `${API_END_POINT}/change-email`,
         { email },
         {
           withCredentials: true,
@@ -137,7 +139,7 @@ const MyProfileComponent = () => {
     <>
       <main 
       style={{
-    backgroundImage: `url('/employeeSide.webp')`,
+    backgroundImage: `url('/employeeSide2.webp')`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
@@ -332,6 +334,7 @@ const MyProfileComponent = () => {
                 >
                   <MdOutlineMail size={19} /> Change Email{" "}
                 </motion.button>
+                <ManageDevices variant="manager" className="w-full"/>
                 <motion.button
                   onClick={logoutHandler}
                   whileTap={{
