@@ -20,8 +20,9 @@ const attendanceSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["Present", "Absent", "Half-Day"],
+      enum: ["Present", "Half-Day", "Absent", "In-Progress", "On Leave"],
       required: true,
+      default: "In-Progress",
     },
 
     checkIn: {
@@ -39,7 +40,7 @@ const attendanceSchema = new mongoose.Schema(
       default: "",
     },
 
-     isAutoMarked: {
+    isAutoMarked: {
       type: Boolean,
       default: false,
     },

@@ -1,68 +1,64 @@
-import User from "../../Models/User.js";
-import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-
-dotenv.config();
+import { indiaDay } from "../../Utils/WorkDay.js";
+import Session from "../../Models/Session.js";
+import Attendance from "../../Models/Attendance.js";
+import { verifyToken, hashToken } from "../../Utils/GenerateTokens.js";
+import { clearAuthCookies } from "../../Utils/SetAutheCookies.js";
+import { calculateAttendanceStatus } from "../../Utils/AttendenceTime.js";
 
 const logOutController = async (req, res) => {
   try {
-    const refreshToken = req.cookies.refreshToken;
-    const accessToken = req.cookies.accessToken;
+    let userId;
+    let workSession = req.mode === 'WORK';
+    if (req.method === "DELETE") {
+      userId = req.userId;
+      await Session.deleteMany({ user: userId });
+    } else {
+      const token = req.cookies?.refreshToken;
+      const refresh = verifyToken(token, "refresh");
+      const claims = refresh || verifyToken(req.cookies?.accessToken, "access");
+      const session = claims && await Session.findOneAndDelete({
+        sessionId: claims.sessionId,
+        user: claims.userId,
+        ...(refresh && { refreshHash: hashToken(token) }),
+      });
+      userId = session?.user;
+      workSession = session?.mode === 'WORK' && session.workDate === indiaDay();
+    }
+    clearAuthCookies(res);
 
-    let decoded;
+    if (userId && workSession) {
+      const now = new Date();
 
-    // Verify access token if available
-    if (accessToken) {
-      try {
-        decoded = jwt.verify(accessToken, process.env.accessToken_Secret);
-      } catch (error) {
-        console.log("Access token invalid:", error.message);
+      const date = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+      }).format(now);
+
+      if (await Session.exists({ user: userId, mode: "WORK", workDate: date, expiresAt: { $gt: now } })) {
+        return res.json({ message: "Logout successful", success: true });
+      }
+      const attendance = await Attendance.findOne({
+        employee: userId,
+        date,
+      });
+
+      if (attendance && attendance.checkIn && !attendance.checkOut) {
+        const totalMilliseconds = now - new Date(attendance.checkIn);
+
+        const workingHours = totalMilliseconds / (1000 * 60);
+
+        attendance.checkOut = now;
+
+        attendance.workingHours = Number(workingHours.toFixed(2));
+
+        attendance.status = calculateAttendanceStatus(
+          attendance.checkIn,
+          attendance.checkOut,
+          now,
+        );
+
+        await attendance.save();
       }
     }
-
-    // If access token is unavailable, verify refresh token
-    if (!decoded && refreshToken) {
-      try {
-        decoded = jwt.verify(refreshToken, process.env.RefreshToken_Secret_Key);
-      } catch (error) {
-        console.log("Refresh token invalid:", error.message);
-      }
-    }
-
-    if (decoded?.userId && refreshToken) {
-      const user = await User.findById(decoded.userId);
-
-      if (user) {
-        const UpdatedTokenData = [];
-
-        for (const ref of user.refreshTokens) {
-          const isMatch = await bcrypt.compare(refreshToken, ref);
-
-          if (!isMatch) {
-            UpdatedTokenData.push(ref);
-          }
-        }
-
-        user.refreshTokens = UpdatedTokenData;
-        await user.save();
-      }
-    }
-
-    // Clear cookies
-    res.clearCookie("accessToken", {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      path: "/",
-    });
-
-    res.clearCookie("refreshToken", {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      path: "/",
-    });
 
     return res.status(200).json({
       message: "Logout successful",
@@ -70,7 +66,6 @@ const logOutController = async (req, res) => {
     });
   } catch (error) {
     console.error("Logout error:", error);
-
     return res.status(500).json({
       message: "Logout failed",
       success: false,

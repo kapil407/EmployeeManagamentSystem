@@ -1,9 +1,10 @@
+import { clearAutomaticAbsence } from "../../Utils/WorkDay.js";
 import Leave from "../../Models/Leave.js";
 import User from "../../Models/User.js";
 
 const ApplyLeave = async (req, res) => {
   try {
-    const { leaveType, startDate, endDate, totalDays, reason } = req.body;
+    const { leaveType, startDate, endDate, reason, totalDays } = req.body;
 
     if (!leaveType || !startDate || !endDate || !totalDays || !reason) {
       return res.status(400).json({
@@ -12,40 +13,50 @@ const ApplyLeave = async (req, res) => {
       });
     }
 
-    const managerId = req.user._id;
-
-    const Admin=await User.findOne({role:"ADMIN"});
-    if (!employee) {
+    const userId = req.user?._id;
+    if (!userId) {
       return res.status(404).json({
-        message: "Employee not found",
+        message: "User not found",
         success: false,
       });
     }
 
+    const Admin = await User.findOne({ role: "ADMIN" });
+
+    const first = new Date(startDate + "T00:00:00Z");
+    const last = new Date(endDate + "T23:59:59.999+05:30");
+    if (!(first <= last)) {
+      return res.status(400).json({ message: "Invalid leave dates", success: false });
+    }
 
     const newApply = new Leave({
-      employee: managerId,
-      admin:Admin._id,
+      employee: userId,
+      manager: req.user.manager || null,
+      admin: Admin?._id || null,
+      name: `${req.user.name} ${req.user.lastName || ""}`.trim(),
       leaveType,
-      startDate,
-      endDate,
+      startDate: first,
+      endDate: last,
       totalDays,
       reason,
-      status: "PENDING",
+      status: "Pending",
     });
+
     await newApply.save();
+    await clearAutomaticAbsence(newApply);
+
     return res.status(201).json({
       message: "Leave applied successfully",
       success: true,
       newApply,
     });
   } catch (error) {
-    console.log("Apply Leave Error:", error);
-
+    console.log("APPLY LEAVE ERROR:", error);
     return res.status(500).json({
-      message: "Internal server error",
       success: false,
+      message: error.message,
     });
   }
 };
+
 export default ApplyLeave;

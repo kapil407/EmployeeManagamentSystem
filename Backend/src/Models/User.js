@@ -21,17 +21,16 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     address: {
-     type:String,
-      default:""
+      type: String,
+      default: "",
     },
     gender: {
       type: String,
       enum: ["MALE", "FEMALE", "OTHER"],
-      
     },
     dateOfBirth: {
       type: Date,
-      default:Date.now()
+      default: Date.now(),
     },
     employmentType: {
       type: String,
@@ -58,12 +57,12 @@ const userSchema = new mongoose.Schema(
 
     phone: {
       type: String,
-      default:""
+      default: "",
     },
 
     profilePicture: {
       type: String,
-      default:""
+      default: "",
     },
 
     role: {
@@ -71,32 +70,37 @@ const userSchema = new mongoose.Schema(
       enum: ["ADMIN", "MANAGER", "EMPLOYEE"],
       default: "EMPLOYEE",
     },
+    admin: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
 
     department: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Department",
     },
-    departmentName:{
-      type:"String",
-      ref:"Department"
+    departmentName: {
+      type: "String",
+      ref: "Department",
     },
 
     designation: {
       type: String,
-      default:""
+      default: "",
     },
-    AnnualPackage:{
-        type:String,
-        default:""
+    AnnualPackage: {
+      type: String,
+      default: "",
     },
 
     manager: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
     },
-    managerName:{
-      type:String,
-      default:""
+    managerName: {
+      type: String,
+      default: "",
     },
 
     joiningDate: {
@@ -112,16 +116,12 @@ const userSchema = new mongoose.Schema(
       enum: ["ACTIVE", "INACTIVE"],
       default: "ACTIVE",
     },
-    Bio:{
-      type:String,
-      default:""
+    Bio: {
+      type: String,
+      default: "",
     },
 
-    refreshTokens: [
-      {
-        type: String,
-      },
-    ],
+    refreshTokens: { type: [String], select: false, default: undefined },
   },
   {
     timestamps: true,

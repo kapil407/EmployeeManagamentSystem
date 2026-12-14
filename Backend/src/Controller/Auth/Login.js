@@ -1,58 +1,71 @@
-import jwt from "jsonwebtoken";
+import { startSession } from "./Devices.js";
+import { setAuthCookies } from "../../Utils/SetAutheCookies.js";
 import User from "../../Models/User.js";
-import bcrypt, { hash } from 'bcrypt'
-import dotenv from 'dotenv'
-import validator from 'validator'
+import bcrypt from "bcrypt";
+import dotenv from "dotenv";
+import validator from "validator";
+
 dotenv.config();
-const loginController=async(req,res)=>{
-    try {   
-        const {email,password}=req.body;
-         if (!validator.isEmail(email)) {
+
+const loginController = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "All fields are required",
+        success: false,
+      });
+    }
+
+    if (!validator.isEmail(email)) {
       return res.status(400).json({
         success: false,
         message: "Invalid email format",
       });
     }
 
-            if(!email || !password){
-                return res.json({message:"all fields are required "});
-            }
-              console.log("user->>");
-            const user=await User.findOne({email});
-          
-            if(!user){
-                return res.status(400).json({message:" user not found"});
-            }
-            const isMatched=await bcrypt.compare(password,user?.password);
-            if(!isMatched){
-                return res.status(400).json({message:"password is incorrect"});
-            }
+    const user = await User.findOne({ email });
 
-            const accessToken= jwt.sign({userId:user._id,role:user.role},process.env.accessToken_Secret,{
-                expiresIn:"7d"
-            });
-            const refreshToken= jwt.sign({userId:user._id,role:user.role},process.env.refreshToken_Secret,{
-                expiresIn:'17d'
-            });
-            const hashedRefreshToken=await bcrypt.hash(refreshToken,10);
-            user.refreshTokens.push(hashedRefreshToken);
-
-            res.cookie('accessToken',accessToken,{
-                httpOnly:true,
-                secure:true
-            });
-            res.cookie('refreshToken',refreshToken,{
-                httpOnly:true,
-                secure:true
-
-            })
-            await user.save();
-
-         return res.status(200).json({message:"login successfully",user,success:true});
-
-    } catch (error) {
-        console.log("login error",error);
-        return res.status(500).json({message:"login error",error,success:false});
+    if (!user) {
+      return res.status(400).json({
+        message: "User not found",
+        success: false,
+      });
     }
-}
-export default loginController
+
+    // Verify password
+    const isMatched = await bcrypt.compare(password, user.password);
+
+    if (!isMatched) {
+      return res.status(400).json({
+        message: "Password is incorrect",
+        success: false,
+      });
+    }
+
+    const tokens = await startSession(req, res, user);
+    if (!tokens) return;
+
+    setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+
+    const safeUser = user.toObject();
+    delete safeUser.password;
+    delete safeUser.refreshTokens;
+    return res.status(200).json({
+      message: "Login successfully",
+      user: safeUser,
+      mode: tokens.mode,
+      success: true,
+    });
+  } catch (error) {
+    console.log("Login error:", error);
+
+    return res.status(500).json({
+      message: "Login error",
+      success: false,
+    });
+  }
+};
+
+export default loginController;

@@ -1,6 +1,5 @@
 import User from "../../Models/User.js";
-import bcrypt, { hash } from "bcrypt";
-import uploadFile from "../Cloudinary.js";
+import bcrypt from "bcrypt";
 import validator from 'validator'
 export const registerController = async (req, res) => {
   try {
@@ -11,12 +10,10 @@ export const registerController = async (req, res) => {
             message: "Invalid email format",
           });
         }
-    console.log(name,lastName,email,password);
     if (!name || !email || !password ||!lastName) {
       return res.status(500).json({ message: "all fields are required " });
     }
     const hashedPassword = await bcrypt.hash(password, 10);
-    const employeeId=`${Date.now()}`;
     const newUser = new User({
       name,
       email,
@@ -24,12 +21,13 @@ export const registerController = async (req, res) => {
       lastName
     });
     await newUser.save();
-    console.log("new User", newUser);
+    const user = newUser.toObject();
+    delete user.password;
     return res
       .status(200)
-      .json({ message: "register successful", user: newUser, succes: true });
+      .json({ message: "register successful", user, success: true, succes: true });
   } catch (error) {
-    console.log("register error", error);
-    return res.status(500).json({ message: "register error", error ,succes:false});
+    console.error("Registration failed", error.name);
+    return res.status(500).json({ message: "Registration failed", success: false });
   }
 };

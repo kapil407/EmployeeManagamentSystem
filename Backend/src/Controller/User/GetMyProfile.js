@@ -2,7 +2,10 @@ import User from "../../Models/User.js";
 const getMyProfileController=async(req,res)=>{
     try {
         const {id} =req.params;
-        const user=await User.findById(id);
+        if (req.mode === "LEAVE" && id !== req.userId) {
+            return res.status(403).json({ message: "Only your own profile is available." });
+        }
+        const user=await User.findById(id).select("-password");
         if(!user){
             return res.status(400).json({message:"User not found",success:false});
         }   

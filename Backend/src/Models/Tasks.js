@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const taskSchema = new mongoose.Schema(
@@ -12,6 +11,7 @@ const taskSchema = new mongoose.Schema(
     description: {
       type: String,
       required: true,
+      trim: true,
     },
 
     assignedTo: {
@@ -21,6 +21,12 @@ const taskSchema = new mongoose.Schema(
     },
 
     assignedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    admin: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
@@ -42,6 +48,8 @@ const taskSchema = new mongoose.Schema(
       enum: [
         "Pending",
         "In Progress",
+        "Under Review",
+        "Revision Required",
         "Completed",
         "Overdue",
       ],
@@ -74,9 +82,44 @@ const taskSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+
+    attachments: {
+      type: [String],
+      default: [],
+    },
+
+    submittedAt: {
+      type: Date,
+      default: null,
+    },
+
+    notificationReadAt: {
+      type: Date,
+      default: null,
+    },
+
+    reviewedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    reviewedAt: {
+      type: Date,
+      default: null,
+    },
+
+    reviewRemark: {
+      type: String,
+      default: "",
+    },
   },
   { timestamps: true }
 );
+
+taskSchema.index({ admin: 1, status: 1 });
+taskSchema.index({ assignedTo: 1, status: 1 });
+taskSchema.index({ assignedBy: 1 });
 
 const Task = mongoose.model("Task", taskSchema);
 

@@ -1,4 +1,6 @@
+import Attendance from "../../Models/Attendance.js";
 import Department from "../../Models/Department.js";
+import Leave from "../../Models/Leave.js";
 import User from "../../Models/User.js";
 import bcrypt, { hash } from "bcrypt";
 export const createManagerController = async (req, res) => {
@@ -14,6 +16,7 @@ export const createManagerController = async (req, res) => {
       joiningDate,
       salary,
       role,
+      gender
     } = req.body;
     console.log(
       name,
@@ -35,18 +38,20 @@ export const createManagerController = async (req, res) => {
       !joiningDate ||
       !salary ||
       !role ||
-      !lastName
+      !lastName,
+      gender
     ) {
       return res.status(403).json({ message: "all fields are required" });
     }
 
-    const isExistEmail=await User.findOne({email});
-    if(isExistEmail){
-      return res.status(400).json({message:"This email is already exist"})
+    const isExistEmail = await User.findOne({ email });
+    if (isExistEmail) {
+      return res.status(400).json({ message: "This email is already exist" });
     }
 
-    const departmentData = await Department.findOne({ departmentName: department });
-   
+    const departmentData = await Department.findOne({
+      departmentName: department,
+    });
 
     const hashedPasword = await bcrypt.hash(password, 10);
     const NewManager = new User({
@@ -56,18 +61,20 @@ export const createManagerController = async (req, res) => {
       password: hashedPasword,
       phone,
       department: departmentData._id,
-      departmentName:department,
+      departmentName: department,
       designation,
       joiningDate,
       salary,
       role: "MANAGER",
+      admin:req.user._id,
+      gender
     });
 
     await NewManager.save();
-    
+
     const managers = {
       ...NewManager.toObject(),
-      department:departmentData,
+      department: departmentData,
     };
 
     return res.status(200).json({
@@ -84,8 +91,8 @@ export const createManagerController = async (req, res) => {
 export const updateManager = async (req, res) => {
   try {
     const { id } = req.params;
-    const { designation, department, salary, address, joiningDate } = req.body;
-    const manager = await User.findById(id);
+    const { designation, department, salary, address  } = req.body;
+    const manager = await User.findById({_id:id});
 
     const Dept = await Department.findOne({ departmentName: department });
     console.log("dept", Dept);
@@ -96,11 +103,11 @@ export const updateManager = async (req, res) => {
         department: Dept || manager.department,
         salary: salary || manager.salary,
         address: address || manager.address,
-        joiningDate: joiningDate || manager.joiningDate,
+        
       },
       { new: true, runValidators: true },
     );
-    const departmentData = await department.findById(Dept);
+    const departmentData = await Department.findById(Dept._id);
     const UpdateManager = {
       ...UpdateManagerData.toObject(),
       departmentData,
@@ -182,10 +189,10 @@ export const GetManagerById = async (req, res) => {
 export const SearchManager = async (req, res) => {
   try {
     const { Searchedtext } = req.body;
-    console.log("text ",Searchedtext)
+    console.log("text ", Searchedtext);
 
     const searchedManager = await User.find({
-      role:"MANAGER",
+      role: "MANAGER",
       $or: [
         { name: { $regex: Searchedtext, $options: "i" } },
         { lastName: { $regex: Searchedtext, $options: "i" } },
@@ -222,6 +229,33 @@ export const SearchManager = async (req, res) => {
     });
   } catch (error) {
     console.log("error", error);
+    return res.status(500).json({
+      success: false,
+    });
   }
 };
+
+export const fetchManagerLeave=async(req,res)=>{
+  try {
+    
+    const allLeave = await Leave.find({
+  admin: req.user._id
+})
+  .populate({
+    path: "employee",
+    select: "name lastName profilePicture"
+  })
+  .sort({ createdAt: -1 });
+
+    console.log("all manager leave ",allLeave)
+    if(!allLeave){
+      return res.status(500).json({message:"no leave request",success:false});
+    }
+    return res.status(200).json({allLeave,success:true});
+    
+  } catch (error) {
+    return res.status(500).json({message:"error",error,success:false});
+  }
+}
+
 

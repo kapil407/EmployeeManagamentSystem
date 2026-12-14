@@ -7,9 +7,10 @@ dotenv.config();
 const GeminiRouter = express.Router();
 
 // Gemini Initialize karein
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const ai = process.env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
 
 GeminiRouter.post('/api/chat', async (req, res) => {
+    if (!ai) return res.status(503).json({ message: "Chat service is not configured" });
     try {
         const { message, history } = req.body; // Frontend se message aur purani chat history aayegi
 

@@ -34,6 +34,7 @@ export const createEmpController = async (req, res) => {
       name: manager.split(" ")[0],
       lastName: manager.split(" ")[1],
       role: "MANAGER",
+      admin: req.user._id,
     });
     console.log("Manager", Manager);
     if (!Manager) {
@@ -64,6 +65,7 @@ export const createEmpController = async (req, res) => {
       joiningDate,
       salary,
       gender,
+      admin: req.user._id,
       manager: Manager._id,
       department: departmentData._id,
       departmentName: department,
@@ -104,9 +106,9 @@ export const deleteEmpController = async (req, res) => {
 
 export const getAllEmployee = async (req, res) => {
   try {
-    const AllProfile = await User.find({ role: "EMPLOYEE" }).select(
-      "-password",
-    );
+   const AllProfile = await User.find({ role: "EMPLOYEE" })
+  .select("-password")
+  .sort({ createdAt: -1 });
     console.log("All Users");
     return res
       .status(200)

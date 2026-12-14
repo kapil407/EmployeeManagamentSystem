@@ -7,7 +7,7 @@ const SearchLeaveController = async (req, res) => {
     const FilterLeave = await Leave.find({
 
       name: { $regex: value, $options: "i" },
-    });
+    }).populate("employee","name lastName profilePicture").sort({ createdAt: -1 });
     if(!FilterLeave){
         return res.status(200).json({message:"no leave request",success:true})
     }

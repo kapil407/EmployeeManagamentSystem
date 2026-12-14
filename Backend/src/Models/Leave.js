@@ -69,6 +69,10 @@ const leaveSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    notificationReadAt: {
+      type: Date,
+      default: null,
+    },
     reviewRemark: {
       type: String,
       default: "",
@@ -76,6 +80,8 @@ const leaveSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+leaveSchema.index({ manager: 1, createdAt: -1 });
 
 const Leave = mongoose.model("Leave", leaveSchema);
 
