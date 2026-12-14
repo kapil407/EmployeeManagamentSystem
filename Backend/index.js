@@ -20,6 +20,13 @@ import initAttendanceCrons from "./src/Controller/AttendenceCron.js";
 const { port, origins } = serverConfig(process.env);
 const app = express();
 
+app.get("/", (req, res) => {
+  return res.status(200).json({
+    message: "Employee Management System API is running",
+    success: true,
+  });
+});
+
 app.get("/health", (_req, res) => {
   const ready = mongoose.connection.readyState === 1;
   res.status(ready ? 200 : 503).json({ ready });
