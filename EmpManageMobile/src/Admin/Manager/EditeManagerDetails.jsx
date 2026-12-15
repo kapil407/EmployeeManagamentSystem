@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 
 import React, { useState } from "react";
 
@@ -97,7 +98,7 @@ const EditeManagerDetails = () => {
     try {
 
       const res = await axios.patch(
-        `http://10.0.2.2:5200/update-manager/${id}`,
+        `${API_END_POINT}/update-manager/${id}`,
         {
           designation,
           department,

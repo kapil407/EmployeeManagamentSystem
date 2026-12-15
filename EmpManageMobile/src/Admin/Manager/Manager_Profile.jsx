@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 
 import React, { useEffect, useState } from "react";
 
@@ -194,7 +195,7 @@ const ManagerProfile = () => {
       try {
 
         const res = await axios.get(
-          `http://10.0.2.2:5200/get-managerById/${id}`,
+          `${API_END_POINT}/get-managerById/${id}`,
           {
             withCredentials: true,
           }
@@ -231,7 +232,7 @@ const ManagerProfile = () => {
       try {
 
         const res = await axios.get(
-          `http://10.0.2.2:5200/get-manager-team/${id}`,
+          `${API_END_POINT}/get-manager-team/${id}`,
           {
             withCredentials: true,
           }

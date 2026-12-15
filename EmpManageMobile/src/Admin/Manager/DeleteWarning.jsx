@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 
 import React from "react";
 
@@ -33,7 +34,7 @@ const DeleteWarning = ({ setOpenWarning, id }) => {
     try {
 
       const res = await axios.delete(
-        `http://10.0.2.2:5200/delete-manager/${id}`,
+        `${API_END_POINT}/delete-manager/${id}`,
         {
           withCredentials: true,
         }

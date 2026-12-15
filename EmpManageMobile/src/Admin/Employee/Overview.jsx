@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 
 import React, { useState } from "react";
 
@@ -267,7 +268,7 @@ const EmployeeOver = ({ empProfile, setUpdateprofile }) => {
   const UpdateEmpInfo = async () => {
     try {
       const res = await axios.patch(
-        `http://10.0.2.2:5200/update-employee/${id}`,
+        `${API_END_POINT}/update-employee/${id}`,
         {
           role,
           department,
@@ -304,7 +305,7 @@ const EmployeeOver = ({ empProfile, setUpdateprofile }) => {
   const AnnualPackageHandler = async () => {
     try {
       const res = await axios.patch(
-        `http://10.0.2.2:5200/update-annualPackage/${id}`,
+        `${API_END_POINT}/update-annualPackage/${id}`,
         {
           annaulPackage,
         },

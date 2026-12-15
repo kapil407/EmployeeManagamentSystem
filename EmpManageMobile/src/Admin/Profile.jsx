@@ -1,3 +1,6 @@
+import { API_END_POINT } from "../constants";
+import ManageDevices from "../Auth/ManageDevices";
+import { signOutLocally } from "../Auth/mobileSession";
 
 import React, { useState } from "react";
 
@@ -28,12 +31,9 @@ import NavBarHandler from "../Home/PrivateNavbar.jsx";
 import GlassView from "../Components/GlassView.jsx";
 
 import {
-  clearUser,
   updateUserProfileImage,
 } from "../redux/UserSlice.js";
 
-import { clearManager } from "../redux/ManagerSlice.js";
-import { clearDepartment } from "../redux/DepartmentSlice.js";
 
 
 /* Information Row */
@@ -179,7 +179,7 @@ const AdminProfile = () => {
     });
 
     const res = await axios.patch(
-      "http://10.0.2.2:5200/change-profileImage",
+      API_END_POINT + "/change-profileImage",
       formData,
       {
         withCredentials: true,
@@ -245,7 +245,7 @@ const AdminProfile = () => {
     try {
 
       const res = await axios.post(
-        "http://10.0.2.2:5200/logout",
+        API_END_POINT + "/logout",
         {},
         {
           withCredentials: true,
@@ -254,18 +254,11 @@ const AdminProfile = () => {
 
       if (res.data.success) {
 
-        dispatch(clearUser());
-        dispatch(clearManager());
-        dispatch(clearDepartment());
+        await signOutLocally();
 
         Toast.show({
           type: "success",
           text1: res.data.message,
-        });
-
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Home" }],
         });
 
       }
@@ -673,11 +666,13 @@ const AdminProfile = () => {
             </TouchableOpacity>
 
 
+            <ManageDevices admin />
+
             {/* Logout */}
 
             <TouchableOpacity
               onPress={LogoutHandler}
-              className="flex-row items-center justify-center gap-2 border border-slate-600 bg-red-400 rounded-xl px-3 py-3"
+              className="flex-row items-center justify-center gap-2 border border-slate-600 bg-red-400 rounded-xl px-3 py-3 mb-8"
             >
 
               <FontAwesome6
@@ -696,26 +691,7 @@ const AdminProfile = () => {
             </TouchableOpacity>
 
 
-            {/* Logout From All Devices */}
 
-            <TouchableOpacity
-              className="flex-row items-center justify-center gap-2 border border-slate-600 bg-red-400 rounded-xl px-3 py-3"
-            >
-
-              <FontAwesome6
-                name="right-from-bracket"
-                size={16}
-                color="#dc2626"
-                iconStyle="solid"
-              />
-
-              <Text className="font-bold text-red-600">
-
-                Logout from all devices
-
-              </Text>
-
-            </TouchableOpacity>
 
           </View>
 

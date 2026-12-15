@@ -1,3 +1,4 @@
+import SessionGate from "./Auth/SessionGate";
 import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -66,14 +67,25 @@ import { UnreadNotificationsProvider } from "./Notifications/UnreadNotifications
 const Stack = createNativeStackNavigator();
 
 const Body = () => {
-  const { user } = useSelector((store) => store.user);
+  const { user, mode } = useSelector((store) => store.user);
 
   return (
-    <UnreadNotificationsProvider key={user?._id ?? user?.role} role={user?.role}>
+    <SessionGate key={user?._id || "public"}>
+      <UnreadNotificationsProvider key={mode} role={mode === "WORK" ? user?.role : null}>
+        <AppNavigator />
+      </UnreadNotificationsProvider>
+    </SessionGate>
+  );
+};
+
+const AppNavigator = () => {
+  const { user, mode, revision } = useSelector(store => store.user);
+  return (
     <NavigationContainer>
 
       <Stack.Navigator
         key={user?.role || "PUBLIC"}
+        initialRouteName={!user && revision ? "login" : undefined}
         screenOptions={{
           headerShown: false,
           animation: "none",
@@ -214,9 +226,17 @@ const Body = () => {
           </>
         )}
 
+        {mode === "LEAVE" && user && (
+          <>
+            <Stack.Screen name="apply-leave" component={user.role === "MANAGER" ? ApplyLeaveComponent : EmpApplyLeave} />
+            <Stack.Screen name="my-profile" component={user.role === "MANAGER" ? MyProfileComponent : EmpProfile} />
+            <Stack.Screen name="edite-profile" component={user.role === "MANAGER" ? UpdateProfile : EditeEmpProfile} />
+          </>
+        )}
+
         {/* Manager Pages */}
 
-        {user?.role === "MANAGER" && (
+        {user?.role === "MANAGER" && mode === "WORK" && (
           <>
 
             <Stack.Screen
@@ -274,7 +294,7 @@ const Body = () => {
 
         {/* Employee Pages */}
 
-        {user?.role === "EMPLOYEE" && (
+        {user?.role === "EMPLOYEE" && mode === "WORK" && (
           <>
 
             <Stack.Screen
@@ -320,7 +340,7 @@ const Body = () => {
           </>
         )}
 
-        {user && (
+        {user && mode === "WORK" && (
           <>
             <Stack.Screen name="task-details" component={TaskDetailsScreen} />
             <Stack.Screen name="announcements" component={AnnouncementsScreen} />
@@ -329,7 +349,6 @@ const Body = () => {
       </Stack.Navigator>
 
     </NavigationContainer>
-    </UnreadNotificationsProvider>
   );
 };
 

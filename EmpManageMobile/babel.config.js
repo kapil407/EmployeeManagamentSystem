@@ -1,6 +1,6 @@
 module.exports = {
   presets: [
-    ['module:@react-native/babel-preset', {
+    ['babel-preset-expo', {
       jsxImportSource: 'nativewind',
     }],
     'nativewind/babel',

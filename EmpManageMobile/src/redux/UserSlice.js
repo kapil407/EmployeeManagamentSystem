@@ -2,6 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   user: null,
+  mode: null,
+  revision: 0,
 };
 
 const userSlice = createSlice({
@@ -11,6 +13,12 @@ const userSlice = createSlice({
   reducers: {
     setUser: (state, action) => {
       state.user = action.payload;
+      state.revision++;
+      state.mode = null;
+    },
+
+    setMode: (state, action) => {
+      state.mode = action.payload;
     },
 
     updateUser: (state, action) => {
@@ -22,6 +30,8 @@ const userSlice = createSlice({
 
     clearUser: (state) => {
       state.user = null;
+      state.mode = null;
+      state.revision++;
     },
 
     updateUserProfileImage: (state, action) => {
@@ -34,6 +44,7 @@ const userSlice = createSlice({
 
 export const {
   setUser,
+  setMode,
   clearUser,
   updateUser,
   updateUserProfileImage,

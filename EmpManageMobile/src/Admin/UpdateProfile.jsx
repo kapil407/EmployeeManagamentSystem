@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constants";
 
 import React, { useState } from "react";
 
@@ -110,7 +111,7 @@ const UpdateAdminProfile = () => {
     try {
 
       const res = await axios.patch(
-        "http://10.0.2.2:5200/update-myProfile",
+        API_END_POINT + "/update-myProfile",
         {
           name,
           lastName,

@@ -1,3 +1,5 @@
+import {useSelector} from 'react-redux';
+import {LeaveModeAction} from '../Auth/SessionGate';
 import React, { useState } from 'react';
 
 import {
@@ -69,6 +71,10 @@ const links = [
 const SideBar = () => {
 
   const navigation = useNavigation();
+  const leaveMode = useSelector(state => state.user.mode === 'LEAVE');
+  const visibleLinks = leaveMode
+    ? links.filter(link => ['my-profile', 'apply-leave'].includes(link.path))
+    : links;
   const route = useRoute(); 
   const { unread } = useUnreadNotifications();
 
@@ -94,33 +100,27 @@ const SideBar = () => {
             />
           </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => handleNavigation('Manager-dashboard')}
-          >
-            {/* <Image
-              source={require('../assets/ManagerLogo.png')}
-              style={styles.navbarLogo}
-              resizeMode="contain"
-            /> */}
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => handleNavigation('notification')}
-            className="p-2"
-            accessibilityLabel={
-              unread ? `Notifications, ${unread} unread` : 'Notifications'
-            }
-          >
-            <FontAwesome6
-              name="bell"
-              size={25}
-              color="#60a5fa"
-              iconStyle="solid"
-            />
-            <View className="absolute -right-1 -top-1">
-              <UnreadBadge count={unread} />
-            </View>
-          </TouchableOpacity>
+          {leaveMode ? (
+            <LeaveModeAction />
+          ) : (
+            <TouchableOpacity
+              onPress={() => handleNavigation('notification')}
+              className="p-2"
+              accessibilityLabel={
+                unread ? `Notifications, ${unread} unread` : 'Notifications'
+              }
+            >
+              <FontAwesome6
+                name="bell"
+                size={25}
+                color="#60a5fa"
+                iconStyle="solid"
+              />
+              <View className="absolute -right-1 -top-1">
+                <UnreadBadge count={unread} />
+              </View>
+            </TouchableOpacity>
+          )}
         </View>
       </GlassView>
 
@@ -176,7 +176,7 @@ const SideBar = () => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={styles.linksContainer}
             >
-              {links.map(({ name, path, icon }) => {
+              {visibleLinks.map(({ name, path, icon }) => {
                 const isActive = route.name === path;
 
                 return (

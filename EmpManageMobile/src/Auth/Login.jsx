@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 import {
   View,
@@ -15,10 +15,10 @@ import {
 
 import { FontAwesome6 } from "@react-native-vector-icons/fontawesome6";
 
-import { useNavigation } from "@react-navigation/native";
+import DevicePicker from "./DevicePicker";
+import { workApi } from "../Utils/workApi";
 import { useDispatch } from "react-redux";
 
-import axios from "axios";
 import Toast from "react-native-toast-message";
 
 import { setUser } from "../redux/UserSlice.js";
@@ -34,7 +34,7 @@ const features = [
   {
     title: "Smart Attendance",
     description:
-      "Automatic check-in tracking with custom half-day & absent logic.",
+      "Work Mode check-in tracking with custom half-day & absent logic.",
   },
   {
     title: "Department & Role Management",
@@ -95,10 +95,26 @@ const FeatureCard = ({ title, description }) => {
 const LoginHandler = () => {
 
   const dispatch = useDispatch();
-  const navigation = useNavigation();
+  const [busy, setBusy] = useState(false);
+  const [devices, setDevices] = useState(null);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const scrollRef = useRef(null);
+  const passwordRef = useRef(null);
+  const formTop = useRef(0);
+  const fieldsTop = useRef(0);
+  const passwordTop = useRef(0);
+
+  // ScrollView clamps the offset when the entire form already fits.
+  const revealField = field => {
+    if (!field) return;
+    const offset = field === "Password" ? passwordTop.current : 0;
+    scrollRef.current?.scrollTo({
+      y: Math.max(0, formTop.current + fieldsTop.current + offset - 12),
+      animated: true,
+    });
+  };
 
   const [FocusedInput, setFocusedInput] =
     useState(null);
@@ -118,56 +134,34 @@ const LoginHandler = () => {
 
   /* Login Handler */
 
-  const loginHandler = async () => {
-
+  const loginHandler = async replaceSessionId => {
+    if (busy) return;
+    setBusy(true);
     try {
-
-      const res = await axios.post(
-        "http://10.0.2.2:5200/login",
-        {
-          email,
-          password,
-        },
-        {
-          withCredentials: true,
-        }
+      const { data } = await workApi.post(
+        "/login",
+        { email, password, replaceSessionId },
+        { headers: { "X-Mobile-Platform": Platform.OS } }
       );
-
-      if (res.data.success) {
-
-        Toast.show({
-          type: "success",
-          text1: res.data.message,
-        });
-
-        dispatch(setUser(res.data.user));
-
-        dispatch(setEmployee(res.data.user));
-
-        navigation.navigate("home");
-
+      if (data.success) {
+        dispatch(setEmployee(data.user));
+        dispatch(setUser(data.user));
+        Toast.show({ type: "success", text1: data.message });
       }
-
     } catch (error) {
-
-      Toast.show({
-        type: "error",
-        text1:
-          error.response?.data?.message ||
-          "Login failed",
-      });
-
-      console.error(
-        "Error in login:",
-        error.message
-      );
-
+      const data = error.response?.data;
+      if (data?.code === "DEVICE_LIMIT") {
+        setDevices(data.devices);
+      } else {
+        setDevices(null);
+        Toast.show({ type: "error", text1: data?.message || "Login failed" });
+      }
+    } finally {
+      setBusy(false);
     }
-
   };
 
-
-  const isDisabled = !email || !password;
+  const isDisabled = busy || !email || !password;
 
 
   return (
@@ -181,19 +175,25 @@ const LoginHandler = () => {
       {/* Public Navbar */}
 
       <PublicNavbar />
+      <DevicePicker devices={devices} busy={busy} onChoose={loginHandler}
+        onCancel={() => { if (!busy) setDevices(null); }} />
 
 
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior={
-          Platform.OS === "ios"
-            ? "padding"
-            : undefined
-        }
+        behavior="padding"
       >
+        <ScrollView
+          ref={scrollRef}
+          style={styles.keyboardContainer}
+          onLayout={() => revealField(FocusedInput)}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.scrollContainer}
+        >
           {/* Employee Management System Features */}
 
-          <View className="w-full bg-white/5 rounded-xl px-4 py-5 mt-6">
+          <View className="w-full bg-white/5 rounded-xl px-4 py-5 mb-6">
 
             <Text
               className="text-4xl ml-6 font-black text-white"
@@ -220,7 +220,7 @@ const LoginHandler = () => {
 
             {/* Feature Cards */}
 
-            <View className="w-full gap-4 mt-6">
+            {/* <View className="w-full gap-4 mt-6">
 
               {features.map((item) => (
 
@@ -232,21 +232,15 @@ const LoginHandler = () => {
 
               ))}
 
-            </View>
+            </View> */}
 
           </View>
-
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.scrollContainer}
-        >
-
 
           {/* Login Form */}
 
           <View
-            className="w-full bg-white/5 border border-slate-600 rounded-xl px-5 py-12"
+            onLayout={event => { formTop.current = event.nativeEvent.layout.y; }}
+            className="w-full bg-white/5 border border-slate-600 rounded-xl px-5 py-6"
           >
 
             {/* Welcome Heading */}
@@ -267,7 +261,10 @@ const LoginHandler = () => {
             </Text>
 
 
-            <View className="w-full gap-6">
+            <View
+              className="w-full gap-6"
+              onLayout={event => { fieldsTop.current = event.nativeEvent.layout.y; }}
+            >
 
 
               {/* Email Input */}
@@ -293,9 +290,13 @@ const LoginHandler = () => {
                   <TextInput
                     value={email}
                     onChangeText={setEmail}
-                    onFocus={() =>
-                      setFocusedInput("Email")
-                    }
+                    onFocus={() => {
+                      setFocusedInput("Email");
+                      revealField("Email");
+                    }}
+                    returnKeyType="next"
+                    submitBehavior="submit"
+                    onSubmitEditing={() => passwordRef.current?.focus()}
                     onBlur={() =>
                       setFocusedInput(null)
                     }
@@ -315,7 +316,7 @@ const LoginHandler = () => {
 
               {/* Password Input */}
 
-              <View>
+              <View onLayout={event => { passwordTop.current = event.nativeEvent.layout.y; }}>
 
                 <GlassView
                   blur="lg"
@@ -336,11 +337,14 @@ const LoginHandler = () => {
                     />
 
                     <TextInput
+                      ref={passwordRef}
                       value={password}
                       onChangeText={setPassword}
-                      onFocus={() =>
-                        setFocusedInput("Password")
-                      }
+                      onFocus={() => {
+                        setFocusedInput("Password");
+                        revealField("Password");
+                      }}
+                      returnKeyType="done"
                       onBlur={() =>
                         setFocusedInput(null)
                       }
@@ -398,7 +402,7 @@ const LoginHandler = () => {
 
               <TouchableOpacity
                 disabled={isDisabled}
-                onPress={loginHandler}
+                onPress={() => loginHandler()}
                 className={`w-full py-3 rounded-lg ${
                   isDisabled
                     ? "bg-blue-400"

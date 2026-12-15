@@ -1,3 +1,6 @@
+import { API_END_POINT } from "../constants";
+import ManageDevices from "../Auth/ManageDevices";
+import { signOutLocally } from "../Auth/mobileSession";
 import React, { useState } from "react";
 import {
   View,
@@ -24,14 +27,12 @@ import axios from "axios";
 import Toast from "react-native-toast-message";
 
 import {
-  clearEmployee,
   updateEmployee,
   updateEmployeeProfileImage,
 } from "../redux/EmployeeSlice";
 
-import { clearUser } from "../redux/UserSlice";
 
-const BASE_URL = "http://10.0.2.2:5200";
+const BASE_URL = API_END_POINT;
 
 const EmpProfile = () => {
   const dispatch = useDispatch();
@@ -121,13 +122,7 @@ const EmpProfile = () => {
       );
 
       if (res.data.success) {
-        dispatch(clearEmployee());
-        dispatch(clearUser());
-
-        navigate.reset({
-          index: 0,
-          routes: [{ name: "login" }],
-        });
+        await signOutLocally();
 
         Toast.show({
           type: "success",
@@ -478,6 +473,19 @@ const EmpProfile = () => {
               backgroundColor="rgba(59,130,246,0.15)"
               onPress={() => setSelectPassword(true)}
             />
+
+            <ManageDevices>
+              {open => (
+                <SecurityCard
+                  icon="desktop"
+                  title="Manage devices"
+                  description="Review active sessions"
+                  color="#60a5fa"
+                  backgroundColor="rgba(59,130,246,0.15)"
+                  onPress={open}
+                />
+              )}
+            </ManageDevices>
 
             <SecurityCard
               icon="right-from-bracket"

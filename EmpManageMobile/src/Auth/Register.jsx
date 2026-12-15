@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constants";
 import React, { useState } from "react";
 
 import {
@@ -14,12 +15,10 @@ import {
 
 import { FontAwesome6 } from "@react-native-vector-icons/fontawesome6";
 import { useNavigation } from "@react-navigation/native";
-import { useDispatch } from "react-redux";
 
 import axios from "axios";
 import Toast from "react-native-toast-message";
 
-import { setUser } from "../redux/UserSlice.js";
 
 import PublicNavbar from "../Home/PublicNavbar.jsx";
 import GlassView from "../Components/GlassView.jsx";
@@ -49,7 +48,6 @@ const features = [
 
 const RegisterController = () => {
 
-  const dispatch = useDispatch();
   const navigation = useNavigation();
 
   const [FocuseInput, setFocusInput] = useState(null);
@@ -76,7 +74,7 @@ const RegisterController = () => {
     try {
 
       const res = await axios.post(
-        "http://10.0.2.2:5200/register",
+        API_END_POINT + "/register",
         {
           name,
           lastName,
@@ -94,8 +92,6 @@ const RegisterController = () => {
           type: "success",
           text1: res.data.message,
         });
-
-        dispatch(setUser(res.data.user));
 
         navigation.navigate("login");
 

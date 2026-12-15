@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constants";
 import React, { useEffect, useState } from "react";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -105,7 +106,7 @@ const TeamLeaveComponent = () => {
     const timer = setTimeout(async () => {
       try {
         const res = await axios.post(
-          "http://10.0.2.2:5200/Emp-leave/search-leave",
+          API_END_POINT + "/Emp-leave/search-leave",
           {
             value: searchText.trim(),
           },

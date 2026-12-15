@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 
 import React, { useEffect, useState } from "react";
 
@@ -64,7 +65,7 @@ const AllManagersProfile = () => {
       try {
 
         const res = await axios.post(
-          "http://10.0.2.2:5200/search-manager",
+          API_END_POINT + "/search-manager",
           {
             Searchedtext: searchText.trim(),
           },

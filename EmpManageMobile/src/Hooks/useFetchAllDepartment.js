@@ -13,7 +13,7 @@ const useFetchAllDepartment = () => {
     const fetchDept = async () => {
       try {
         const res = await axios.get(
-          `http://10.0.2.2:5200/get-all-department`,
+          `${API_END_POINT}/get-all-department`,
           {
             withCredentials: true,
           }

@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
 import React, { useState } from "react";
@@ -76,7 +77,7 @@ const UpdateDepartment = () => {
   const updateDepartmentHandler = async () => {
     try {
       const res = await axios.patch(
-        `http://10.0.2.2:5200/update-department/${id}`,
+        `${API_END_POINT}/update-department/${id}`,
         {
           departmentName,
           departmentCode,

@@ -15,7 +15,7 @@ const persistConfig = {
 };
 
 const persistedUserReducer = persistReducer(
-  { ...persistConfig, key: "user" },
+  { ...persistConfig, key: "user", whitelist: ["user"] },
   userReducer
 );
 

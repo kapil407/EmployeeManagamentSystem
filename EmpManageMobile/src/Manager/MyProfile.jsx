@@ -1,3 +1,6 @@
+import { API_END_POINT } from "../constants";
+import ManageDevices from "../Auth/ManageDevices";
+import { signOutLocally } from "../Auth/mobileSession";
 import React, { useState } from "react";
 
 import {
@@ -26,13 +29,12 @@ import SideBar from "./SideBar";
 import GlassView from "../Components/GlassView.jsx";
 
 import {
-  clearUser,
   updateUser,
   updateUserProfileImage,
 } from "../redux/UserSlice.js";
 
 
-const BASE_URL = "http://10.0.2.2:5200";
+const BASE_URL = API_END_POINT;
 
 
 /* Information Row */
@@ -182,17 +184,13 @@ const MyProfileComponent = () => {
       );
 
       if (res.data.success) {
-        dispatch(clearUser());
+        await signOutLocally();
 
         Toast.show({
           type: "success",
           text1: res.data.message,
         });
 
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "HomeLanding" }],
-        });
       }
     } catch (error) {
       console.log("Logout error:", error.message);
@@ -550,6 +548,8 @@ const MyProfileComponent = () => {
 
             </TouchableOpacity>
 
+
+            <ManageDevices />
 
             <TouchableOpacity
               onPress={logoutHandler}

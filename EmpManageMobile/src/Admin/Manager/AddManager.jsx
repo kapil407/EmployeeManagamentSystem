@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 
 import React, { useState } from "react";
 
@@ -304,7 +305,7 @@ const AddManager = () => {
     try {
 
       const res = await axios.post(
-        "http://10.0.2.2:5200/create-manager",
+        API_END_POINT + "/create-manager",
         {
           name: firstName,
           lastName,

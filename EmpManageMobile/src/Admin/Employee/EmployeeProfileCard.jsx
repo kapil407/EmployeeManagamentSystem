@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
 import React, { useState, useEffect } from "react";
@@ -79,7 +80,7 @@ const AllEmployee = () => {
       try {
 
         const res = await axios.post(
-          "http://10.0.2.2:5200/search-employee",
+          API_END_POINT + "/search-employee",
           {
             Searchedtext: searchText.trim(),
           },

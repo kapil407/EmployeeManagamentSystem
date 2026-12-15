@@ -1,3 +1,5 @@
+import {useSelector} from 'react-redux';
+import {LeaveModeAction} from '../Auth/SessionGate';
 import React, { useState } from 'react';
 import {
   View,
@@ -59,6 +61,10 @@ const links = [
 
 const EmployeeSideBar = () => {
   const navigation = useNavigation();
+  const leaveMode = useSelector(state => state.user.mode === 'LEAVE');
+  const visibleLinks = leaveMode
+    ? links.filter(link => ['my-profile', 'apply-leave'].includes(link.path))
+    : links;
   const route = useRoute();
   const { unread } = useUnreadNotifications();
 
@@ -86,22 +92,26 @@ const EmployeeSideBar = () => {
           />
         </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={() => handleNavigation('notification')}
-          accessibilityLabel={
-            unread ? `Notifications, ${unread} unread` : 'Notifications'
-          }
-        >
-          <FontAwesome6
-            name="bell"
-            iconStyle="solid"
-            size={23}
-            color="#ffffff"
-          />
-          <View className="absolute -right-2 -top-2">
-            <UnreadBadge count={unread} />
-          </View>
-        </TouchableOpacity>
+        {leaveMode ? (
+          <LeaveModeAction />
+        ) : (
+          <TouchableOpacity
+            onPress={() => handleNavigation('notification')}
+            accessibilityLabel={
+              unread ? `Notifications, ${unread} unread` : 'Notifications'
+            }
+          >
+            <FontAwesome6
+              name="bell"
+              iconStyle="solid"
+              size={23}
+              color="#ffffff"
+            />
+            <View className="absolute -right-2 -top-2">
+              <UnreadBadge count={unread} />
+            </View>
+          </TouchableOpacity>
+        )}
       </View>
 
       {/* Sidebar Modal */}
@@ -156,7 +166,7 @@ const EmployeeSideBar = () => {
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.linksContainer}
               >
-                {links.map(({ name, path, icon }) => {
+                {visibleLinks.map(({ name, path, icon }) => {
                   const isActive = route.name === path;
 
                   return (
@@ -223,13 +233,13 @@ const styles = StyleSheet.create({
   },
 
   sidebar: {
-    width: '100%',
+    width: '120%',
 
     height: '100%',
 
     borderRightWidth: 1,
     borderColor: 'rgba(255,255,255,0.28)',
-    paddingHorizontal: 20,
+    paddingHorizontal: 15,
     paddingVertical: 16,
   },
 

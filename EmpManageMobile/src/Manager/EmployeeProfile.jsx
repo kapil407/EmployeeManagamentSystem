@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constants";
 
 import React, { useEffect, useState } from "react";
 
@@ -77,7 +78,7 @@ const TeamEmployeeProfile = () => {
       try {
 
         const res = await axios.get(
-          `http://10.0.2.2:5200/get-team-empprofile/${id}`,
+          `${API_END_POINT}/get-team-empprofile/${id}`,
           {
             withCredentials: true,
           }

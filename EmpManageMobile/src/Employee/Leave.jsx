@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constants";
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -126,7 +127,7 @@ const EmpApplyLeave = () => {
       setIsSubmitting(true);
 
       const res = await axios.post(
-        'http://10.0.2.2:5200/apply-leave',
+        API_END_POINT + '/apply-leave',
         {
           leaveType,
           startDate,
@@ -170,7 +171,7 @@ const EmpApplyLeave = () => {
 
     const LeaveHistory = async () => {
       try {
-        const res = await axios.get('http://10.0.2.2:5200/get-leavehistory', {
+        const res = await axios.get(API_END_POINT + '/get-leavehistory', {
           withCredentials: true,
         });
 

@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
 import React, { useState } from "react";
@@ -35,7 +36,7 @@ const AddNewDepartment = () => {
   const createDepartmentHandler = async () => {
     try {
       const res = await axios.post(
-        "http://10.0.2.2:5200/create-department",
+        API_END_POINT + "/create-department",
         {
           departmentName,
           DepartmentCode,

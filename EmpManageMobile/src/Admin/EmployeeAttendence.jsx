@@ -1,3 +1,4 @@
+import { API_END_POINT } from "../constants";
 import React, { useEffect, useState } from "react";
 
 import {
@@ -200,7 +201,7 @@ const ManagersAttendenceComponent = () => {
       try {
 
         const res = await axios.get(
-          "http://10.0.2.2:5200/get-Allemployee-attendence",
+          API_END_POINT + "/get-Allemployee-attendence",
           {
             withCredentials: true,
           }
