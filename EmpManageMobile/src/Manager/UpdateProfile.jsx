@@ -25,8 +25,7 @@ const UpdateProfile = () => {
 
   const user = useSelector((store) => store.user.user);
 
-  const [name, setName] = useState(user?.name || "");
-  const [lastName, setLastName] = useState(user?.lastName || "");
+  
   const [address, setAddress] = useState(user?.address || "");
   const [phone, setPhone] = useState(String(user?.phone || ""));
   const [bio, setBio] = useState(user?.Bio || "");
@@ -34,15 +33,14 @@ const UpdateProfile = () => {
   const cnt = bio.length;
 
   const isDisabled =
-    !name || !lastName || !bio || !phone || !address;
+   !bio || !phone || !address;
 
   const EditeProfileHandler = async () => {
     try {
       const res = await axios.patch(
         API_END_POINT + "/update-myProfile",
         {
-          name,
-          lastName,
+         
           address,
           phone,
           Bio: bio,
@@ -115,39 +113,7 @@ const UpdateProfile = () => {
 
             <View className="mt-8 gap-5">
 
-              {/* First Name */}
-
-              <View className="gap-1">
-                <Text className="font-bold text-gray-400">
-                  firstName
-                </Text>
-
-                <TextInput
-                  value={name}
-                  onChangeText={setName}
-                  placeholder="Enter FirstName"
-                  placeholderTextColor="#9ca3af"
-                  className="w-full border px-3 py-3 font-bold text-white border-slate-600 rounded-xl"
-                />
-              </View>
-
-              {/* Last Name */}
-
-              <View className="gap-1">
-                <Text className="font-bold text-gray-400">
-                  lastName
-                </Text>
-
-                <TextInput
-                  value={lastName}
-                  onChangeText={setLastName}
-                  placeholder="Enter lastName"
-                  placeholderTextColor="#9ca3af"
-                  className="w-full border px-3 py-3 font-bold text-white border-slate-600 rounded-xl"
-                />
-              </View>
-
-              {/* Phone Number */}
+             
 
               <View className="gap-1">
                 <Text className="font-bold text-gray-400">

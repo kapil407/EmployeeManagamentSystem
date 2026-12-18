@@ -30,22 +30,20 @@ const EditeEmpProfile = () => {
 
   const [focusedInput, setFocusedInput] = useState(null);
 
-  const [name, setName] = useState(user?.name || "");
-  const [lastName, setLastName] = useState(user?.lastName || "");
+  
   const [address, setAddress] = useState(user?.address || "");
   const [bio, setBio] = useState(user?.Bio || "");
   const [phone, setPhone] = useState(String(user?.phone || ""));
 
   const isDisabled =
-    !name || !lastName || !bio || !phone || !address;
+    !bio || !phone || !address;
 
   const SaveChangesHandler = async () => {
     try {
       const res = await axios.patch(
         API_END_POINT + "/update-myProfile",
         {
-          name,
-          lastName,
+         
           address,
           Bio: bio,
           phone,
@@ -127,31 +125,7 @@ const EditeEmpProfile = () => {
 
               <View className="mt-6 gap-5">
 
-                {/* First Name */}
-
-                <TextInput
-                  value={name}
-                  onChangeText={setName}
-                  onFocus={() => setFocusedInput("name")}
-                  onBlur={() => setFocusedInput(null)}
-                  placeholder="Enter FirstName"
-                  placeholderTextColor="#9ca3af"
-                  style={getInputStyle("name")}
-                />
-
-                {/* Last Name */}
-
-                <TextInput
-                  value={lastName}
-                  onChangeText={setLastName}
-                  onFocus={() => setFocusedInput("lastName")}
-                  onBlur={() => setFocusedInput(null)}
-                  placeholder="Enter lastName"
-                  placeholderTextColor="#9ca3af"
-                  style={getInputStyle("lastName")}
-                />
-
-                {/* Phone Number */}
+                
 
                 <TextInput
                   value={phone}
