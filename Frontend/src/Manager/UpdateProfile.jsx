@@ -49,7 +49,12 @@ const UpdateProfile = () => {
   return (
     <>
       <motion.div
-      style={{backgroundImage:`url('/updateProfile2.avif')`}}
+    style={{
+    backgroundImage: `url('/employeeSide2.webp')`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
         initial={{
           opacity: 0,
           y: 0,
