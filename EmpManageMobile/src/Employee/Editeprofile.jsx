@@ -80,7 +80,7 @@ const EditeEmpProfile = () => {
 
   return (
     <ImageBackground
-      source={require("../assets/editProfile1.webp")}
+      source={require("../assets/empProfile1.png")}
       resizeMode="cover"
       style={styles.background}
     >
