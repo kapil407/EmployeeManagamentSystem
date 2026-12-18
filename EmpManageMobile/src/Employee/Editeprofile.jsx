@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import React, { useState } from "react";
 import {
@@ -6,7 +7,6 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -92,7 +92,7 @@ const EditeEmpProfile = () => {
         style={styles.keyboardContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <ScrollView
+        <ScreenScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContent}
@@ -227,7 +227,7 @@ const EditeEmpProfile = () => {
             </View>
 
           </View>
-        </ScrollView>
+        </ScreenScrollView>
       </KeyboardAvoidingView>
     </ImageBackground>
   );

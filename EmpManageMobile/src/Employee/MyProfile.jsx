@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import ManageDevices from "../Auth/ManageDevices";
 import { signOutLocally } from "../Auth/mobileSession";
@@ -7,7 +8,6 @@ import {
   Text,
   Image,
   ImageBackground,
-  ScrollView,
   TouchableOpacity,
   TextInput,
   Modal,
@@ -219,7 +219,7 @@ const EmpProfile = () => {
     >
       <EmployeeSideBar />
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
       >
@@ -499,7 +499,7 @@ const EmpProfile = () => {
           </View>
 
         </View>
-      </ScrollView>
+      </ScreenScrollView>
 
       {/* Change Email Modal */}
 

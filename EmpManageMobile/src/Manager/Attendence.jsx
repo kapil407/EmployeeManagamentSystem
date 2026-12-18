@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import React, { useState } from 'react';
 
 import {
@@ -156,7 +157,7 @@ const AttendenceComponent = () => {
 
       <SideBar />
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.scrollContainer}
@@ -404,7 +405,7 @@ const AttendenceComponent = () => {
             </ScrollView>
           </View>
         </View>
-      </ScrollView>
+      </ScreenScrollView>
     </ImageBackground>
   );
 };

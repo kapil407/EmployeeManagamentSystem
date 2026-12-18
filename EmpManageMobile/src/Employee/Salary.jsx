@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import React, { useState } from "react";
 import {
   View,
@@ -110,7 +111,7 @@ const EmpSalary = () => {
     >
       <EmployeeSideBar />
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
       >
@@ -515,7 +516,7 @@ const EmpSalary = () => {
 
         </View>
 
-      </ScrollView>
+      </ScreenScrollView>
 
       {/* Payslip Modal */}
 

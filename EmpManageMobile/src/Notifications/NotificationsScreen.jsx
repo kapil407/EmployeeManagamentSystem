@@ -1,5 +1,6 @@
+import { ScreenFlatList } from '../Components/ScreenScroll';
 import React, { useState } from 'react';
-import { FlatList, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import WorkScreen, {
   Action,
@@ -109,7 +110,7 @@ export default function NotificationsScreen({ navigation }) {
             {error}
           </Text>
         )}
-        <FlatList
+        <ScreenFlatList
           data={visible}
           keyExtractor={item => (manager ? item._id : item.key)}
           onRefresh={resource.reload}

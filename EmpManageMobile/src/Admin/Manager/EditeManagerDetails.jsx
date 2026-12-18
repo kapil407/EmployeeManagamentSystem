@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 
 import React, { useState } from "react";
@@ -8,7 +9,6 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -152,7 +152,7 @@ const EditeManagerDetails = () => {
         style={styles.background}
       >
 
-        <ScrollView
+        <ScreenScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
@@ -261,7 +261,7 @@ const EditeManagerDetails = () => {
 
           </GlassView>
 
-        </ScrollView>
+        </ScreenScrollView>
 
       </KeyboardAvoidingView>
 

@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
@@ -9,7 +10,6 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -77,7 +77,7 @@ const AddNewDepartment = () => {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         className="flex-1"
       >
-        <ScrollView
+        <ScreenScrollView
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContainer}
@@ -225,7 +225,7 @@ const AddNewDepartment = () => {
 
             </View>
           </GlassView>
-        </ScrollView>
+        </ScreenScrollView>
       </KeyboardAvoidingView>
     </ImageBackground>
   );

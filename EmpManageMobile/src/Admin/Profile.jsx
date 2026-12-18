@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import ManageDevices from "../Auth/ManageDevices";
 import { signOutLocally } from "../Auth/mobileSession";
@@ -11,7 +12,6 @@ import {
   ImageBackground,
   TextInput,
   TouchableOpacity,
-  ScrollView,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
@@ -295,7 +295,7 @@ const AdminProfile = () => {
       <NavBarHandler />
 
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
       >
@@ -697,7 +697,7 @@ const AdminProfile = () => {
 
         </GlassView>
 
-      </ScrollView>
+      </ScreenScrollView>
 
 
       {/* Change Password Popup */}

@@ -1,5 +1,6 @@
+import { ScreenScrollView, ScreenFlatList } from '../Components/ScreenScroll';
 import React, { useState } from 'react';
-import { FlatList, ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import WorkScreen, {
   Action,
@@ -99,7 +100,7 @@ export default function AnnouncementsScreen() {
           </Text>
         )}
         {creating ? (
-          <ScrollView
+          <ScreenScrollView
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={workStyles.formContent}
           >
@@ -139,7 +140,7 @@ export default function AnnouncementsScreen() {
                 />
               </View>
             </WorkCard>
-          </ScrollView>
+          </ScreenScrollView>
         ) : (
           <>
             {role === 'MANAGER' && (
@@ -156,7 +157,7 @@ export default function AnnouncementsScreen() {
                 />
               </View>
             )}
-            <FlatList
+            <ScreenFlatList
               data={items}
               keyExtractor={item => item._id}
               refreshing={resource.loading}

@@ -4,65 +4,66 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useSelector } from "react-redux";
 
+import { UnreadNotificationsProvider } from "./Notifications/UnreadNotifications.jsx";
+
 // Authentication
-import LoginHandler from "./Auth/Login.jsx";
-import RegisterController from "./Auth/Register.jsx";
+const getLoginHandler = () => require("./Auth/Login.jsx").default;
+const getRegisterController = () => require("./Auth/Register.jsx").default;
 
 // Landing Pages
-import HomeLandingPage from "./LandingPage/HomeLandingPage.jsx";
-import FeaturesLandingPage from "./LandingPage/FeaturesPage.jsx";
-import AboutUs from "./LandingPage/AboutUs.jsx";
+const getHomeLandingPage = () => require("./LandingPage/HomeLandingPage.jsx").default;
+const getFeaturesLandingPage = () => require("./LandingPage/FeaturesPage.jsx").default;
+const getAboutUs = () => require("./LandingPage/AboutUs.jsx").default;
 
 // Dashboards
-import AdminDashboard from "./Dashboard/AdminDashboard.jsx";
-import EmployeeDashboard from "./Dashboard/EmployeeDashboard.jsx";
-import ManagerDashboard from "./Dashboard/ManagerDashboard.jsx";
+const getAdminDashboard = () => require("./Dashboard/AdminDashboard.jsx").default;
+const getEmployeeDashboard = () => require("./Dashboard/EmployeeDashboard.jsx").default;
+const getManagerDashboard = () => require("./Dashboard/ManagerDashboard.jsx").default;
 
 // Admin Pages
-import AllEmployee from "./Admin/Employee/EmployeeProfileCard.jsx";
-import AllManagerProfile from "./Admin/Manager/Managers_Profile.jsx";
-import AllDepartment from "./Admin/Department/departmentCard.jsx";
+const getAllEmployee = () => require("./Admin/Employee/EmployeeProfileCard.jsx").default;
+const getAllManagerProfile = () => require("./Admin/Manager/Managers_Profile.jsx").default;
+const getAllDepartment = () => require("./Admin/Department/departmentCard.jsx").default;
 
-import Report from "./Admin/Report.jsx";
-import Notification from "./Admin/Notification.jsx";
-import AdminProfile from "./Admin/Profile.jsx";
+const getReport = () => require("./Admin/Report.jsx").default;
+const getNotification = () => require("./Admin/Notification.jsx").default;
+const getAdminProfile = () => require("./Admin/Profile.jsx").default;
 
-import AddEmployee from "./Admin/Employee/AddEmployee.jsx";
-import AddManager from "./Admin/Manager/AddManager.jsx";
-import ManagerProfile from "./Admin/Manager/Manager_Profile.jsx";
+const getAddEmployee = () => require("./Admin/Employee/AddEmployee.jsx").default;
+const getAddManager = () => require("./Admin/Manager/AddManager.jsx").default;
+const getManagerProfile = () => require("./Admin/Manager/Manager_Profile.jsx").default;
 
-import AddNewDepartment from "./Admin/Department/AddDepartment.jsx";
-import UpdateDepartment from "./Admin/Department/UpdateDepartment.jsx";
-import EditeManagerDetails from "./Admin/Manager/EditeManagerDetails.jsx";
-import DepartmentDetails from "./Admin/Department/DepartmentDetails.jsx";
+const getAddNewDepartment = () => require("./Admin/Department/AddDepartment.jsx").default;
+const getUpdateDepartment = () => require("./Admin/Department/UpdateDepartment.jsx").default;
+const getEditeManagerDetails = () => require("./Admin/Manager/EditeManagerDetails.jsx").default;
+const getDepartmentDetails = () => require("./Admin/Department/DepartmentDetails.jsx").default;
 
-import UpdateAdminProfile from "./Admin/UpdateProfile.jsx";
-import EmployeeProfile from "./Admin/Employee/EmployeeProfile.jsx";
-import ManagerLeaveComponent from "./Admin/LeaveRequests.jsx";
-import ManagersAttendenceComponent from "./Admin/EmployeeAttendence.jsx";
+const getUpdateAdminProfile = () => require("./Admin/UpdateProfile.jsx").default;
+const getEmployeeProfile = () => require("./Admin/Employee/EmployeeProfile.jsx").default;
+const getManagerLeaveComponent = () => require("./Admin/LeaveRequests.jsx").default;
+const getManagersAttendenceComponent = () => require("./Admin/EmployeeAttendence.jsx").default;
 
 // Manager Pages
-import MyProfileComponent from "./Manager/MyProfile.jsx";
-import TeamMembersComponent from "./Manager/TeamMemebers.jsx";
-import AttendenceComponent from "./Manager/Attendence.jsx";
-import LeaveComponent from "./Manager/TeamLeave.jsx";
-import MyTaskComponent from "./Manager/MyTasks.jsx";
-import NotificationComponent from "./Manager/Notification.jsx";
-import UpdateProfile from "./Manager/UpdateProfile.jsx";
-import TeamEmployeeProfile from "./Manager/EmployeeProfile.jsx";
-import ApplyLeaveComponent from "./Manager/ApplyLeave.jsx";
+const getMyProfileComponent = () => require("./Manager/MyProfile.jsx").default;
+const getTeamMembersComponent = () => require("./Manager/TeamMemebers.jsx").default;
+const getAttendenceComponent = () => require("./Manager/Attendence.jsx").default;
+const getLeaveComponent = () => require("./Manager/TeamLeave.jsx").default;
+const getMyTaskComponent = () => require("./Manager/MyTasks.jsx").default;
+const getNotificationComponent = () => require("./Manager/Notification.jsx").default;
+const getUpdateProfile = () => require("./Manager/UpdateProfile.jsx").default;
+const getTeamEmployeeProfile = () => require("./Manager/EmployeeProfile.jsx").default;
+const getApplyLeaveComponent = () => require("./Manager/ApplyLeave.jsx").default;
 
 // Employee Pages
-import EmpProfile from "./Employee/MyProfile.jsx";
-import EmpAttendence from "./Employee/Attendence.jsx";
-import EmpApplyLeave from "./Employee/Leave.jsx";
-import EmpSalary from "./Employee/Salary.jsx";
-import EmpNotification from "./Employee/Notification.jsx";
-import EditeEmpProfile from "./Employee/Editeprofile.jsx";
-import EmployeeTasks from "./Employee/MyTasks.jsx";
-import TaskDetailsScreen from "./Tasks/TaskDetailsScreen.jsx";
-import AnnouncementsScreen from "./Announcements/AnnouncementsScreen.jsx";
-import { UnreadNotificationsProvider } from "./Notifications/UnreadNotifications.jsx";
+const getEmpProfile = () => require("./Employee/MyProfile.jsx").default;
+const getEmpAttendence = () => require("./Employee/Attendence.jsx").default;
+const getEmpApplyLeave = () => require("./Employee/Leave.jsx").default;
+const getEmpSalary = () => require("./Employee/Salary.jsx").default;
+const getEmpNotification = () => require("./Employee/Notification.jsx").default;
+const getEditeEmpProfile = () => require("./Employee/Editeprofile.jsx").default;
+const getEmployeeTasks = () => require("./Employee/MyTasks.jsx").default;
+const getTaskDetailsScreen = () => require("./Tasks/TaskDetailsScreen.jsx").default;
+const getAnnouncementsScreen = () => require("./Announcements/AnnouncementsScreen.jsx").default;
 
 const Stack = createNativeStackNavigator();
 
@@ -102,27 +103,27 @@ const AppNavigator = () => {
 
             <Stack.Screen
               name="home"
-              component={HomeLandingPage}
+              getComponent={getHomeLandingPage}
             />
 
             <Stack.Screen
               name="login"
-              component={LoginHandler}
+              getComponent={getLoginHandler}
             />
 
             <Stack.Screen
               name="sign-up"
-              component={RegisterController}
+              getComponent={getRegisterController}
             />
 
             <Stack.Screen
               name="features"
-              component={FeaturesLandingPage}
+              getComponent={getFeaturesLandingPage}
             />
 
             <Stack.Screen
               name="about-us"
-              component={AboutUs}
+              getComponent={getAboutUs}
             />
 
           </>
@@ -135,92 +136,92 @@ const AppNavigator = () => {
 
             <Stack.Screen
               name="Admin-dashboard"
-              component={AdminDashboard}
+              getComponent={getAdminDashboard}
             />
 
             <Stack.Screen
               name="all-employee"
-              component={AllEmployee}
+              getComponent={getAllEmployee}
             />
 
             <Stack.Screen
               name="all-manager"
-              component={AllManagerProfile}
+              getComponent={getAllManagerProfile}
             />
 
             <Stack.Screen
               name="all-department"
-              component={AllDepartment}
+              getComponent={getAllDepartment}
             />
 
             <Stack.Screen
               name="report"
-              component={Report}
+              getComponent={getReport}
             />
 
             <Stack.Screen
               name="admin-notification/tasks"
-              component={Notification}
+              getComponent={getNotification}
             />
 
             <Stack.Screen
               name="admin-profile"
-              component={AdminProfile}
+              getComponent={getAdminProfile}
             />
 
             <Stack.Screen
               name="add-employee"
-              component={AddEmployee}
+              getComponent={getAddEmployee}
             />
 
             <Stack.Screen
               name="add-manager"
-              component={AddManager}
+              getComponent={getAddManager}
             />
 
             <Stack.Screen
               name="add-department"
-              component={AddNewDepartment}
+              getComponent={getAddNewDepartment}
             />
 
             <Stack.Screen
               name="employee-profile"
-              component={EmployeeProfile}
+              getComponent={getEmployeeProfile}
             />
 
             <Stack.Screen
               name="manager-profile"
-              component={ManagerProfile}
+              getComponent={getManagerProfile}
             />
 
             <Stack.Screen
               name="update-dept"
-              component={UpdateDepartment}
+              getComponent={getUpdateDepartment}
             />
 
             <Stack.Screen
               name="edite-manager"
-              component={EditeManagerDetails}
+              getComponent={getEditeManagerDetails}
             />
 
             <Stack.Screen
               name="dept-details"
-              component={DepartmentDetails}
+              getComponent={getDepartmentDetails}
             />
 
             <Stack.Screen
               name="edite-profile"
-              component={UpdateAdminProfile}
+              getComponent={getUpdateAdminProfile}
             />
 
             <Stack.Screen
               name="admin-notification/leave"
-              component={ManagerLeaveComponent}
+              getComponent={getManagerLeaveComponent}
             />
 
             <Stack.Screen
               name="admin-notification/attendance"
-              component={ManagersAttendenceComponent}
+              getComponent={getManagersAttendenceComponent}
             />
 
           </>
@@ -228,9 +229,9 @@ const AppNavigator = () => {
 
         {mode === "LEAVE" && user && (
           <>
-            <Stack.Screen name="apply-leave" component={user.role === "MANAGER" ? ApplyLeaveComponent : EmpApplyLeave} />
-            <Stack.Screen name="my-profile" component={user.role === "MANAGER" ? MyProfileComponent : EmpProfile} />
-            <Stack.Screen name="edite-profile" component={user.role === "MANAGER" ? UpdateProfile : EditeEmpProfile} />
+            <Stack.Screen name="apply-leave" getComponent={user.role === "MANAGER" ? getApplyLeaveComponent : getEmpApplyLeave} />
+            <Stack.Screen name="my-profile" getComponent={user.role === "MANAGER" ? getMyProfileComponent : getEmpProfile} />
+            <Stack.Screen name="edite-profile" getComponent={user.role === "MANAGER" ? getUpdateProfile : getEditeEmpProfile} />
           </>
         )}
 
@@ -241,52 +242,52 @@ const AppNavigator = () => {
 
             <Stack.Screen
               name="Manager-dashboard"
-              component={ManagerDashboard}
+              getComponent={getManagerDashboard}
             />
 
             <Stack.Screen
               name="my-profile"
-              component={MyProfileComponent}
+              getComponent={getMyProfileComponent}
             />
 
             <Stack.Screen
               name="team-member"
-              component={TeamMembersComponent}
+              getComponent={getTeamMembersComponent}
             />
 
             <Stack.Screen
               name="attendence"
-              component={AttendenceComponent}
+              getComponent={getAttendenceComponent}
             />
 
             <Stack.Screen
               name="leave"
-              component={LeaveComponent}
+              getComponent={getLeaveComponent}
             />
 
             <Stack.Screen
               name="my-tasks"
-              component={MyTaskComponent}
+              getComponent={getMyTaskComponent}
             />
 
             <Stack.Screen
               name="notification"
-              component={NotificationComponent}
+              getComponent={getNotificationComponent}
             />
 
             <Stack.Screen
               name="edite-profile"
-              component={UpdateProfile}
+              getComponent={getUpdateProfile}
             />
 
             <Stack.Screen
               name="emp-profile"
-              component={TeamEmployeeProfile}
+              getComponent={getTeamEmployeeProfile}
             />
 
             <Stack.Screen
               name="apply-leave"
-              component={ApplyLeaveComponent}
+              getComponent={getApplyLeaveComponent}
             />
 
           </>
@@ -299,42 +300,42 @@ const AppNavigator = () => {
 
             <Stack.Screen
               name="Employee-dashboard"
-              component={EmployeeDashboard}
+              getComponent={getEmployeeDashboard}
             />
 
             <Stack.Screen
               name="my-profile"
-              component={EmpProfile}
+              getComponent={getEmpProfile}
             />
 
             <Stack.Screen
               name="my-attendence"
-              component={EmpAttendence}
+              getComponent={getEmpAttendence}
             />
 
             <Stack.Screen
               name="apply-leave"
-              component={EmpApplyLeave}
+              getComponent={getEmpApplyLeave}
             />
 
             <Stack.Screen
               name="salary"
-              component={EmpSalary}
+              getComponent={getEmpSalary}
             />
 
             <Stack.Screen
               name="notification"
-              component={EmpNotification}
+              getComponent={getEmpNotification}
             />
 
             <Stack.Screen
               name="edite-profile"
-              component={EditeEmpProfile}
+              getComponent={getEditeEmpProfile}
             />
 
             <Stack.Screen
               name="my-tasks"
-              component={EmployeeTasks}
+              getComponent={getEmployeeTasks}
             />
 
           </>
@@ -342,8 +343,8 @@ const AppNavigator = () => {
 
         {user && mode === "WORK" && (
           <>
-            <Stack.Screen name="task-details" component={TaskDetailsScreen} />
-            <Stack.Screen name="announcements" component={AnnouncementsScreen} />
+            <Stack.Screen name="task-details" getComponent={getTaskDetailsScreen} />
+            <Stack.Screen name="announcements" getComponent={getAnnouncementsScreen} />
           </>
         )}
       </Stack.Navigator>

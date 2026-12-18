@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import React, { useEffect, useState } from "react";
 import {
@@ -176,13 +177,13 @@ const TeamMembersComponent = () => {
       source={require("../assets/ManagerMobile.jpg")}
       resizeMode="cover"
       style={styles.background}
-      className=""
     >
-     
-     <View className="mt-14">
-       <SideBar />
+      <View className="mt-14">
+        <SideBar />
+      </View>
 
-      <ScrollView
+      <ScreenScrollView
+        style={styles.scrollView}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -390,8 +391,7 @@ const TeamMembersComponent = () => {
 
         </View>
 
-      </ScrollView>
-     </View>
+      </ScreenScrollView>
     </ImageBackground>
   );
 };
@@ -402,9 +402,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#020617",
   },
 
+  scrollView: {
+    flex: 1,
+  },
+
   scrollContent: {
     padding: 10,
-    paddingBottom: 25,
   },
 
   searchInput: {

@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 
 import React, { useRef, useState } from "react";
 
@@ -7,7 +8,6 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -183,7 +183,7 @@ const LoginHandler = () => {
         style={styles.keyboardContainer}
         behavior="padding"
       >
-        <ScrollView
+        <ScreenScrollView
           ref={scrollRef}
           style={styles.keyboardContainer}
           onLayout={() => revealField(FocusedInput)}
@@ -431,7 +431,7 @@ const LoginHandler = () => {
 
         
 
-        </ScrollView>
+        </ScreenScrollView>
 
       </KeyboardAvoidingView>
 

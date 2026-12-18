@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import React, { useState } from "react";
 
@@ -7,7 +8,6 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -176,7 +176,7 @@ const RegisterController = () => {
         style={styles.keyboardContainer}
       >
 
-        <ScrollView
+        <ScreenScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
@@ -405,7 +405,7 @@ const RegisterController = () => {
 
           </View>
 
-        </ScrollView>
+        </ScreenScrollView>
 
       </KeyboardAvoidingView>
 

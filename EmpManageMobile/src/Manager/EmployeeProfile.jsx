@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 
 import React, { useEffect, useState } from "react";
@@ -8,7 +9,6 @@ import {
   Image,
   ImageBackground,
   TouchableOpacity,
-  ScrollView,
   StyleSheet,
 } from "react-native";
 
@@ -140,7 +140,7 @@ const TeamEmployeeProfile = () => {
 
       <SideBar />
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
       >
@@ -399,7 +399,7 @@ const TeamEmployeeProfile = () => {
 
         </GlassView>
 
-      </ScrollView>
+      </ScreenScrollView>
 
     </ImageBackground>
 

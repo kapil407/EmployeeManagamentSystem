@@ -9,9 +9,14 @@
   "owner": "kapil_keer",
   "runtimeVersion": "1.0.0",
   "updates": {
-    "requestHeaders": { "expo-channel-name": "production" },
+    "requestHeaders": {
+      "expo-channel-name": "production"
+    },
     "url": "https://u.expo.dev/2dca848b-d7f4-4e15-a111-ab6501b2a10b"
   },
   "android": {},
-  "ios": {}
+  "ios": {},
+  "plugins": [
+    "expo-asset"
+  ]
 }

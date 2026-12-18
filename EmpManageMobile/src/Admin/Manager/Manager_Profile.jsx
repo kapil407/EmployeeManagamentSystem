@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 
 import React, { useEffect, useState } from "react";
@@ -8,7 +9,6 @@ import {
   Image,
   ImageBackground,
   TouchableOpacity,
-  ScrollView,
   StyleSheet,
 } from "react-native";
 
@@ -345,7 +345,7 @@ const ManagerProfile = () => {
         </GlassView>
 
 
-        <ScrollView
+        <ScreenScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContainer}
         >
@@ -771,7 +771,7 @@ const ManagerProfile = () => {
 
           </GlassView>
 
-        </ScrollView>
+        </ScreenScrollView>
 
       </GlassView>
 

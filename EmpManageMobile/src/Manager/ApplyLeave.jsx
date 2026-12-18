@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import React, { useEffect, useState } from "react";
 
@@ -369,7 +370,7 @@ const ApplyLeaveComponent = () => {
         }
         style={{ flex: 1 }}
       >
-        <ScrollView
+        <ScreenScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
@@ -896,7 +897,7 @@ const ApplyLeaveComponent = () => {
             </View>
 
           </View>
-        </ScrollView>
+        </ScreenScrollView>
       </KeyboardAvoidingView>
     </ImageBackground>
   );

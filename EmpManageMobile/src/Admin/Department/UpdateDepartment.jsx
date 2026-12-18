@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
@@ -122,7 +123,7 @@ const UpdateDepartment = () => {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
 
-        <ScrollView
+        <ScreenScrollView
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
@@ -496,7 +497,7 @@ const UpdateDepartment = () => {
 
           </GlassView>
 
-        </ScrollView>
+        </ScreenScrollView>
 
       </KeyboardAvoidingView>
 

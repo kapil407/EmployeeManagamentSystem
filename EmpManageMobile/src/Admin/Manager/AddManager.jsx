@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 
 import React, { useState } from "react";
@@ -415,7 +416,7 @@ const AddManager = () => {
         style={styles.keyboardContainer}
       >
 
-        <ScrollView
+        <ScreenScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
@@ -817,7 +818,7 @@ const AddManager = () => {
 
           </View>
 
-        </ScrollView>
+        </ScreenScrollView>
 
       </KeyboardAvoidingView>
 

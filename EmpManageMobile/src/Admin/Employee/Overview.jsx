@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 
 import React, { useState } from "react";
@@ -362,7 +363,7 @@ const EmployeeOver = ({ empProfile, setUpdateprofile }) => {
   return (
     <View className="flex-1">
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
         keyboardShouldPersistTaps="handled"
@@ -725,7 +726,7 @@ const EmployeeOver = ({ empProfile, setUpdateprofile }) => {
 
         </GlassView>
 
-      </ScrollView>
+      </ScreenScrollView>
 
 
       {/* Update Annual Package Popup */}

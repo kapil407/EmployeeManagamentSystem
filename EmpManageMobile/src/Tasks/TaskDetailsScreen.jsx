@@ -1,6 +1,7 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import React, { useState } from "react";
 import DateTimePicker from "../Components/CompatibleDateTimePicker";
-import { Platform, ScrollView, Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import { useSelector } from "react-redux";
 import WorkScreen, { Action, Field, LoadMessage, WorkCard, workStyles } from "../Components/WorkScreen";
 import useWorkResource from "../Hooks/useWorkResource";
@@ -188,7 +189,7 @@ export default function TaskDetailsScreen({ route, navigation }) {
 
   return (
     <WorkScreen detail title={names[action]}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={workStyles.detailContent}>
+      <ScreenScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={workStyles.detailContent}>
         <LoadMessage loading={resource.loading} error={resource.error} retry={resource.reload} />
         {error && <Text accessibilityRole="alert" className="text-rose-200">{error}</Text>}
         {notice && <Text accessibilityRole="alert" className="text-emerald-200">{notice}</Text>}
@@ -217,7 +218,7 @@ export default function TaskDetailsScreen({ route, navigation }) {
           <TaskActionForm key={action} action={action} task={task} busy={busy} onSave={save} onCancel={() => show("view")} />
         )}
         {action === "edit" && <Action label="Cancel edit" disabled={busy} onPress={() => show("view")} />}
-      </ScrollView>
+      </ScreenScrollView>
     </WorkScreen>
   );
 }

@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import React, { useEffect, useState } from "react";
 
 import {
@@ -317,7 +318,7 @@ const ManagerLeaveComponent = () => {
 
           {/* Leave Request Rows */}
 
-          <ScrollView
+          <ScreenScrollView
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={styles.tableContainer}
@@ -387,7 +388,7 @@ const ManagerLeaveComponent = () => {
                 </GlassView>
               </TouchableOpacity>
             ))}
-          </ScrollView>
+          </ScreenScrollView>
 
           {/* Empty Leave Requests */}
 

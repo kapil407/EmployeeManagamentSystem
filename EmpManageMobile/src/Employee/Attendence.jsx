@@ -1,8 +1,8 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import React, { useState } from "react";
 import {
   View,
   Text,
-  ScrollView,
   TouchableOpacity,
   ImageBackground,
   StyleSheet,
@@ -162,7 +162,7 @@ const EmpAttendence = () => {
     >
       <EmployeeSideBar />
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
@@ -556,7 +556,7 @@ const EmpAttendence = () => {
           </View>
 
         </View>
-      </ScrollView>
+      </ScreenScrollView>
     </ImageBackground>
   );
 };

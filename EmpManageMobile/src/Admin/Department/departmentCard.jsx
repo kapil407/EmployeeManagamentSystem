@@ -1,3 +1,4 @@
+import { ScreenFlatList } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
@@ -9,7 +10,6 @@ import {
   TextInput,
   TouchableOpacity,
   ImageBackground,
-  FlatList,
   StyleSheet,
 } from "react-native";
 
@@ -225,7 +225,7 @@ const AllDepartment = () => {
 
       ) : (
 
-        <FlatList
+        <ScreenFlatList
           data={departments}
           renderItem={renderDepartment}
           keyExtractor={(dept) =>

@@ -1,3 +1,4 @@
+import { ScreenFlatList } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
@@ -10,7 +11,6 @@ import {
   ImageBackground,
   TextInput,
   TouchableOpacity,
-  FlatList,
   StyleSheet,
 } from "react-native";
 
@@ -359,7 +359,7 @@ const AllEmployee = () => {
 
       {/* Employee Profile Cards */}
 
-      <FlatList
+      <ScreenFlatList
         data={employeeData}
         renderItem={renderEmployee}
         keyExtractor={(item, index) =>

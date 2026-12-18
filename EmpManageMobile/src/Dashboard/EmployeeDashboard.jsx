@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 
 import React from "react";
 
@@ -5,7 +6,6 @@ import {
   View,
   Text,
   ImageBackground,
-  ScrollView,
   StyleSheet,
 } from "react-native";
 
@@ -274,7 +274,7 @@ const EmployeeDashboard = () => {
 
       <EmployeeSideBar />
 
-      <ScrollView
+      <ScreenScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
@@ -492,7 +492,7 @@ const EmployeeDashboard = () => {
 
         </View>
 
-      </ScrollView>
+      </ScreenScrollView>
 
     </ImageBackground>
 

@@ -1,3 +1,4 @@
+import { ScreenFlatList } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 
 import React, { useEffect, useState } from "react";
@@ -9,7 +10,6 @@ import {
   ImageBackground,
   TextInput,
   TouchableOpacity,
-  FlatList,
   StyleSheet,
 } from "react-native";
 
@@ -329,7 +329,7 @@ const AllManagersProfile = () => {
 
       {/* Manager Profile Cards */}
 
-      <FlatList
+      <ScreenFlatList
         data={managerData}
         renderItem={renderManager}
         keyExtractor={(item, index) =>

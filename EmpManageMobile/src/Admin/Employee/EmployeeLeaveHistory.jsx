@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import GlassView from "../../Components/GlassView.jsx";
 
 import React from "react";
@@ -159,7 +160,7 @@ const EmployeeLeaveHistory = () => {
 
   return (
 
-    <ScrollView
+    <ScreenScrollView
       style={styles.container}
       contentContainerStyle={styles.scrollContainer}
       showsVerticalScrollIndicator={false}
@@ -343,7 +344,7 @@ const EmployeeLeaveHistory = () => {
 
       </GlassView>
 
-    </ScrollView>
+    </ScreenScrollView>
 
   );
 };

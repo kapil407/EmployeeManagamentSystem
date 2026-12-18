@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 
 import React, { useEffect, useRef, useState } from "react";
 
@@ -6,7 +7,6 @@ import {
   Text,
   TouchableOpacity,
   ImageBackground,
-  ScrollView,
   StyleSheet,
 } from "react-native";
 
@@ -187,7 +187,7 @@ const HomeLandingPage = () => {
       />
 
 
-      <ScrollView
+      <ScreenScrollView
         ref={scrollRef}
         onScroll={handleScroll}
         scrollEventThrottle={16}
@@ -436,7 +436,7 @@ const HomeLandingPage = () => {
 
         </View>
 
-      </ScrollView>
+      </ScreenScrollView>
 
     </View>
     </ImageBackground>

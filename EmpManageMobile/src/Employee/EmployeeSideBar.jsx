@@ -233,13 +233,13 @@ const styles = StyleSheet.create({
   },
 
   sidebar: {
-    width: '120%',
+    width: '100%',
 
     height: '100%',
 
     borderRightWidth: 1,
     borderColor: 'rgba(255,255,255,0.28)',
-    paddingHorizontal: 15,
+    paddingHorizontal: 5,
     paddingVertical: 16,
   },
 
@@ -275,6 +275,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: 'rgba(255,255,255,0.15)',
     marginBottom: 46,
+    marginTop:10
   },
 });
 

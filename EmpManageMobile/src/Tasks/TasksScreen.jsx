@@ -1,5 +1,6 @@
+import { ScreenFlatList } from '../Components/ScreenScroll';
 import React, { useState } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import WorkScreen, { Action, Field, LoadMessage, WorkCard, workStyles } from "../Components/WorkScreen";
@@ -37,7 +38,7 @@ export function TaskList({ assignedTo, initialView }) {
       </View>}
       <Field label="Search tasks" placeholder="Title or person" value={search} onChangeText={setSearch} />
       <Text className="my-2 text-sm text-slate-300">{filtered.length} {filtered.length === 1 ? "task" : "tasks"}</Text>
-      <FlatList data={filtered} keyExtractor={(task) => task._id} onRefresh={resource.reload} refreshing={resource.loading}
+      <ScreenFlatList data={filtered} keyExtractor={(task) => task._id} onRefresh={resource.reload} refreshing={resource.loading}
         contentContainerStyle={workStyles.listContent}
         ListHeaderComponent={resource.error && filtered.length ? <LoadMessage error={resource.error} retry={resource.reload} /> : null}
         ListEmptyComponent={<LoadMessage loading={resource.loading} error={resource.error} retry={resource.reload}

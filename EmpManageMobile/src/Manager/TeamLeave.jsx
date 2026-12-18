@@ -1,3 +1,4 @@
+import { ScreenFlatList } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import React, { useEffect, useState } from "react";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,7 +10,6 @@ import {
   ImageBackground,
   TextInput,
   TouchableOpacity,
-  FlatList,
   StyleSheet,
   StatusBar,
 } from "react-native";
@@ -316,15 +316,7 @@ const TeamLeaveComponent = () => {
     <ImageBackground
       source={require("../assets/ManagerMobile.jpg")}
       resizeMode="cover"
-      style={[
-    styles.background,
-    {
-      paddingTop: insets.top,
-      paddingBottom: insets.bottom,
-    },
-  ]}
-      className="mt-"
-       
+      style={[styles.background, { paddingTop: insets.top }]}
     >
 
       <SideBar />
@@ -401,7 +393,7 @@ const TeamLeaveComponent = () => {
 
         <View className="flex-1 border border-slate-700 rounded-b-xl">
 
-          <FlatList
+          <ScreenFlatList
             data={displayedLeaves}
             renderItem={renderLeaveCard}
             keyExtractor={(item) => String(item._id)}

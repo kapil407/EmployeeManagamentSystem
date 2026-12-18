@@ -1,14 +1,15 @@
+import { ScreenScrollView } from './ScreenScroll';
 import React from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { FontAwesome6 } from "@react-native-vector-icons/fontawesome6";
 import WorkScreen, { WorkCard } from "./WorkScreen";
 
 export function AnalyticsScreen({ children, refreshControl, contentTint }) {
   return (
     <WorkScreen contentTint={contentTint}>
-      <ScrollView contentContainerStyle={styles.scrollContent} refreshControl={refreshControl}>
+      <ScreenScrollView contentContainerStyle={styles.scrollContent} refreshControl={refreshControl}>
         <View className="mx-auto w-full max-w-3xl gap-4">{children}</View>
-      </ScrollView>
+      </ScreenScrollView>
     </WorkScreen>
   );
 }

@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 import GlassView, { GlassTouchable } from "../../Components/GlassView.jsx";
 
@@ -289,7 +290,7 @@ const AddEmployee = () => {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
 
-        <ScrollView
+        <ScreenScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContainer}
@@ -726,7 +727,7 @@ const AddEmployee = () => {
 
           </View>
 
-        </ScrollView>
+        </ScreenScrollView>
 
       </KeyboardAvoidingView>
 

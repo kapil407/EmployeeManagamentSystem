@@ -119,8 +119,8 @@ export default function WorkScreen({
       <SafeAreaView
         edges={
           role === 'ADMIN' && !detail
-            ? ['bottom', 'left', 'right']
-            : ['top', 'bottom', 'left', 'right']
+            ? ['left', 'right']
+            : ['top', 'left', 'right']
         }
         className={`flex-1 ${contentTint ?? (admin ? '' : '')}`}
       >

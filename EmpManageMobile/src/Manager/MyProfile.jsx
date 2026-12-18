@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import ManageDevices from "../Auth/ManageDevices";
 import { signOutLocally } from "../Auth/mobileSession";
@@ -8,7 +9,6 @@ import {
   Text,
   Image,
   ImageBackground,
-  ScrollView,
   TouchableOpacity,
   TextInput,
   Modal,
@@ -290,7 +290,7 @@ const MyProfileComponent = () => {
   
       <SideBar  />
 
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
         style={{flex:1}}
@@ -573,7 +573,7 @@ const MyProfileComponent = () => {
 
         </GlassView>
 
-      </ScrollView>
+      </ScreenScrollView>
 </View>
 
 

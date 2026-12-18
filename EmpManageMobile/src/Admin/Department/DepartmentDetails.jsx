@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import { API_END_POINT } from "../../constants";
 import GlassView from "../../Components/GlassView.jsx";
 
@@ -9,7 +10,6 @@ import {
   Image,
   ImageBackground,
   TouchableOpacity,
-  ScrollView,
   StyleSheet,
 } from "react-native";
 
@@ -66,7 +66,7 @@ const DepartmentDetails = () => {
       style={styles.background}
       className=""
     >
-      <ScrollView
+      <ScreenScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContainer}
         className="mt-10"
@@ -426,7 +426,7 @@ const DepartmentDetails = () => {
           </View>
 
         </View>
-      </ScrollView>
+      </ScreenScrollView>
     </ImageBackground>
   );
 };

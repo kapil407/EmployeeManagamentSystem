@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../Components/ScreenScroll';
 import { API_END_POINT } from "../constants";
 import React, { useEffect, useState } from "react";
 
@@ -561,7 +562,7 @@ const ManagersAttendenceComponent = () => {
 
               {/* Vertical Scroll Only For Records */}
 
-              <ScrollView
+              <ScreenScrollView
                 style={styles.recordsScroll}
                 nestedScrollEnabled={true}
                 showsVerticalScrollIndicator={false}
@@ -697,7 +698,7 @@ const ManagersAttendenceComponent = () => {
                   )
                 )}
 
-              </ScrollView>
+              </ScreenScrollView>
 
             </View>
 

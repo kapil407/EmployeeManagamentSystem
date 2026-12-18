@@ -1,3 +1,4 @@
+import { ScreenScrollView } from '../../Components/ScreenScroll';
 import GlassView from "../../Components/GlassView.jsx";
 
 import React, { useState } from "react";
@@ -6,7 +7,6 @@ import {
   View,
   Text,
   TouchableOpacity,
-  ScrollView,
   StyleSheet,
 } from "react-native";
 
@@ -155,7 +155,7 @@ const EmployeeAttendence = () => {
 
   return (
 
-    <ScrollView
+    <ScreenScrollView
       style={styles.container}
       contentContainerStyle={styles.scrollContainer}
       showsVerticalScrollIndicator={false}
@@ -335,7 +335,7 @@ const EmployeeAttendence = () => {
 
       </View>
 
-    </ScrollView>
+    </ScreenScrollView>
 
   );
 };
