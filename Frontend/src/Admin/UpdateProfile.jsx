@@ -8,15 +8,14 @@ import { toast } from "react-toastify";
 import { updateUser } from "../Redux/UserSlice";
 import { motion } from "motion/react";
 const UpdateAdminProfile = () => {
-  const user=useSelector(store=>store.user.user);
+  const user = useSelector((store) => store.user.user);
   const dispatch = useDispatch();
-  const [name, setName] = useState( user.name||"");
-  const [lastName, setLastName] = useState(user.lastName||"");
-  const [address, setAddress] = useState( user.address||"");
-  const [phone, setPhone] = useState( user.phone||"");
-  const [email, setEmail] = useState(user.email||"");
-  const [bio, setBio] = useState( user.Bio||"");
-  console.log(name, lastName, email, bio, phone, address);
+
+  const [address, setAddress] = useState(user.address || "");
+  const [phone, setPhone] = useState(user.phone || "");
+
+  const [bio, setBio] = useState(user.Bio || "");
+  // console.log(name, lastName, email, bio, phone, address);
   const naviagte = useNavigate();
 
   const UpdateHandler = async () => {
@@ -24,11 +23,9 @@ const UpdateAdminProfile = () => {
       const res = await axios.patch(
         `${API_END_POINT}/update-myProfile`,
         {
-          name,
-          lastName,
           address,
           phone,
-          email,
+
           Bio: bio,
         },
         {
@@ -48,7 +45,7 @@ const UpdateAdminProfile = () => {
   return (
     <>
       <motion.div
-      style={{backgroundImage:`url('dashboard9.avif')`}}
+        style={{ backgroundImage: `url('dashboard9.avif')` }}
         initial={{
           opacity: 0,
           y: 0,
@@ -80,63 +77,6 @@ const UpdateAdminProfile = () => {
             </h1>
           </div>
           <div className="w-[99.5%] h-full mx-1 mt-1 flex-col flex items-center">
-            <motion.div className="flex flex-col flex  justify-center w-[60%] mt-2">
-              <label htmlFor="firstName" className="ml-2">
-                firstName
-              </label>
-              <motion.input
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0px 0px 15px rgba(27, 187, 240, 0.5)",
-                }}
-                transition={{
-                  ease: "easeInOut",
-                }}
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Enter firstName "
-                className="outline-none px-2 py-2 border hover:border-cyan-600 w-full rounded-xl border-slate-500"
-              />
-            </motion.div>
-            <div className="flex flex-col flex  justify-center w-[60%] mt-4">
-              <label htmlFor="firstName" className="ml-2">
-                lastName
-              </label>
-              <motion.input
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0px 0px 15px rgba(27, 187, 240, 0.4)",
-                }}
-                transition={{
-                  ease: "easeInOut",
-                }}
-                type="text"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                placeholder="Enter FirstName "
-                className="outline-none px-2 py-2 border w-full rounded-xl border-slate-500 hover:border-cyan-600"
-              />
-            </div>
-            <div className="flex flex-col flex  justify-center w-[60%] mt-4">
-              <label htmlFor="firstName" className="ml-2">
-                email
-              </label>
-              <motion.input
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0px 0px 15px rgba(27, 187, 240, 0.4)",
-                }}
-                transition={{
-                  ease: "easeInOut",
-                }}
-                type="text"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter Email "
-                className="outline-none px-2 py-2 border w-full rounded-xl border-slate-500 hover:border-cyan-600"
-              />
-            </div>
             <div className="flex flex-col flex  justify-center w-[60%] mt-4">
               <label htmlFor="firstName" className="ml-2">
                 phoneNumber
@@ -198,13 +138,13 @@ const UpdateAdminProfile = () => {
             <div className="text-right  w-full mt-5 flex items-center justify-evenly">
               <h1 className="text-sm ml-2">{bio.length}/350</h1>
               <motion.button
-
                 whileTap={{
                   scale: 1.02,
                   boxShadow: "0px 0px 15px rgba(10, 212, 47, 0.4)",
                 }}
                 onClick={UpdateHandler}
-                className="border px-3 mr-50 py-1 font-bold hover:bg-green-700 rounded-xl bg-green-600 border-green-900 mr-6 cursor-pointer"
+                disabled={ !bio || !phone || !address}
+                className="border px-3 mr-50 py-1 font-bold hover:bg-green-700 rounded-xl bg-green-600 disabled:cursor-not-allowed disabled:bg-gray-600 border-green-900 mr-6 cursor-pointer"
               >
                 Save Changes
               </motion.button>

@@ -10,8 +10,7 @@ import { updateUser } from "../Redux/UserSlice.js";
 const UpdateProfile = () => {
   const dispatch = useDispatch();
   const user=useSelector(store=>store.user.user);
-  const [name, setName] = useState(user.name||"");
-  const [lastName, setLastName] = useState(user.lastName||"");
+ 
   const [address, setAddress] = useState(user.address||"");
   const [phone, setPhone] = useState(user.phone||"");
   const [bio, setBio] = useState(user.Bio||"");
@@ -26,8 +25,7 @@ const UpdateProfile = () => {
       const res = await axios.patch(
         `${API_END_POINT}/update-myProfile`,
         {
-          name,
-          lastName,
+         
           address,
           phone,
           Bio: bio,
@@ -85,32 +83,7 @@ const UpdateProfile = () => {
           </h1>
 
           <div className=" mt-8  flex items-center justify-center flex-col gap-6">
-            <div className="flex  flex-col w-[60%] gap-1">
-              <label htmlFor="firstName" className="font-bold text-gray-400">
-                firstName
-              </label>
-              <input
-                type="text"
-                placeholder="Enter FirstName"
-                id="firstName"
-                className="w-full outline-none border px-2 py-3 font-bold border-slate-600 rounded-xl"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-            <div className="flex  flex-col w-[60%] gap-1">
-              <label htmlFor="firstName" className="font-bold text-gray-400">
-                lastName
-              </label>
-              <input
-                type="text"
-                placeholder="Enter lastName"
-                id="firstName"
-                className="w-full outline-none border px-2 py-3 font-bold border-slate-600 rounded-xl"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-              />
-            </div>
+           
             <div className="flex  flex-col w-[60%] gap-1">
               <label htmlFor="firstName" className="font-bold text-gray-400">
                 phoneNumber
@@ -156,7 +129,7 @@ const UpdateProfile = () => {
           </div>
           <div className="mt-1 text-center font-bold">
             <button
-            disabled={!name ||!lastName || !bio || !phone || !address}
+            disabled={ !bio || !phone || !address}
               className="border border-green-900 cursor-pointer px-2 py-1 mr-4 disabled:cursor-not-allowed disabled:text-gray-400 disabled:bg-gray-200 rounded-xl bg-green-600"
               onClick={EditeProfileHandler}
             >

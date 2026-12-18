@@ -15,8 +15,7 @@ const EditeEmpProfile = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [focusedInput, setFocusedInput] = useState(null);
-  const [name, setName] = useState(user?.name || "");
-  const [lastName, setLastName] = useState(user?.lastName||"");
+ 
   const [address, setAddress] = useState( user?.address||"");
   const [bio, setBio] = useState( user?.Bio||"");
   const [phone, setPhone] = useState(user?.phone || "");
@@ -27,7 +26,7 @@ const EditeEmpProfile = () => {
     try {
       const res = await axios.patch(
         `${API_END_POINT}/update-myProfile`,
-        { name, lastName, address, Bio: bio, phone },
+        { address, Bio: bio, phone },
         {
           withCredentials: true,
         },
@@ -85,44 +84,8 @@ const EditeEmpProfile = () => {
                 Edite your profile
               </h1>
               <motion.div className="flex flex-col gap-6 mt-6 w-[80%] items-center justify-center font-bold">
-                <motion.input
-                  animate={{
-                    scale: focusedInput == "name" ? 1.01 : 1,
-                    boxShadow:
-                      focusedInput == "name"
-                        ? "0px 0px 15px rgba(55, 162, 233, 0.6)"
-                        : "",
-                  }}
-                  transition={{
-                    duration: 0.3,
-                  }}
-                  value={name}
-                  onFocus={() => setFocusedInput("name")}
-                  onBlur={() => setFocusedInput(null)}
-                  onChange={(e) => setName(e.target.value)}
-                  type="text"
-                  placeholder="Enter FirstName"
-                  className="w-[70%] ml-50 border-slate-600 outline-none backdrop-blur-lg border hover:border-cyan-400 px-2 py-3 rounded-xl"
-                />
-                <motion.input
-                  animate={{
-                    scale: focusedInput == "lastName" ? 1.01 : 1,
-                    boxShadow:
-                      focusedInput == "lastName"
-                        ? "0px 0px 15px rgba(55, 162, 233, 0.6)"
-                        : "",
-                  }}
-                  transition={{
-                    duration: 0.3,
-                  }}
-                  onFocus={() => setFocusedInput("lastName")}
-                  onBlur={() => setFocusedInput(null)}
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                  type="text"
-                  placeholder="Enter lastName"
-                  className="w-[70%] ml-50 border-slate-600 backdrop-blur-lg outline-none border hover:border-cyan-400 px-2 py-3 rounded-xl"
-                />
+               
+                
 
                 <motion.input
                   animate={{
@@ -189,7 +152,7 @@ const EditeEmpProfile = () => {
                <h1 className="text-sm text-center ml-57  w-full">{bio.length}/350</h1>
               <motion.div className="w-full items-center flex justify-center">
                 <motion.button
-                disabled={!name || !lastName || !bio || !phone || !address}
+                disabled={ !bio || !phone || !address}
                   onClick={SaveChangesHandler}
                   whileTap={{
                     scale: 1.03,
