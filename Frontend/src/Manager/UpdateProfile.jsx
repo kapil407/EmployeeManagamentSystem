@@ -69,7 +69,7 @@ const UpdateProfile = () => {
         
         <motion.div 
       whileInView={{boxShadow:'0px 0px 15px rgba(92, 203, 236, 0.6)'}}
-        className="w-[60%] h-[98%] backdrop-blur-lg border border-slate-600 rounded-xl p-2 overflow-hidden">
+        className="w-[60%] h-[85%] backdrop-blur-lg border border-slate-600 rounded-xl p-2 overflow-hidden">
           <h1
             className="flex items-center gap-3 cursor-pointer"
             onClick={() => navigate("/my-profile")}

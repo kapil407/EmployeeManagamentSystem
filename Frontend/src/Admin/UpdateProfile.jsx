@@ -63,7 +63,7 @@ const UpdateAdminProfile = () => {
           whileInView={{
             boxShadow: "0px 0px 15px rgba(18, 137, 240, 0.7)",
           }}
-          className="w-[60%] h-[94%] backdrop-blur-lg bg-white/7 border border-slate-500 p-1 rounded-xl"
+          className="w-[60%] h-[85%] backdrop-blur-lg bg-white/7 border border-slate-500 p-1 rounded-xl"
         >
           <div className="hover:text-cyan-400">
             <h1
@@ -76,7 +76,7 @@ const UpdateAdminProfile = () => {
               Update Your Profile
             </h1>
           </div>
-          <div className="w-[99.5%] h-full mx-1 mt-1 flex-col flex items-center">
+          <div className="w-[99.5%] h-full mx-1 mt-8  flex-col flex items-center">
             <div className="flex flex-col flex  justify-center w-[60%] mt-4">
               <label htmlFor="firstName" className="ml-2">
                 phoneNumber
@@ -135,7 +135,7 @@ const UpdateAdminProfile = () => {
                 className="outline-none px-2 py-2 hover:border-cyan-600 min-h-[99%] border custom-scrollbar w-full rounded-xl border-slate-500"
               />
             </div>
-            <div className="text-right  w-full mt-5 flex items-center justify-evenly">
+            <div className="text-right  w-full mt-10 flex items-center justify-evenly">
               <h1 className="text-sm ml-2">{bio.length}/350</h1>
               <motion.button
                 whileTap={{

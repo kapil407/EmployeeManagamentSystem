@@ -45,7 +45,7 @@ const EditeEmpProfile = () => {
     <>
       <motion.main 
        style={{
-        backgroundImage: `url('/editProfile1.webp')`,
+        backgroundImage: `url('/empProfile2.jpg')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -78,7 +78,7 @@ const EditeEmpProfile = () => {
               whileInView={{
                 boxShadow: "0px 0px 15px rgba(238, 226, 226, 0.5)",
               }}
-              className="w-[70%] h-[75%] rounded-xl p-2 bg-white/5"
+              className="w-[70%] h-[60%] rounded-xl p-2 bg-white/5"
             >
               <h1 className="text-center text-2xl text-cyan-400 font-bold">
                 Edite your profile
