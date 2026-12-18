@@ -2,10 +2,10 @@ import User from "../../Models/User.js"
 const updateMyProfileController=async(req,res)=>{
     try {
       console.log("kapil ")
-      const {name,lastName,address,Bio,phone}=req.body;
-      console.log(name,lastName,address);
+      const {address,Bio,phone}=req.body;
+ 
       const userId=req.userId;
-      const updateMyProfile=await User.findByIdAndUpdate(userId,{name,lastName,address,Bio,phone},{
+      const updateMyProfile=await User.findByIdAndUpdate(userId,{address,Bio,phone},{
         returnDocument: 'after',
         runValidators:true
       }).select("-password");
